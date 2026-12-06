@@ -9,7 +9,73 @@ aliases: [Schema Design, Primary Keys, UUIDs, Migrations]
 ← [[49 Continuous Integration and Delivery]] · [[Phase 3 - Start Here|Home]] · **Next:** [[51 Indexing]] → · [[Software Engineering Roadmap#Database Design|Roadmap card]]
 
 > [!abstract] After this note, you can
-> Design schemas that protect your data, choose the right keys and types, and change a live database without downtime.
+> Design schemas that protect your data, choose the right keys and types, and change a live database without downtime. You'll also find out how much bad data [[Pagebound - The Running Story|Pagebound]]'s database accepts without a word, and make it refuse.
+
+> [!bug] Incident Card · Pagebound
+> **Monday, 09:00.** Over the weekend, a librarian ran a "clean-up" script straight against the database. This morning:
+> - Alex's "My loans" screen is empty, but Alex still has *Emma* at home.
+> - The shelf count for *Dune* says **-1**.
+> - There are loans for a book with id 999, which doesn't exist.
+>
+> The app's code checks all of this. The script didn't use the app's code.
+>
+> **Your job:** find out what the database itself lets through, and make it the last line of defense.
+
+## Lab 1 - Break It
+
+*About 10 minutes.* `data_check.py` plays the careless script. It resets the demo data, lets Alex borrow *Emma*, then tries five bad changes through the same `store.connect()` the app uses. Stop the server first.
+
+> [!example]- data_check.py
+> %% embed _tools/p3_labs/50_break/data_check.py %%
+> ```python
+> """Lab: what does the database let through? Plays a careless admin script.
+> Usage: python data_check.py   (stop the server first: this resets the demo data)
+> """
+> import sqlite3
+>
+> from store import Store
+>
+> store = Store()
+> store.reset_demo()
+> store.borrow(2, "alex")  # Alex borrows Emma
+>
+> BAD = [
+>     ("a loan for a book that doesn't exist", "INSERT INTO loans (book_id, member) VALUES (999, 'sam')"),
+>     ("a loan with no member", "INSERT INTO loans (book_id, member) VALUES (1, NULL)"),
+>     ("minus one copies on the shelf", "UPDATE books SET available = -1 WHERE id = 1"),
+>     ("7 of Emma's 5 copies on the shelf", "UPDATE books SET available = 7 WHERE id = 2"),
+>     ("delete Emma, which Alex still has", "DELETE FROM books WHERE id = 2"),
+> ]
+> for label, sql in BAD:
+>     try:
+>         with store.connect() as db:  # the same connection the app uses
+>             db.execute(sql)
+>         print(f"ACCEPTED  {label}")
+>     except sqlite3.IntegrityError as error:
+>         print(f"refused   {label:<38} {error}")
+>
+> print("\nAlex's 'My loans' screen shows:", store.member_loans("alex"))
+> ```
+
+```bash
+python data_check.py
+```
+
+```text
+ACCEPTED  a loan for a book that doesn't exist
+ACCEPTED  a loan with no member
+ACCEPTED  minus one copies on the shelf
+ACCEPTED  7 of Emma's 5 copies on the shelf
+ACCEPTED  delete Emma, which Alex still has
+
+Alex's 'My loans' screen shows: []
+```
+
+All five went in. The last one explains Alex's empty screen: `member_loans()` joins loans to books, and *Emma* is gone, so the loan silently disappears from the join. It still exists, pointing at nothing. That's an **orphan row**.
+
+> [!bug] The schema has no rules
+> Look at the tables from [[Pagebound - The Running Story|the story page]]: `book_id INTEGER, member TEXT, available INTEGER`. No `NOT NULL`, no `CHECK`, no `REFERENCES`. Every rule lives in Python, so anything that skips the Python skips the rules: a script, a second app, a teammate with a database tool, or a bug. Remember the "4 of 3 copies" bug from [[40 Code Reviews]]? Nothing in the database would have stopped that either.
+
 
 ## The Big Idea
 
@@ -251,6 +317,118 @@ Output:
 Old inactive plus one active is fine
 UNIQUE constraint failed: subscriptions.user_id
 ```
+
+### Lab 2 - Fix It
+
+![[p3-schema-rules.svg]]
+
+*About 15 minutes.* Write the rules into the tables. In `store.py`'s `reset_demo`, replace the three `CREATE TABLE` lines:
+
+```sql
+CREATE TABLE books (
+    id        INTEGER PRIMARY KEY,
+    title     TEXT NOT NULL,
+    copies    INTEGER NOT NULL CHECK (copies >= 0),
+    available INTEGER NOT NULL CHECK (available BETWEEN 0 AND copies),
+    kind      TEXT NOT NULL DEFAULT 'book'
+);
+CREATE TABLE loans (
+    id       INTEGER PRIMARY KEY,
+    book_id  INTEGER NOT NULL REFERENCES books(id),
+    member   TEXT NOT NULL CHECK (member <> ''),
+    returned INTEGER NOT NULL DEFAULT 0 CHECK (returned IN (0, 1)),
+    due_on   TEXT
+);
+CREATE TABLE users (
+    id            INTEGER PRIMARY KEY,
+    name          TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    is_admin      INTEGER NOT NULL DEFAULT 0
+);
+```
+
+`REFERENCES books(id)` with no `ON DELETE` rule means `RESTRICT` (see the table above): you can't delete a book that loans still point at. Also drop `loans` before `books` at the top of `reset_demo`, because loans now depend on books.
+
+**One more line, and it's the one people forget.** SQLite doesn't enforce foreign keys unless *each connection* switches them on. Put it where every connection is made, in `Store.connect()`:
+
+```python
+        db = sqlite3.connect(self.path, timeout=30)
+        db.execute("PRAGMA foreign_keys = ON")  # SQLite: off by default, for every new connection
+```
+
+Run the check again:
+
+```text
+refused   a loan for a book that doesn't exist   FOREIGN KEY constraint failed
+refused   a loan with no member                  NOT NULL constraint failed: loans.member
+refused   minus one copies on the shelf          CHECK constraint failed: available BETWEEN 0 AND copies
+refused   7 of Emma's 5 copies on the shelf      CHECK constraint failed: available BETWEEN 0 AND copies
+refused   delete Emma, which Alex still has      FOREIGN KEY constraint failed
+
+Alex's 'My loans' screen shows: [{'loan_id': 1, 'title': 'Emma', 'due_on': None}]
+```
+
+Try it: delete the `PRAGMA` line and run the check again. The `CHECK` and `NOT NULL` rules still work, but both foreign-key lines say **ACCEPTED** again, with no warning at all. PostgreSQL and MySQL always enforce foreign keys. SQLite needs the switch.
+
+The tests turn each refusal into a promise. `parametrize` runs the same test once for each bad change:
+
+> [!example]- test_schema.py (new)
+> %% embed _tools/p3_labs/50/test_schema.py %%
+> ```python
+> import sqlite3
+>
+> import pytest
+>
+> from store import Store
+>
+>
+> @pytest.fixture
+> def store(tmp_path):
+>     store = Store(str(tmp_path / "test.db"))
+>     store.reset_demo()
+>     store.borrow(2, "alex")
+>     return store
+>
+>
+> @pytest.mark.parametrize("sql", [
+>     "INSERT INTO loans (book_id, member) VALUES (999, 'sam')",  # no such book
+>     "INSERT INTO loans (book_id, member) VALUES (1, NULL)",     # no member
+>     "INSERT INTO loans (book_id, member) VALUES (1, '')",       # empty member
+>     "UPDATE books SET available = -1 WHERE id = 1",             # below zero
+>     "UPDATE books SET available = 7 WHERE id = 2",              # more than the copies
+>     "DELETE FROM books WHERE id = 2",                           # Alex still has it
+>     "INSERT INTO users (name, password_hash) VALUES ('sam', 'x')",  # two sams
+> ])
+> def test_the_database_refuses_bad_data(store, sql):
+>     with pytest.raises(sqlite3.IntegrityError):
+>         with store.connect() as db:
+>             db.execute(sql)
+>
+>
+> def test_good_changes_still_work(store):
+>     assert store.borrow(1, "sam")["result"] == "ok"
+>     assert store.return_book(1)["result"] == "returned"
+>     assert store.member_loans("alex") == []  # loan 1 was Alex's Emma, now returned
+> ```
+
+```text
+.......................................                                  [100%]
+39 passed in 4.56s
+```
+
+> [!note] What about a database that already has data?
+> Pagebound rebuilds its demo data every time it starts, so the new tables apply at once. A real database would need a **migration**. SQLite can't add a `CHECK` or `REFERENCES` to an existing table, so you create the new table, copy the rows across, and swap. First, find the rows that already break the rules, such as orphan loans, and decide what to do with them. See [[#Safe Schema Changes]] below.
+
+> [!success] Fixed, and proven
+> Commit, and add to `LOG.md`:
+>
+> ```markdown
+> ## 50 - The clean-up script that broke the shelves
+> - **What broke:** a script made orphan loans, a shelf count of -1, and loans for a book that didn't exist.
+> - **Why:** every rule lived in Python. The tables accepted anything.
+> - **Fix:** NOT NULL, CHECK (available BETWEEN 0 AND copies), UNIQUE user names and foreign keys,
+>   with PRAGMA foreign_keys = ON in Store.connect(). 8 new tests (39 total).
+> ```
 
 ## Many-to-Many Relationships
 
@@ -548,6 +726,7 @@ Notice `unit_price_cents`. Products' prices change over time, but an old order s
 - [ ] Choose `RESTRICT`, `CASCADE` or `SET NULL`
 - [ ] Store money and time correctly
 - [ ] Use `CHECK`, `UNIQUE` and partial indexes
+- [ ] Make Pagebound's database refuse bad data, and remember SQLite's foreign-key switch
 - [ ] Decide when JSON is acceptable
 - [ ] Write versioned migrations
 - [ ] Rename a column with no downtime

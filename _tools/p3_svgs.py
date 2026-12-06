@@ -264,3 +264,73 @@ def ci_gate():
 PART4 = [access_checks, real_server_test, container_fixes, ci_gate]
 for build in PART4:
     build()
+
+
+# ---------- Part 5: The database as the last line of defense (50-52) ----------
+
+def schema_rules():
+    s = Svg(880, 320, "Rules in the code only vs rules in the tables")
+    s.box(40, 80, 170, 50, "the app", "checks in Python", color="blue")
+    s.box(40, 170, 170, 50, "a clean-up script", "skips the Python", color="red")
+    s.box(330, 115, 200, 70, "pagebound.db", "the last line of defense", color="purple")
+    s.arrow(212, 105, 328, 140)
+    s.arrow(212, 195, 328, 160)
+    rules = [("REFERENCES books(id)", "no orphan loans"), ("NOT NULL", "no loan without a member"),
+             ("CHECK (available BETWEEN 0 AND copies)", "no -1, no 7 of 5"), ("UNIQUE (name)", "no two sams")]
+    for i, (r, why) in enumerate(rules):
+        y = 62 + i * 50
+        s.rect(580, y, 270, 40, "green", rx=6, width=1.2)
+        s.text(715, y + 17, r, size=11, bold=True)
+        s.text(715, y + 32, why, size=10.5, color=MUTED)
+    s.arrow(532, 150, 578, 150)
+    s.text(440, 262, "SQLite: PRAGMA foreign_keys = ON, on every connection, or REFERENCES does nothing",
+           size=12, color="#C94343")
+    s.note("Bad data from any source is refused: 5 of 5 bad changes, each with a clear error.")
+    s.save(OUT + "p3-schema-rules.svg")
+
+
+def index_scan():
+    s = Svg(880, 330, "Finding Alex's loans: read everything, or jump straight there")
+    s.text(220, 62, "SCAN loans", bold=True)
+    for r in range(6):
+        for c in range(12):
+            s.rect(40 + c * 30, 76 + r * 22, 24, 16, "red" if (r, c) != (3, 7) else "green", rx=2, width=1)
+    s.text(220, 230, "reads all 300,000 rows: 13.6 ms", size=12)
+    s.text(220, 250, "3,000,000 rows: 132 ms (10x data, 10x time)", size=11.5, color=MUTED)
+    s.text(650, 62, "SEARCH USING INDEX loans_by_member", bold=True)
+    s.box(590, 78, 120, 34, "a ... z", color="blue", size=11)
+    s.box(510, 140, 110, 34, "a ... m", color="blue", size=11)
+    s.box(670, 140, 110, 34, "n ... z", color="grey", size=11)
+    s.box(500, 196, 130, 30, "alex: loan 1", color="green", size=11)
+    s.arrow(650, 114, 565, 138)
+    s.arrow(650, 114, 725, 138, color="grey")
+    s.arrow(565, 176, 565, 194)
+    s.text(650, 250, "a few steps at any size: 0.3-0.6 ms", size=12)
+    s.note("Price: each insert also updates the index. Loading 300,000 loans: 0.7 s became 3.6 s.")
+    s.save(OUT + "p3-index-scan.svg")
+
+
+def atomic_borrow():
+    s = Svg(880, 290, "Two servers, one book: read-then-write vs one atomic step")
+    s.text(220, 60, "Before: each server has its own lock", bold=True)
+    s.box(40, 76, 160, 44, "server 1", "reads: 3 left", color="blue")
+    s.box(240, 76, 160, 44, "server 2", "reads: 3 left", color="blue")
+    s.box(40, 150, 160, 44, "writes 2", "+ a loan", color="red")
+    s.box(240, 150, 160, 44, "writes 2", "+ a loan", color="red")
+    s.arrow(120, 122, 120, 148)
+    s.arrow(320, 122, 320, 148)
+    s.text(220, 226, "two loans, one copy taken: 6 loans for 3 copies", size=11.5, color="#C94343")
+    s.text(650, 60, "After: the database decides", bold=True)
+    s.rect(480, 76, 360, 118, "green", rx=8)
+    s.text(660, 102, "UPDATE books SET available = available - 1", size=11.5, bold=True)
+    s.text(660, 122, "WHERE id = ? AND available > 0", size=11.5, bold=True)
+    s.text(660, 148, "rowcount 1: you got a copy, now add the loan", size=11)
+    s.text(660, 168, "rowcount 0: none left", size=11)
+    s.text(660, 226, "same transaction: copy and loan saved together", size=11.5, color=MUTED)
+    s.note("A threading.Lock protects one process. The database protects every process.")
+    s.save(OUT + "p3-atomic-borrow.svg")
+
+
+PART5 = [schema_rules, index_scan, atomic_borrow]
+for build in PART5:
+    build()

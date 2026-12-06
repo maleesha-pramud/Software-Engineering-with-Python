@@ -9,7 +9,85 @@ aliases: [Database Indexes, B-tree Index, Composite Index, Covering Index]
 ← [[50 Database Design]] · [[Phase 3 - Start Here|Home]] · **Next:** [[52 Transactions and ACID]] → · [[Software Engineering Roadmap#Indexing|Roadmap card]]
 
 > [!abstract] After this note, you can
-> Predict which index a query will use, design indexes from real queries, and read a query plan to find out why something is slow.
+> Predict which index a query will use, design indexes from real queries, and read a query plan to find out why something is slow. You'll also give [[Pagebound - The Running Story|Pagebound]] a year's worth of data, watch its busiest pages slow down, and make them fast again with two indexes.
+
+> [!bug] Incident Card · Pagebound
+> **Tuesday, 12:30.** The library imported its whole catalogue and ten years of loan history. Lunchtime, the busiest hour: *"'My loans' takes ages to open, and book pages feel sluggish."* Nothing in the code changed. Only the amount of data did.
+>
+> **Your job:** measure how slow, find out why, and fix it, without changing a single query.
+
+## Lab 1 - Break It
+
+*About 10 minutes.* `speed_check.py` fills the database with 100,000 books and 300,000 loans (in under a second, using `executemany`). Then it times the two busiest questions, 20 times each, and asks SQLite how it answered them with `EXPLAIN QUERY PLAN`. Stop the server first.
+
+> [!example]- speed_check.py
+> %% embed _tools/p3_labs/51_break/speed_check.py %%
+> ```python
+> """Lab: Pagebound after a year. 100,000 books and lots of loans. How fast are the busy queries?
+> Usage: python speed_check.py [loans]   (stop the server first: this resets the demo data)
+> """
+> import random
+> import sys
+> import time
+>
+> from store import Store
+>
+> LOANS = int(sys.argv[1]) if len(sys.argv) > 1 else 300_000
+> store = Store()
+> store.reset_demo()
+> store.borrow(2, "alex")  # Alex's one loan: Emma
+> random.seed(1)
+> start = time.perf_counter()
+> with store.connect() as db:
+>     db.executemany("INSERT INTO books (title, copies, available) VALUES (?, 3, 3)",
+>                    [(f"Book {n:06}",) for n in range(100_000)])
+>     db.executemany("INSERT INTO loans (book_id, member, returned) VALUES (?, ?, ?)",
+>                    [(random.randint(1, 100_005), f"member{random.randint(1, 20_000)}",
+>                      int(random.random() < 0.95)) for _ in range(LOANS)])
+>
+>
+> def timed(label, run, sql):
+>     start = time.perf_counter()
+>     for _ in range(20):
+>         run()
+>     ms = (time.perf_counter() - start) / 20 * 1000
+>     with store.connect() as db:
+>         plan = " / ".join(row[3] for row in db.execute("EXPLAIN QUERY PLAN " + sql, ("x",) * sql.count("?")))
+>     print(f"{label:<22} {ms:8.2f} ms   plan: {plan}")
+>
+>
+> print(f"100,005 books and {LOANS + 1:,} loans, loaded in {time.perf_counter() - start:.1f} s.\n")
+> timed("'My loans' for alex", lambda: store.member_loans("alex"),
+>       "SELECT loans.id FROM loans JOIN books ON books.id = loans.book_id"
+>       " WHERE loans.member = ? AND loans.returned = 0")
+> timed("one book's page", lambda: store.get_book(2),
+>       "SELECT COUNT(*) FROM loans WHERE book_id = ? AND returned = 0")
+> ```
+
+```bash
+python speed_check.py
+python speed_check.py 3000000
+```
+
+```text
+100,005 books and 300,001 loans, loaded in 0.7 s.
+
+'My loans' for alex       13.62 ms   plan: SCAN loans / SEARCH books USING INTEGER PRIMARY KEY (rowid=?)
+one book's page           10.80 ms   plan: SCAN loans
+```
+
+```text
+100,005 books and 3,000,001 loans, loaded in 7.4 s.
+
+'My loans' for alex      132.42 ms   plan: SCAN loans / SEARCH books USING INTEGER PRIMARY KEY (rowid=?)
+one book's page          104.54 ms   plan: SCAN loans
+```
+
+(The second run takes about 10 seconds, most of it loading.) **Ten times the loans, ten times slower.** And one request at a time is the *best* case: at lunchtime, many members ask at once.
+
+> [!bug] SCAN loans
+> `SCAN` means SQLite reads **every row** of the table to find Alex's one loan. Its cost grows with the table, that's O(n) from [[16 Complexity Analysis]]. `SEARCH ... USING INTEGER PRIMARY KEY` is the good kind: it jumps straight to the row. The `books` lookup is already fast, because the primary key has an index for free. `loans.member` and `loans.book_id` have none.
+
 
 ## The Big Idea
 
@@ -225,6 +303,56 @@ SEARCH people USING INDEX idx_email_city (email=?)
 ```
 
 This is one reason to avoid `SELECT *`: it prevents covering.
+
+### Lab 2 - Fix It
+
+![[p3-index-scan.svg]]
+
+*About 10 minutes.* Design the indexes from the queries, as the sections above showed. Both busy queries filter on two columns, an equals on the first (`member = ?` or `book_id = ?`) and `returned = 0`. So each gets a composite index, in that order. Add them to `reset_demo` in `store.py`, right after `CREATE TABLE loans`:
+
+```sql
+-- The two busiest questions: "this member's open loans" and "this book's open loans"
+CREATE INDEX loans_by_member ON loans (member, returned);
+CREATE INDEX loans_by_book ON loans (book_id, returned);
+```
+
+No query changes. Run the check again, at both sizes:
+
+```text
+100,005 books and 300,001 loans, loaded in 3.6 s.
+
+'My loans' for alex        0.59 ms   plan: SEARCH loans USING INDEX loans_by_member (member=? AND returned=?) / SEARCH books USING INTEGER PRIMARY KEY (rowid=?)
+one book's page            0.30 ms   plan: SEARCH loans USING COVERING INDEX loans_by_book (book_id=? AND returned=?)
+```
+
+```text
+100,005 books and 3,000,001 loans, loaded in 60.0 s.
+
+'My loans' for alex        0.30 ms   plan: SEARCH loans USING INDEX loans_by_member (member=? AND returned=?) / SEARCH books USING INTEGER PRIMARY KEY (rowid=?)
+one book's page            0.28 ms   plan: SEARCH loans USING COVERING INDEX loans_by_book (book_id=? AND returned=?)
+```
+
+Read the results the way an engineer would:
+- **`SCAN` became `SEARCH ... USING INDEX`.** From 13.6 ms to under a millisecond, and most of what's left is opening the connection.
+- **The time stopped growing.** Ten times the data, and it's no slower. A B-tree needs only a few more steps when the table grows tenfold, O(log n).
+- **`COVERING INDEX`.** Counting a book's open loans needs only `book_id` and `returned`, and both are *in* the index, so SQLite never opens the table ([[#Covering Indexes|see above]]).
+- **The price: loading 300,000 loans took 0.7 s before, 3.6 s now** (and 3 million: 7.4 s before, 60 s now). Every insert must also update two indexes ([[#The Cost of Indexes]]). For Pagebound, a few borrows a minute and thousands of reads, that's an easy trade. For a table that's mostly written, think twice.
+
+`loans_by_book` has a bonus. When you delete a book, the foreign key from [[50 Database Design]] must check for loans that point at it. With this index, that check is a search too, not a scan.
+
+All 39 tests still pass (`39 passed in 4.61s`).
+
+> [!success] Fixed, and proven
+> Commit, and add to `LOG.md`:
+>
+> ```markdown
+> ## 51 - "My loans" slowed down as the library grew
+> - **What broke:** with 300,000 loans, 'My loans' took 13.6 ms and a book page 10.8 ms; ten times the
+>   loans made them ten times slower.
+> - **Why:** EXPLAIN QUERY PLAN said SCAN loans: no index on member or book_id.
+> - **Fix:** two composite indexes, (member, returned) and (book_id, returned). Now 0.3-0.6 ms at any size.
+>   Cost: loading 300,000 loans takes 3.6 s instead of 0.7 s.
+> ```
 
 ## Partial Indexes
 
@@ -468,6 +596,7 @@ Learn more with [Use The Index, Luke](https://use-the-index-luke.com/), a free a
 
 - [ ] Explain why a B-tree needs so few reads
 - [ ] Read a query plan
+- [ ] Find Pagebound's slow queries with EXPLAIN QUERY PLAN, and fix them with indexes designed from the queries
 - [ ] Explain the left-prefix rule
 - [ ] Choose a composite index's column order
 - [ ] Use covering and partial indexes

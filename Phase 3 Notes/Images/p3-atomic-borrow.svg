@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="290" viewBox="0 0 880 290">
+<rect x="1" y="1" width="878" height="288" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="440.0" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#1F2933" font-weight="700">Two servers, one book: read-then-write vs one atomic step</text>
+<text xml:space="preserve" x="220" y="60" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Before: each server has its own lock</text>
+<rect x="40" y="76" width="160" height="44" rx="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="120.0" y="93.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">server 1</text>
+<text xml:space="preserve" x="120.0" y="111.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">reads: 3 left</text>
+<rect x="240" y="76" width="160" height="44" rx="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="320.0" y="93.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">server 2</text>
+<text xml:space="preserve" x="320.0" y="111.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">reads: 3 left</text>
+<rect x="40" y="150" width="160" height="44" rx="8" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="120.0" y="167.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">writes 2</text>
+<text xml:space="preserve" x="120.0" y="185.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">+ a loan</text>
+<rect x="240" y="150" width="160" height="44" rx="8" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="320.0" y="167.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">writes 2</text>
+<text xml:space="preserve" x="320.0" y="185.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">+ a loan</text>
+<line x1="120" y1="122" x2="120" y2="148" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="120.0,148.0 123.5,139.7 116.5,139.7" fill="#5B6672"/>
+<line x1="320" y1="122" x2="320" y2="148" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="320.0,148.0 323.5,139.7 316.5,139.7" fill="#5B6672"/>
+<text xml:space="preserve" x="220" y="226" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#C94343" font-weight="400">two loans, one copy taken: 6 loans for 3 copies</text>
+<text xml:space="preserve" x="650" y="60" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">After: the database decides</text>
+<rect x="480" y="76" width="360" height="118" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="660" y="102" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="700">UPDATE books SET available = available - 1</text>
+<text xml:space="preserve" x="660" y="122" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="700">WHERE id = ? AND available &gt; 0</text>
+<text xml:space="preserve" x="660" y="148" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">rowcount 1: you got a copy, now add the loan</text>
+<text xml:space="preserve" x="660" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">rowcount 0: none left</text>
+<text xml:space="preserve" x="660" y="226" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">same transaction: copy and loan saved together</text>
+<text xml:space="preserve" x="440.0" y="270" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">A threading.Lock protects one process. The database protects every process.</text>
+</svg>

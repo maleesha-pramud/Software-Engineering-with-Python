@@ -9,7 +9,93 @@ aliases: [Transactions, ACID, Commit, Rollback, Write-Ahead Log]
 ← [[51 Indexing]] · [[Phase 3 - Start Here|Home]] · **Next:** [[53 Phase 3 Final Project]] → · [[Software Engineering Roadmap#Transactions and ACID|Roadmap card]]
 
 > [!abstract] After this note, you can
-> Group database changes so that they're safe under crashes and heavy traffic, avoid lost updates, and handle deadlocks.
+> Group database changes so that they're safe under crashes and heavy traffic, avoid lost updates, and handle deadlocks. You'll also watch [[Pagebound - The Running Story|Pagebound]]'s old race come back when it runs as two servers, and fix it for good in the database, then ship release **v0.5**.
+
+> [!bug] Incident Card · Pagebound
+> **Wednesday, 18:00.** Lunchtimes got busy, so IT now runs **two** Pagebound servers behind a load balancer, both using the same database. Today a new book came in with 3 copies. By the evening, **6 members** had a confirmation email, and the shelf said 0.
+>
+> *"Didn't we fix this in note 37? The race check passes!"* It does, on one server.
+>
+> **Your job:** reproduce it with two servers, explain why the old fix stopped working, and fix it so the number of servers doesn't matter.
+
+## Lab 1 - Break It
+
+*About 10 minutes.* `race_check.py` now takes ports. With two, the 20 members are shared between two servers, like a load balancer does:
+
+> [!example]- race_check.py (now with ports)
+> %% embed _tools/p3_labs/52_break/race_check.py %%
+> ```python
+> """20 members press Borrow on Dune at once. Usage: python race_check.py [port ...]
+> With two ports, the members are shared between two servers, like behind a load balancer."""
+> import json
+> import sys
+> import threading
+> import urllib.error
+> import urllib.request
+>
+> PORTS = sys.argv[1:] or ["8000"]
+> BASE = f"http://127.0.0.1:{PORTS[0]}"
+> MEMBERS = 20
+>
+> start_together = threading.Barrier(MEMBERS)
+> statuses = []
+>
+>
+> def borrow(member, port):
+>     body = json.dumps({"book_id": 1, "member": member}).encode()
+>     request = urllib.request.Request(
+>         f"http://127.0.0.1:{port}/borrow", data=body, method="POST", headers={"Content-Type": "application/json"}
+>     )
+>     start_together.wait()  # Everyone presses "Borrow" at the same moment
+>     try:
+>         with urllib.request.urlopen(request) as response:
+>             statuses.append(response.status)
+>     except urllib.error.HTTPError as error:
+>         statuses.append(error.code)
+>
+>
+> threads = [threading.Thread(target=borrow, args=(f"member{i}", PORTS[i % len(PORTS)]))
+>            for i in range(MEMBERS)]
+> for thread in threads:
+>     thread.start()
+> for thread in threads:
+>     thread.join()
+>
+> with urllib.request.urlopen(BASE + "/books/1") as response:
+>     book = json.loads(response.read())
+>
+> servers = f" through {len(PORTS)} servers" if len(PORTS) > 1 else ""
+> print(f"{MEMBERS} members pressed Borrow on '{book['title']}'{servers}, which has {book['copies']} copies.")
+> print(f"Loans handed out: {book['loans']}   Copies left on the shelf: {book['available']}")
+> print("BOSS CHECK:", "PASS" if book["loans"] == book["copies"] and book["available"] == 0 else "FAIL")
+> ```
+
+Start two servers on the same database, in two terminals:
+
+```bash
+python server.py
+PORT=8001 python server.py
+```
+
+(In PowerShell: `$env:PORT="8001"; python server.py`.) Then, in a third terminal:
+
+```bash
+python race_check.py 8000 8001
+```
+
+```text
+20 members pressed Borrow on 'Dune' through 2 servers, which has 3 copies.
+Loans handed out: 6   Copies left on the shelf: 0
+BOSS CHECK: FAIL
+```
+
+Six loans for three copies. It came out the same in three runs; yours may differ a little. With one server (`python race_check.py`), it still says PASS.
+
+> [!bug] A lock that only one process can see
+> The fix from [[37 Concurrency and Parallelism]] was a `threading.Lock`. A lock lives in one process's memory. Server 2 has its own lock and knows nothing about server 1's. Both read "3 available", both write "2", and each hands out a loan: a **lost update**.
+>
+> And the `CHECK (available BETWEEN 0 AND copies)` from [[50 Database Design]] doesn't help: every single write was valid. A constraint checks each row, not the story of how it got there.
+
 
 ## The Big Idea
 
@@ -321,6 +407,118 @@ Welcome!
 That name is taken
 ```
 
+### Lab 2 - Fix It
+
+![[p3-atomic-borrow.svg]]
+
+*About 15 minutes.* Use [[#Fix 1 - Make the Update Atomic|Fix 1]]: let the database check and change the count in **one statement**, inside the same transaction as the new loan. Replace `borrow` in `store.py`:
+
+```python
+    def borrow(self, book_id, member, due_on=None):
+        with self.connect() as db:
+            # One atomic step: take a copy only if one is left. The database locks the row,
+            # so this is safe across threads AND processes.
+            taken = db.execute(
+                "UPDATE books SET available = available - 1 WHERE id = ? AND available > 0", (book_id,)
+            ).rowcount
+            if taken == 0:
+                exists = db.execute("SELECT 1 FROM books WHERE id = ?", (book_id,)).fetchone()
+                return {"result": "none_left" if exists else "no_such_book"}
+            time.sleep(0.01)  # Pretend: check the member's fines, and so on
+            cursor = db.execute(
+                "INSERT INTO loans (book_id, member, due_on) VALUES (?, ?, ?)", (book_id, member, due_on)
+            )
+            return {"result": "ok", "loan_id": cursor.lastrowid, "due_on": due_on}  # saved together
+```
+
+And delete `borrow_lock` (and `import threading`): the database does the locking now, for every process. Why it works:
+- **Atomic.** `available > 0` and `available - 1` happen in one statement, so nobody can sneak in between the check and the change.
+- **One transaction.** The `UPDATE` and the `INSERT` are saved together when the `with` block ends. If anything fails in between (the fines check, a crash), both are undone: no copy taken without a loan, and no loan without a copy taken. That's the **A** in ACID.
+- **Any number of servers.** The `UPDATE` takes SQLite's write lock, and a second server waits (up to the 30-second `timeout` in `connect()`). On PostgreSQL, it would lock just that one row.
+
+The test plays two servers with two `Store` objects. They share the database file and nothing else, just like two processes:
+
+> [!example]- test_race.py (new)
+> %% embed _tools/p3_labs/52/test_race.py %%
+> ```python
+> import threading
+>
+> from store import Store
+>
+>
+> def test_two_servers_never_hand_out_more_copies_than_exist(tmp_path):
+>     path = str(tmp_path / "test.db")
+>     Store(path).reset_demo()
+>     servers = [Store(path), Store(path)]  # like two server processes: nothing shared but the file
+>     start_together = threading.Barrier(10)
+>
+>     def press_borrow(i):
+>         start_together.wait()
+>         servers[i % 2].borrow(1, f"member{i}")
+>
+>     threads = [threading.Thread(target=press_borrow, args=(i,)) for i in range(10)]
+>     for thread in threads:
+>         thread.start()
+>     for thread in threads:
+>         thread.join()
+>
+>     book = Store(path).get_book(1)
+>     assert (book["loans"], book["available"]) == (3, 0)
+>
+>
+> def test_unknown_book_and_empty_shelf(tmp_path):
+>     store = Store(str(tmp_path / "test.db"))
+>     store.reset_demo()
+>     assert store.borrow(99, "sam") == {"result": "no_such_book"}
+>     for member in ["a", "b"]:
+>         store.borrow(4, member)  # the magazine has 1 copy (policies aside, the store just counts)
+>     assert store.borrow(4, "c") == {"result": "none_left"}
+> ```
+
+On the old `borrow`, it fails: `assert (6, 0) == (3, 0)`. On the new one, restart both servers and run the race again:
+
+```text
+20 members pressed Borrow on 'Dune' through 2 servers, which has 3 copies.
+Loans handed out: 3   Copies left on the shelf: 0
+BOSS CHECK: PASS
+```
+
+```text
+.........................................                                [100%]
+41 passed in 5.15s
+```
+
+> [!success] Fixed, and proven
+> Commit, and add to `LOG.md`:
+>
+> ```markdown
+> ## 52 - Two servers, six loans for three copies
+> - **What broke:** with two servers, 20 members got 6 loans of a 3-copy book.
+> - **Why:** note 37's threading.Lock only works inside one process; each server read
+>   "3 available" and wrote back its own answer (a lost update).
+> - **Fix:** one atomic UPDATE ... WHERE available > 0, in the same transaction as the loan.
+>   The lock is gone. test_race.py plays two servers. 41 tests.
+> ```
+
+### Boss Check: Release v0.5
+
+Part 5 is done. The database refuses bad data (50), the busy queries use indexes (51), and borrowing is safe with any number of servers (52). Prove all three, with the server stopped for the first two:
+
+```bash
+python data_check.py
+python speed_check.py
+python -m pytest -q
+```
+
+Every line of `data_check.py` should say `refused`, both plans should say `SEARCH ... USING INDEX`, and all 41 tests pass. Then start **two** servers and run `python race_check.py 8000 8001`: `BOSS CHECK: PASS`. Tag it:
+
+```bash
+git add .
+git commit -m "Database rules, indexes, and atomic borrowing"
+git tag v0.5
+git push --tags
+```
+
 ## Isolation Levels
 
 Stronger isolation is safer, but slower. Databases let you choose.
@@ -559,6 +757,7 @@ COMMIT
 - [ ] Use commit and rollback in code
 - [ ] Choose good transaction boundaries
 - [ ] Fix a lost update with an atomic statement
+- [ ] Reproduce Pagebound's race with two servers, and fix it in the database so any number of servers is safe
 - [ ] Use optimistic locking
 - [ ] Explain the isolation levels and write skew
 - [ ] Retry after a deadlock

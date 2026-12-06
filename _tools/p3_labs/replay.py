@@ -3,12 +3,12 @@
 Usage: python _tools/p3_labs/replay.py RUN_DIR [notes...]
 Each note folder holds the files that note adds or changes (its final state).
 A "<note>_break" folder, if present, is copied first: the files of Lab 1 (Break It).
-Steps: ["run", args...] runs python; ["server"] starts server.py in the background;
-["stop"] stops that server (only that process); ["copy", folder] copies a folder in;
+Steps: ["run", args...] runs python; ["server", port?] starts server.py in the background;
+["stop"] stops the servers this script started (only those); ["copy", folder] copies a folder in;
 ["rm", file] deletes a file from the run folder; ["file", folder, name] copies one file.
 Needs pytest in the Python that runs it.
 """
-import os, shutil, subprocess, sys, time
+import atexit, os, shutil, subprocess, sys, time
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
@@ -67,6 +67,13 @@ LABS = {
            ["run", "ci_local.py", "--skip", "docker"], ["copy", "49"],
            ["run", "ci_local.py", "--skip", "docker"], ["server"], ["run", "owasp_check.py"],
            ["run", "race_check.py"], ["stop"]],
+    "50": [["run", "data_check.py"], ["copy", "50"], ["run", "data_check.py"], ["run", "-m", "pytest", "-q"]],
+    "51": [["run", "speed_check.py"], ["copy", "51"], ["run", "speed_check.py"], ["run", "-m", "pytest", "-q"]],
+    "52": [["server"], ["server", "8001"], ["run", "race_check.py", "8000", "8001"], ["stop"],
+           ["file", "52", "test_race.py"], ["run", "-m", "pytest", "-q", "test_race.py"], ["copy", "52"],
+           ["server"], ["server", "8001"], ["run", "race_check.py", "8000", "8001"], ["stop"],
+           ["server"], ["run", "snapshot.py"], ["stop"], ["run", "data_check.py"],
+           ["run", "-m", "pytest", "-q"]],
 }
 
 shutil.rmtree(run, ignore_errors=True)
@@ -74,7 +81,7 @@ run.mkdir(parents=True)
 for f in (here / "starter").iterdir():
     shutil.copy(f, run)
 
-server = None
+servers = []  # only the servers this script started
 
 
 def copy(folder):
@@ -83,8 +90,14 @@ def copy(folder):
             shutil.copy(f, run)
 
 
-import atexit
-atexit.register(lambda: server and server.terminate())
+def stop_servers():
+    for server in servers:
+        server.terminate()
+        server.wait()
+    servers.clear()
+
+
+atexit.register(stop_servers)
 
 for note in notes:
     if (here / f"{note}_break").exists():
@@ -98,17 +111,14 @@ for note in notes:
             shutil.copy(here / args[0] / args[1], run)
         elif kind == "rm":
             (run / args[0]).unlink(missing_ok=True)
-        elif kind == "server":
-            server = subprocess.Popen([sys.executable, "-u", "server.py"], cwd=run,
-                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        elif kind == "server":  # ["server"] or ["server", port]
+            env = {**os.environ, "PORT": args[0]} if args else None
+            servers.append(subprocess.Popen([sys.executable, "-u", "server.py"], cwd=run, env=env,
+                                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
             time.sleep(1.5)
-            print(f"\n===== note {note}: server started")
+            print(f"\n===== note {note}: server started{' on port ' + args[0] if args else ''}")
         elif kind == "stop":
-            server.terminate()
-            server.wait()
-            server = None
+            stop_servers()
         else:
             print(f"\n===== note {note}: python {' '.join(args)}", flush=True)
             subprocess.run([sys.executable, *args], cwd=run)
-if server:
-    server.terminate()
