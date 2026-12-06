@@ -44,6 +44,8 @@ Technical communication is **engineering for human heads**. Your reader is busy,
 
 ### 1. Conclusion first (the "BLUF")
 
+![[p4-bluf.svg]]
+
 BLUF means **bottom line up front**. Say the outcome in the first sentence, then the detail, in order of importance. A reader who stops after one line should still act correctly.
 
 | Story order (bad) | Conclusion first (good) |
@@ -51,6 +53,8 @@ BLUF means **bottom line up front**. Say the outcome in the first sentence, then
 | "At 19:05 I noticed the worker had stopped, so I looked at the logs, and then..." | "Confirmation emails stopped for 3 hours tonight. They are all sent now. No loans or data were lost." |
 
 ### 2. Know your reader
+
+![[p4-three-readers.svg]]
 
 Ask three questions before you write: **Who** is reading? **What do they already know?** **What should they do afterwards?**
 
@@ -61,6 +65,8 @@ Ask three questions before you write: **Who** is reading? **What do they already
 | **Your boss** | Impact, risk, cost, whether it's over | The debugging story |
 
 ### 3. A clear status update has five parts
+
+![[p4-five-part-update.svg]]
 
 1. **Status** in one line (fixed, in progress, blocked).
 2. **Impact**: who was affected, how, and for how long.

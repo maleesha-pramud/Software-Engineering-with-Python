@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="250" viewBox="0 0 820 250">
+<rect x="1" y="1" width="818" height="248" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" text-anchor="middle" fill="#1F2933" font-weight="700">A 45-minute system design, as a budget</text>
+<rect x="30" y="76" width="81.44444444444444" height="64" rx="6" fill="#FDE9D3" stroke="#D97A1E" stroke-width="1.6"/>
+<text xml:space="preserve" x="72.2" y="102.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="700">Clarify</text>
+<text xml:space="preserve" x="72.2" y="124.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">5 min</text>
+<text xml:space="preserve" x="72.2" y="68.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">1</text>
+<rect x="114.44444444444444" y="76" width="81.44444444444444" height="64" rx="6" fill="#FFF4C2" stroke="#B58900" stroke-width="1.6"/>
+<text xml:space="preserve" x="156.7" y="102.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="700">Estimate</text>
+<text xml:space="preserve" x="156.7" y="124.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">5 min</text>
+<text xml:space="preserve" x="156.7" y="68.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">2</text>
+<rect x="198.88888888888889" y="76" width="165.88888888888889" height="64" rx="6" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="283.3" y="102.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Data and API</text>
+<text xml:space="preserve" x="283.3" y="124.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">10 min</text>
+<text xml:space="preserve" x="283.3" y="68.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">3</text>
+<rect x="367.77777777777777" y="76" width="165.88888888888889" height="64" rx="6" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="452.2" y="102.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Components</text>
+<text xml:space="preserve" x="452.2" y="124.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">10 min</text>
+<text xml:space="preserve" x="452.2" y="68.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">4</text>
+<rect x="536.6666666666666" y="76" width="165.88888888888889" height="64" rx="6" fill="#EAE3F8" stroke="#7452B8" stroke-width="1.6"/>
+<text xml:space="preserve" x="621.1" y="102.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Bottlenecks, failures</text>
+<text xml:space="preserve" x="621.1" y="124.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">10 min</text>
+<text xml:space="preserve" x="621.1" y="68.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">5</text>
+<rect x="705.5555555555555" y="76" width="81.44444444444444" height="64" rx="6" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="747.8" y="102.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="700">Evolve</text>
+<text xml:space="preserve" x="747.8" y="124.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">5 min</text>
+<text xml:space="preserve" x="747.8" y="68.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">6</text>
+<text xml:space="preserve" x="30.0" y="162.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">0 min</text>
+<line x1="30.0" y1="142.0" x2="30.0" y2="150.0" stroke="#5B6672" stroke-width="1"/>
+<text xml:space="preserve" x="283.3" y="162.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">15 min</text>
+<line x1="283.3" y1="142.0" x2="283.3" y2="150.0" stroke="#5B6672" stroke-width="1"/>
+<text xml:space="preserve" x="536.7" y="162.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">30 min</text>
+<line x1="536.7" y1="142.0" x2="536.7" y2="150.0" stroke="#5B6672" stroke-width="1"/>
+<text xml:space="preserve" x="790.0" y="162.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">45 min</text>
+<line x1="790.0" y1="142.0" x2="790.0" y2="150.0" stroke="#5B6672" stroke-width="1"/>
+<text xml:space="preserve" x="410.0" y="196.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#5B6672" font-weight="400">Most of the time goes to the middle: what you store, what you call, and what breaks.</text>
+<text xml:space="preserve" x="410.0" y="218.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#5B6672" font-weight="400">Skipping steps 1 and 2 is the classic mistake: boxes and buzzwords with no numbers behind them.</text>
+</svg>

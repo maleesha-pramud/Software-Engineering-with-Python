@@ -148,6 +148,8 @@ Write the baseline in `LOG.md` before you change anything. Every later number ne
 
 ### Two ways to grow
 
+![[p4-up-vs-out.svg]]
+
 | | Vertical ("scale up") | Horizontal ("scale out") |
 |---|---|---|
 | **Means** | A bigger machine | More machines |
@@ -172,6 +174,8 @@ Stop when you meet your goal. Speed beyond what you need is wasted effort.
 
 If **10%** of the work can't be done in parallel (for example, every request must write to the same database file), then even with a thousand servers, you can't be more than **10 times** faster. The shared, serial part sets the ceiling. That is **Amdahl's Law**, and it explains Round 3 below.
 
+![[p4-amdahl.svg]]
+
 ### Back-of-the-envelope capacity planning
 
 You don't need a perfect model, just a good guess with the right *size*. For example:
@@ -179,6 +183,8 @@ You don't need a perfect model, just a good guess with the right *size*. For exa
 - 5,000 members. In the busiest hour, say 10% are active: 500 people.
 - Each does about one session (4 requests) every 2 minutes: 500 × 4 / 120 ≈ **17 requests per second**.
 - Times 10 (the three new libraries): about **170 requests per second**, and a peak maybe 3 times that: **500 per second**.
+
+![[p4-capacity-chain.svg]]
 
 Now compare with measurements: reads ran at over 1,000 requests per second, but *mixed* sessions with writes ran at only 25 members (100 requests) per second. The **writes** are the gap. That tells you where to look.
 
@@ -388,6 +394,8 @@ PORTS=8000,8001 python loadtest.py 200 20
 Better, but **not double**: about 70 became about 80. Try a heavier test (`400 40`) and you'll see roughly 100. Why isn't it twice as fast? Both copies write into **the same database file**, and writes take turns. That's Amdahl's Law, and it's a real finding. For reads, two copies *do* scale well (a pure read test went from about 1,200 to about 2,200 requests per second in my tests). To scale *writes* further, you would move to a database server such as PostgreSQL, and use [[Software Engineering Roadmap#Database Replication|replication]] and partitioning. That's the next big step, and you now have the numbers to justify it.
 
 ### Write it down
+
+![[p4-rounds-chart.svg]]
 
 Fill a table in `LOG.md`. This is the proof you show your boss:
 

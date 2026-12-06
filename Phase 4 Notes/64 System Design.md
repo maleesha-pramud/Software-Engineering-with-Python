@@ -52,6 +52,8 @@ python collide.py
 Clashes: 317
 ```
 
+![[p4-birthday.svg]]
+
 > [!bug] Fourteen million codes, and we already clash at 100,000 links
 > Fourteen million sounds huge. But with random choices, two links get the same code far sooner than you'd expect. (This is the **birthday problem**: in a room of 23 people, two probably share a birthday.) Each clash means a poster that opens **the wrong book**. A design that "feels fine" can be broken by simple arithmetic, and you can find that out **in five minutes** and not after the posters are printed.
 
@@ -69,6 +71,8 @@ A reliable order of work, with a rough time budget for a 45-minute design sessio
 | 4. **Components** | Which boxes, and how do they talk? | 10 |
 | 5. **Bottlenecks and failures** | What breaks first? What if X dies? | 10 |
 | 6. **Evolve** | What changes if we grow 10 times? | 5 |
+
+![[p4-design-steps.svg]]
 
 > [!tip] Skip no step
 > The most common mistake is to jump to boxes and buzzwords ("we'll use Kafka and microservices") before knowing the size. A design that can't say *why* is just decoration.
@@ -227,6 +231,8 @@ python -c "from shortener import encode; print(encode(100000), encode(62**7 - 1)
 ```text
 q0U ZZZZZZZ
 ```
+
+![[p4-base62.svg]]
 
 Seven characters reach 62⁷ − 1, about **3.5 trillion** links. Tests prove the claims:
 

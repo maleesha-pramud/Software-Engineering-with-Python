@@ -13,18 +13,7 @@ aliases: [Phase 4 Project, Own Pagebound, Release Check, Pagebound v2.0]
 
 ## What You Have Built
 
-```mermaid
-flowchart LR
-    M[Member's phone] -- retry with Idempotency-Key --> W[Web layer]
-    W --> S[Service: use cases]
-    S --> D[Domain rules]
-    S --> C[(Cache: popular list)]
-    S --> R[Repository: SQLite]
-    S -- notify --> Q[(Durable queue)]
-    Q --> K[Email worker]
-    W -- logs and metrics --> O[server.log and /metrics]
-    T[Terraform] -- settings --> W
-```
+![[p4-final-architecture.svg]]
 
 | Piece | What it does | Where you learned it |
 |---|---|---|
@@ -132,6 +121,8 @@ SLO 2  Borrow < 300 ms  target 95.0%   actual 100.0%   OK
 RELEASE CHECK: PASS, tag v2.0
 ```
 
+![[p4-release-check.svg]]
+
 > [!success] One command, the whole story
 > The tests guard the **rules** and the **design**. The load test guards **speed and stability**. The SLOs guard **what users feel**. Together they say: *safe to ship*.
 
@@ -196,6 +187,8 @@ git push --tags
 ```
 
 Then read your `LOG.md` from top to bottom. You'll find about **fifteen real stories**, each with a number:
+
+![[p4-season-results.svg]]
 
 | # | Story | The number |
 |---|---|---|

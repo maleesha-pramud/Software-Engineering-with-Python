@@ -96,23 +96,7 @@ Clean Architecture has one rule, called the **dependency rule**:
 > [!important] Source code dependencies point inward only
 > Inner circles hold business rules. Outer circles hold details: databases, web frameworks, email services. **Inner code never imports outer code.**
 
-```mermaid
-flowchart LR
-    subgraph Outside
-        W[Web adapter]
-        R[SQLite adapter]
-        E[Email adapter]
-    end
-    subgraph Inside
-        U[Use cases]
-        D[Domain rules]
-    end
-    W --> U
-    U --> D
-    R -. implements .-> P[Ports]
-    E -. implements .-> P
-    U --> P
-```
+![[p4-clean-circles.svg]]
 
 | Circle | Pagebound file | Holds | Imports |
 |---|---|---|---|
@@ -123,9 +107,13 @@ flowchart LR
 
 ### Ports and adapters (hexagonal architecture)
 
+![[p4-ports-adapters.svg]]
+
 The core says what it **needs** (a *port*): "something that can find a book and take a copy". An *adapter* plugs into that port: `SqliteRepo` for production, `MemoryRepo` for tests. This idea is called **ports and adapters**, or **hexagonal architecture**. It is the same dependency rule in different words.
 
 The trick is **inversion**. Normally the rules would call the database, so the rules depend on the database. Here the rules define the port, and the database adapter depends on *them*. The arrow flips.
+
+![[p4-dependency-flip.svg]]
 
 > [!tip] You already did half of it
 > In [[54 Layered Architecture]] you passed the repository and the email sender into `Lending`. That's the key move. Now you name the doors, and guard them.

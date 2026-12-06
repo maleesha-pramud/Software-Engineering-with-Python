@@ -152,6 +152,8 @@ In the 1990s engineers at Sun wrote down [eight false beliefs](https://en.wikipe
 
 ### Slow or dead? You can't tell
 
+![[p4-four-silences.svg]]
+
 Your phone waits 3 seconds and hears nothing. What happened?
 
 | Possibility | What the phone sees |
@@ -173,9 +175,13 @@ The standard trick is an **idempotency key**:
 2. It sends the key with the request, and **reuses the same key for every retry**.
 3. The server remembers `key → answer`. A repeated key doesn't run the work again. It **replays the saved answer**.
 
+![[p4-idempotency-key.svg]]
+
 Payment companies and email providers use this everywhere. The header is usually called `Idempotency-Key`.
 
 ### Retry wisely
+
+![[p4-backoff.svg]]
 
 Retrying is good, but with care: wait a bit longer each time (**exponential backoff**), add a little randomness (**jitter**) so thousands of phones don't retry in the same moment, and **stop after a few tries**. Without limits, a retry storm can finish off a server that was merely struggling.
 
@@ -456,6 +462,8 @@ worker  t=1  starts up
 worker  t=6  receives: job: email the member
 worker  t=7  email sent
 ```
+
+![[p4-lamport-lanes.svg]]
 
 Look at the `worker`. When it starts up it has no idea about the loan, so its clock is 1. When the job arrives with `t=5`, it jumps to **6**. After that, "email sent" (7) is correctly ordered after "saves the loan" (4), without any real clock. And `worker t=1` has no order with `phone t=1`: they were independent.
 

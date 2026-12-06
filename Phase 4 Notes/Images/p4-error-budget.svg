@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300">
+<rect x="1" y="1" width="818" height="298" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" text-anchor="middle" fill="#1F2933" font-weight="700">The error budget: how much failure you can afford</text>
+<text xml:space="preserve" x="60.0" y="70.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="start" fill="#1F2933" font-weight="700">Error budget for 99.5% over 30 days: about 3.6 hours of failure</text>
+<rect x="60" y="86" width="153.55555555555554" height="40" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="137.8" y="111.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="700">bad deploy · 0.8 h</text>
+<rect x="215.55555555555554" y="86" width="211.8888888888889" height="40" rx="4" fill="#FDE9D3" stroke="#D97A1E" stroke-width="1.6"/>
+<text xml:space="preserve" x="322.5" y="111.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="700">worker down · 1.1 h</text>
+<rect x="429.44444444444446" y="86" width="330.55555555555554" height="40" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="594.7" y="111.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">left: 1.7 h</text>
+<rect x="60" y="170" width="330" height="76" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="225.0" y="203.4" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#1F2933" font-weight="700">Budget left?</text>
+<text xml:space="preserve" x="225.0" y="221.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">Ship features, take sensible risks.</text>
+<rect x="430" y="170" width="330" height="76" rx="8" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="595.0" y="203.4" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#1F2933" font-weight="700">Budget spent?</text>
+<text xml:space="preserve" x="595.0" y="221.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">Pause features. Fix reliability first.</text>
+<text xml:space="preserve" x="410.0" y="280.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#5B6672" font-weight="400">Example month. The budget turns “features or reliability?” from an argument into a number.</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="290" viewBox="0 0 820 290">
+<rect x="1" y="1" width="818" height="288" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" text-anchor="middle" fill="#1F2933" font-weight="700">Where does the monthly bill go?</text>
+<text xml:space="preserve" x="210.0" y="83.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="400">App servers (2)</text>
+<rect x="220" y="66" width="420.0" height="26" rx="4" fill="#7452B8" opacity="0.9"/>
+<text xml:space="preserve" x="648.0" y="83.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="700">$29.20</text>
+<text xml:space="preserve" x="210.0" y="123.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="400">Managed database</text>
+<rect x="220" y="106" width="315.0" height="26" rx="4" fill="#7452B8" opacity="0.9"/>
+<text xml:space="preserve" x="543.0" y="123.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="700">$21.90</text>
+<text xml:space="preserve" x="210.0" y="163.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="400">Data going out</text>
+<rect x="220" y="146" width="194.2" height="26" rx="4" fill="#7452B8" opacity="0.9"/>
+<text xml:space="preserve" x="422.2" y="163.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="700">$13.50</text>
+<text xml:space="preserve" x="210.0" y="203.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="400">Storage</text>
+<rect x="220" y="186" width="28.8" height="26" rx="4" fill="#7452B8" opacity="0.9"/>
+<text xml:space="preserve" x="256.8" y="203.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="700">$2.00</text>
+<line x1="220.0" y1="60.0" x2="220.0" y2="218.0" stroke="#5B6672" stroke-width="1"/>
+<text xml:space="preserve" x="410.0" y="236.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="700">Total: $66.60 a month</text>
+<text xml:space="preserve" x="410.0" y="262.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#5B6672" font-weight="400">From cost.py, with MADE-UP example prices. The method is the lesson: count, multiply, add up.</text>
+</svg>

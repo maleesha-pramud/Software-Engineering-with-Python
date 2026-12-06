@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="372" viewBox="0 0 820 372">
+<rect x="1" y="1" width="818" height="370" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" text-anchor="middle" fill="#1F2933" font-weight="700">An idempotency key turns a retry into a replay</text>
+<rect x="40" y="50" width="140" height="34" rx="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="110.0" y="71.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#1F2933" font-weight="700">Phone</text>
+<line x1="110.0" y1="84.0" x2="110.0" y2="340.0" stroke="#5B6672" stroke-width="1.4" stroke-dasharray="4 4"/>
+<rect x="340" y="50" width="140" height="34" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="410.0" y="71.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#1F2933" font-weight="700">Pagebound</text>
+<line x1="410.0" y1="84.0" x2="410.0" y2="340.0" stroke="#5B6672" stroke-width="1.4" stroke-dasharray="4 4"/>
+<rect x="610" y="50" width="140" height="34" rx="8" fill="#FFF4C2" stroke="#B58900" stroke-width="1.6"/>
+<text xml:space="preserve" x="680.0" y="71.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#1F2933" font-weight="700">Key store</text>
+<line x1="680.0" y1="84.0" x2="680.0" y2="340.0" stroke="#5B6672" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="110.0" y1="110.0" x2="405.0" y2="110.0" stroke="#5B6672" stroke-width="2"/>
+<polygon points="405.0,110.0 396.8,113.7 396.8,106.3" fill="#5B6672"/>
+<text xml:space="preserve" x="258.0" y="102.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="700">Borrow · key = 7f3a</text>
+<line x1="410.0" y1="134.0" x2="675.0" y2="134.0" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="675.0,134.0 666.8,137.7 666.8,130.3" fill="#5B6672"/>
+<text xml:space="preserve" x="545.0" y="128.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">seen 7f3a? no</text>
+<rect x="400" y="144" width="20" height="26" rx="3" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="430.0" y="162.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="start" fill="#1F2933" font-weight="700">borrow ONE copy</text>
+<line x1="410.0" y1="196.0" x2="675.0" y2="196.0" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="675.0,196.0 666.8,199.7 666.8,192.3" fill="#5B6672"/>
+<text xml:space="preserve" x="545.0" y="190.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">save 7f3a → 201 ok</text>
+<line x1="405.0" y1="218.0" x2="230.0" y2="218.0" stroke="#C94343" stroke-width="1.8" stroke-dasharray="6 5"/>
+<polygon points="230.0,218.0 238.2,214.3 238.2,221.7" fill="#C94343"/>
+<circle cx="214" cy="218" r="9.0" fill="#FBFCFD" stroke="#C94343" stroke-width="1.8"/>
+<path d="M211.0,215.0 L217.0,221.0 M217.0,215.0 L211.0,221.0" stroke="#C94343" stroke-width="2.4" stroke-linecap="round"/>
+<text xml:space="preserve" x="310.0" y="236.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#C94343" font-weight="700">reply lost</text>
+<line x1="110.0" y1="262.0" x2="405.0" y2="262.0" stroke="#5B6672" stroke-width="2"/>
+<polygon points="405.0,262.0 396.8,265.7 396.8,258.3" fill="#5B6672"/>
+<text xml:space="preserve" x="258.0" y="254.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="700">retry · SAME key 7f3a</text>
+<line x1="410.0" y1="284.0" x2="675.0" y2="284.0" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="675.0,284.0 666.8,287.7 666.8,280.3" fill="#5B6672"/>
+<text xml:space="preserve" x="545.0" y="278.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#2E8B57" font-weight="700">seen 7f3a? YES</text>
+<line x1="405.0" y1="312.0" x2="115.0" y2="312.0" stroke="#2E8B57" stroke-width="2"/>
+<polygon points="115.0,312.0 123.2,308.3 123.2,315.7" fill="#2E8B57"/>
+<text xml:space="preserve" x="258.0" y="306.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#2E8B57" font-weight="700">replay: 201 ok (no new loan)</text>
+<text xml:space="preserve" x="410.0" y="360.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#5B6672" font-weight="400">One tap, one key, one loan. The key is made when the member taps, and reused for every retry.</text>
+</svg>

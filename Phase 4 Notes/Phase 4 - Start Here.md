@@ -11,6 +11,8 @@ aliases: [Phase 4, Phase 4 Home]
 
 This is Phase 4 of the [[Software Engineering Roadmap#Recommended Study Order|Software Engineering Roadmap]]. Finish [[Phase 3 - Start Here|Phase 3]] first. The roadmap suggests about 2 to 3 years for this phase. Most of that is **real work**, because ownership is learned by owning things. These notes cover the study part, and take about a year at 8 to 10 hours a week.
 
+![[p4-phase-map.svg]]
+
 ## How These Notes Teach
 
 Every note works the same way, as in Phase 3. But now there are **no short examples**: you grow **one system**.

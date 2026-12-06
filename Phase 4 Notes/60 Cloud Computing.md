@@ -68,15 +68,7 @@ CLOUD CHECK: FAIL
 
 ### Who looks after what?
 
-```mermaid
-flowchart TD
-    A[On your own machine: you manage everything]
-    B[IaaS: rent servers. You manage OS, runtime, app]
-    C[PaaS: rent a platform. You manage app and data]
-    D[FaaS or serverless: rent function calls. You manage code]
-    E[SaaS: rent the finished software. You manage settings]
-    A --> B --> C --> D --> E
-```
+![[p4-responsibility.svg]]
 
 | Model | You rent | Example | You still own |
 |---|---|---|---|
@@ -89,6 +81,8 @@ flowchart TD
 > The provider secures the **cloud** (buildings, hardware, hypervisors). You secure **what you put in it**: your accounts, settings, code and data. Most cloud breaches are the customer's settings, like a public storage bucket, and not the provider.
 
 ### The building blocks
+
+![[p4-region-zones.svg]]
 
 - **Regions and availability zones (AZs).** A **region** is a part of the world (for example "Western Europe") with several separate data centres called **zones**. Spread your servers over two zones, and one power cut can't take you down. Choose a region near your users, and mind the law about where data may live.
 - **Compute:** virtual machines, containers ([[48 Docker]]), or functions.
@@ -118,6 +112,8 @@ Cloud bills are **usage-based**, so every design choice has a price: always-on s
 > With serverless you upload a function and the provider runs it **only when called**, and scales it from zero to thousands. You pay per call, not per hour. It's great for spiky or rare work (resize an image after upload). The costs: startup delay for rarely used functions (*cold starts*), time limits, and being tied to one provider's tools.
 
 ## Make It Cloud-Ready: Settings from the Environment
+
+![[p4-config-env.svg]]
 
 The [Twelve-Factor App](https://12factor.net/) is a list of habits for apps that run well in the cloud. The ones we need today:
 
@@ -250,6 +246,8 @@ storage      $    2.00
 traffic      $   13.50
 TOTAL        $   66.60 a month
 ```
+
+![[p4-cost-bars.svg]]
 
 Which line would you cut first if the boss says "$40"? (You'll think about it in Practice.)
 

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" viewBox="0 0 820 330">
+<rect x="1" y="1" width="818" height="328" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" text-anchor="middle" fill="#1F2933" font-weight="700">An aggregate: a wall around the rules, with one door</text>
+<rect x="260" y="66" width="300" height="200" rx="14" fill="#FDE9D3" stroke="#D97A1E" stroke-width="2.4"/>
+<text xml:space="preserve" x="410.0" y="92.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="700">Loan (an aggregate)</text>
+<text xml:space="preserve" x="410.0" y="122.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">due_on = borrowed_on + 14 days</text>
+<text xml:space="preserve" x="410.0" y="144.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">returned_on</text>
+<text xml:space="preserve" x="410.0" y="166.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">events: LoanStarted, LoanReturned</text>
+<text xml:space="preserve" x="410.0" y="200.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Rules it guards:</text>
+<text xml:space="preserve" x="410.0" y="220.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">can't be returned twice · fee at most $10</text>
+<rect x="555" y="140" width="14" height="60" rx="3" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="410.0" y="250.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#2E8B57" font-weight="700">the only door: give_back(today)</text>
+<rect x="630" y="130" width="160" height="76" rx="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="710.0" y="163.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">service.py</text>
+<text xml:space="preserve" x="710.0" y="181.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">loan.give_back(today)</text>
+<line x1="628.0" y1="170.0" x2="572.0" y2="170.0" stroke="#2E8B57" stroke-width="2.2"/>
+<polygon points="572.0,170.0 580.2,166.3 580.2,173.7" fill="#2E8B57"/>
+<circle cx="600" cy="150" r="11.0" fill="#FBFCFD" stroke="#2E8B57" stroke-width="1.8"/>
+<path d="M595.2,150 L599.2,154.0 L605.6,145.6" fill="none" stroke="#2E8B57" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="130" width="170" height="76" rx="8" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="115.0" y="163.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Some other code</text>
+<text xml:space="preserve" x="115.0" y="181.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">loan.returned_on = x</text>
+<line x1="200.0" y1="168.0" x2="252.0" y2="168.0" stroke="#C94343" stroke-width="2.2"/>
+<polygon points="252.0,168.0 243.8,171.7 243.8,164.3" fill="#C94343"/>
+<circle cx="226" cy="146" r="11.0" fill="#FBFCFD" stroke="#C94343" stroke-width="1.8"/>
+<path d="M222.0,142.0 L230.0,150.0 M230.0,142.0 L222.0,150.0" stroke="#C94343" stroke-width="2.4" stroke-linecap="round"/>
+<text xml:space="preserve" x="115.0" y="228.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#C94343" font-weight="700">Blocked: change it only</text>
+<text xml:space="preserve" x="115.0" y="244.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#C94343" font-weight="700">through its own methods</text>
+<text xml:space="preserve" x="410.0" y="306.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#5B6672" font-weight="400">One door means the rules live in one place. Nobody can make a loan that is half-returned.</text>
+</svg>

@@ -89,6 +89,8 @@ ENV CHECK: FAIL
 
 **Infrastructure as Code (IaC)** means you describe your servers, networks, databases and settings in **files**, keep them in Git, and let a tool make reality match them. You get what you already get for code: **history, review, repeatability and rollback**.
 
+![[p4-snowflake-vs-code.svg]]
+
 | Hand-made (a "snowflake") | Infrastructure as Code |
 |---|---|
 | Clicks in a web console | Text files in Git |
@@ -114,6 +116,8 @@ flowchart LR
 The **plan** is the safety net. It says: *"I will add 1, change 0, destroy 0"* **before** anything happens. In a team, you attach the plan to the pull request, and someone checks it.
 
 ### State
+
+![[p4-code-state-reality.svg]]
 
 Terraform remembers what it made in a **state file**. It compares three things: your code (what you want), the state (what it thinks exists) and reality (what really exists). Two big rules:
 

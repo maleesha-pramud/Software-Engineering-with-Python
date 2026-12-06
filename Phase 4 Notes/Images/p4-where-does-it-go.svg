@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="320" viewBox="0 0 820 320">
+<rect x="1" y="1" width="818" height="318" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" text-anchor="middle" fill="#1F2933" font-weight="700">Where does it go? Ask what would force it to change</text>
+<rect x="260" y="52" width="300" height="54" rx="8" fill="#EEF1F4" stroke="#8A949E" stroke-width="1.6"/>
+<text xml:space="preserve" x="410.0" y="74.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#1F2933" font-weight="700">A new piece of code.</text>
+<text xml:space="preserve" x="410.0" y="93.1" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#5B6672" font-weight="400">What would force it to change?</text>
+<path d="M410.0,106.0 L410.0,124.0 L155.0,124.0 L155.0,142.0" fill="none" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="155.0,142.0 151.3,133.8 158.7,133.8" fill="#5B6672"/>
+<text xml:space="preserve" x="155.0" y="160.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">If it changes when: The URL or the JSON shape</text>
+<rect x="40" y="170" width="230" height="120" rx="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="155.0" y="196.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="700">Web layer</text>
+<text xml:space="preserve" x="155.0" y="215.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">web.py</text>
+<text xml:space="preserve" x="155.0" y="244.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">e.g. 404 when a book is missing</text>
+<text xml:space="preserve" x="155.0" y="266.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">e.g. Read the request body</text>
+<path d="M410.0,106.0 L410.0,124.0 L410.0,124.0 L410.0,142.0" fill="none" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="410.0,142.0 406.3,133.8 413.7,133.8" fill="#5B6672"/>
+<text xml:space="preserve" x="410.0" y="160.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">If it changes when: A business rule</text>
+<rect x="295" y="170" width="230" height="120" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="410.0" y="196.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="700">Service layer</text>
+<text xml:space="preserve" x="410.0" y="215.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">service.py</text>
+<text xml:space="preserve" x="410.0" y="244.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">e.g. 3 books becomes 5</text>
+<text xml:space="preserve" x="410.0" y="266.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">e.g. No borrowing with fees</text>
+<path d="M410.0,106.0 L410.0,124.0 L665.0,124.0 L665.0,142.0" fill="none" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="665.0,142.0 661.3,133.8 668.7,133.8" fill="#5B6672"/>
+<text xml:space="preserve" x="665.0" y="160.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">If it changes when: The database or a table</text>
+<rect x="550" y="170" width="230" height="120" rx="8" fill="#EAE3F8" stroke="#7452B8" stroke-width="1.6"/>
+<text xml:space="preserve" x="665.0" y="196.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="700">Data layer</text>
+<text xml:space="preserve" x="665.0" y="215.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">repo.py</text>
+<text xml:space="preserve" x="665.0" y="244.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">e.g. SQL to find a member's loans</text>
+<text xml:space="preserve" x="665.0" y="266.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">e.g. Move to PostgreSQL</text>
+</svg>

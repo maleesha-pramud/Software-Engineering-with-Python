@@ -97,6 +97,8 @@ Stop the server with `Ctrl+C`.
 
 A **cache** is a faster place where you keep a *copy* of something that is slow to get. Caches are everywhere:
 
+![[p4-cache-levels.svg]]
+
 | Level | What it caches | Example |
 |---|---|---|
 | CPU | Memory contents | L1/L2 cache ([[35 Computer Organization and Architecture]]) |
@@ -276,6 +278,8 @@ python hammer.py popular 400 10
 400 ok, 0 errors in 0.2s  2523 req/s  average 4 ms  p95 3 ms
 ```
 
+![[p4-cache-speed.svg]]
+
 > [!success] About 50 times faster
 > From **44** to over **2,000 requests per second**, and from 220 ms to 4 ms. The first batch still paid for one real query (some of the 40 requests were waiting for it). After that, almost everything is a **hit**.
 
@@ -294,6 +298,8 @@ The database says Dune has 36271 loans
 ```
 
 The API still says 36270. The cache is **up to 30 seconds old**. That's a **choice**, and you must be able to say it out loud:
+
+![[p4-ttl-timeline.svg]]
 
 > [!important] State your staleness
 > *"The Popular list may be up to 30 seconds out of date. If the cache is empty or lost, the next request takes about 200 ms and refills it."* If you can't say a sentence like that, you don't understand your cache yet. For a "popular this week" list, 30 seconds is fine. For other data it isn't.
@@ -367,6 +373,8 @@ python stampede_demo.py
 Without protection, the database was asked 20 times
 With get_or_load, the database was asked 1 time
 ```
+
+![[p4-stampede.svg]]
 
 Our `get_or_load` uses **one lock per key**. The first thread loads, the other nineteen wait, and then find the answer in the cache. This is called *single flight*. (The lock only protects one process. With several servers you'd use something shared, like Redis, plus other tricks.)
 

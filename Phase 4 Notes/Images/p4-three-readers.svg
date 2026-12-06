@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" viewBox="0 0 820 330">
+<rect x="1" y="1" width="818" height="328" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" text-anchor="middle" fill="#1F2933" font-weight="700">One piece of news, three readers</text>
+<rect x="300" y="54" width="220" height="60" rx="8" fill="#EEF1F4" stroke="#8A949E" stroke-width="1.6"/>
+<text xml:space="preserve" x="410.0" y="79.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">The news</text>
+<text xml:space="preserve" x="410.0" y="97.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">email worker down for 3 hours</text>
+<path d="M410.0,114.0 L410.0,134.0 L155.0,134.0 L155.0,158.0" fill="none" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="155.0,158.0 151.3,149.8 158.7,149.8" fill="#5B6672"/>
+<rect x="40" y="160" width="230" height="130" rx="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="155.0" y="186.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="700">Teammate</text>
+<text xml:space="preserve" x="155.0" y="214.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="400">cause: unmonitored worker</text>
+<text xml:space="preserve" x="155.0" y="236.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="400">fix: alert on queue age</text>
+<text xml:space="preserve" x="155.0" y="258.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="400">full technical detail</text>
+<path d="M410.0,114.0 L410.0,134.0 L410.0,134.0 L410.0,158.0" fill="none" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="410.0,158.0 406.3,149.8 413.7,149.8" fill="#5B6672"/>
+<rect x="295" y="160" width="230" height="130" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="410.0" y="186.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="700">Librarian</text>
+<text xml:space="preserve" x="410.0" y="214.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="400">what members saw</text>
+<text xml:space="preserve" x="410.0" y="236.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="400">what to tell them</text>
+<text xml:space="preserve" x="410.0" y="258.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="400">no queue names, no code</text>
+<path d="M410.0,114.0 L410.0,134.0 L665.0,134.0 L665.0,158.0" fill="none" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="665.0,158.0 661.3,149.8 668.7,149.8" fill="#5B6672"/>
+<rect x="550" y="160" width="230" height="130" rx="8" fill="#EAE3F8" stroke="#7452B8" stroke-width="1.6"/>
+<text xml:space="preserve" x="665.0" y="186.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="700">Your boss</text>
+<text xml:space="preserve" x="665.0" y="214.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="400">impact and risk</text>
+<text xml:space="preserve" x="665.0" y="236.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="400">is it over? cost?</text>
+<text xml:space="preserve" x="665.0" y="258.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="400">no debugging story</text>
+<text xml:space="preserve" x="410.0" y="314.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#5B6672" font-weight="400">Same facts, three messages. Ask: who reads it, what do they know, what must they do?</text>
+</svg>

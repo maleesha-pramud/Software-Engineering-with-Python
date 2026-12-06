@@ -24,6 +24,8 @@ aliases: [DDD, Domain-Driven Design, Ubiquitous Language, Bounded Context, Aggre
 
 *About 10 minutes.* Do a **word audit** of your code. Look at the words in `service.py` and `repo.py`, and ask Mo's question each time.
 
+![[p4-title-vs-copy.svg]]
+
 | Word in your code | What Mo hears | The trouble |
 |---|---|---|
 | `book` (as in `book_id`) | A **title**, or a **physical copy**? | It means the title in `get_book` and "something I hold" in `borrow`. One word, two ideas. |
@@ -83,6 +85,8 @@ In the **Catalog** context, a "book" is a *title* with an author and a summary. 
 
 ### 3. Building blocks
 
+![[p4-entity-vs-value.svg]]
+
 | Block | Meaning | Pagebound example |
 |---|---|---|
 | **Entity** | Has an identity that lasts, even when its data changes | A `Loan` (loan number 7 stays loan 7) |
@@ -91,6 +95,8 @@ In the **Catalog** context, a "book" is a *title* with an author and a summary. 
 | **Domain event** | A fact that happened, in the past tense | `LoanStarted`, `LoanReturned` |
 | **Repository** | Saves and loads aggregates, like a collection | Your `repo.py` from [[54 Layered Architecture]] |
 | **Domain service** | A rule that doesn't belong to one object | "May this member borrow?" (looks at many loans) |
+
+![[p4-aggregate.svg]]
 
 > [!tip] Aggregates and consistency
 > Change an aggregate only through its own methods, and save it as one unit. That way the rules can't be bypassed. This connects to transactions in [[52 Transactions and ACID]].

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" viewBox="0 0 820 330">
+<rect x="1" y="1" width="818" height="328" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" text-anchor="middle" fill="#1F2933" font-weight="700">Amdahl's Law: the serial part sets the ceiling (here, 10×)</text>
+<text xml:space="preserve" x="188.0" y="87.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="end" fill="#1F2933" font-weight="700">1 server</text>
+<rect x="200" y="66" width="40.0" height="32" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<rect x="242.0" y="66" width="360.0" height="32" rx="4" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="612.0" y="87.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="700">time 100%  →  1.0× faster</text>
+<text xml:space="preserve" x="188.0" y="139.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="end" fill="#1F2933" font-weight="700">2 servers</text>
+<rect x="200" y="118" width="40.0" height="32" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<rect x="242.0" y="118" width="180.0" height="32" rx="4" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="432.0" y="139.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="700">time 55%  →  1.8× faster</text>
+<text xml:space="preserve" x="188.0" y="191.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="end" fill="#1F2933" font-weight="700">10 servers</text>
+<rect x="200" y="170" width="40.0" height="32" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<rect x="242.0" y="170" width="36.0" height="32" rx="4" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="288.0" y="191.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="700">time 19%  →  5.3× faster</text>
+<text xml:space="preserve" x="188.0" y="243.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="end" fill="#1F2933" font-weight="700">as many as you like</text>
+<rect x="200" y="222" width="40.0" height="32" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="252.0" y="243.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="700">time 10%  →  10.0× faster</text>
+<rect x="200" y="282" width="16" height="14" rx="3" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="222.0" y="294.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="start" fill="#1F2933" font-weight="400">serial part (an example 10%): every write takes its turn in one file</text>
+<rect x="200" y="304" width="16" height="14" rx="3" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="222.0" y="316.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="start" fill="#1F2933" font-weight="400">parallel part (90%): shared out between servers</text>
+</svg>

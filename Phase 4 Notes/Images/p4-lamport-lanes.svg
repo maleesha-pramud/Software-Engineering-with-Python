@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" viewBox="0 0 820 330">
+<rect x="1" y="1" width="818" height="328" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" text-anchor="middle" fill="#1F2933" font-weight="700">Lamport clocks: the story of one borrow across three machines</text>
+<text xml:space="preserve" x="70.0" y="84.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="end" fill="#1F2933" font-weight="700">phone</text>
+<line x1="85.0" y1="80.0" x2="770.0" y2="80.0" stroke="#D5DAE0" stroke-width="2"/>
+<text xml:space="preserve" x="70.0" y="169.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="end" fill="#1F2933" font-weight="700">server</text>
+<line x1="85.0" y1="165.0" x2="770.0" y2="165.0" stroke="#D5DAE0" stroke-width="2"/>
+<text xml:space="preserve" x="70.0" y="249.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="end" fill="#1F2933" font-weight="700">worker</text>
+<line x1="85.0" y1="245.0" x2="770.0" y2="245.0" stroke="#D5DAE0" stroke-width="2"/>
+<line x1="210.0" y1="89.0" x2="279.0" y2="154.0" stroke="#2F6FB0" stroke-width="1.8"/>
+<polygon points="279.0,154.0 270.5,151.0 275.5,145.7" fill="#2F6FB0"/>
+<line x1="480.0" y1="174.0" x2="569.0" y2="236.0" stroke="#2F6FB0" stroke-width="1.8"/>
+<polygon points="569.0,236.0 560.2,234.3 564.4,228.3" fill="#2F6FB0"/>
+<circle cx="120.0" cy="80.0" r="13" fill="#FDE9D3" stroke="#D97A1E" stroke-width="1.6"/>
+<text xml:space="preserve" x="120.0" y="84.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">1</text>
+<text xml:space="preserve" x="120.0" y="110.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">taps</text>
+<circle cx="200.0" cy="80.0" r="13" fill="#FDE9D3" stroke="#D97A1E" stroke-width="1.6"/>
+<text xml:space="preserve" x="200.0" y="84.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">2</text>
+<text xml:space="preserve" x="200.0" y="110.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">sends</text>
+<circle cx="290.0" cy="165.0" r="13" fill="#FDE9D3" stroke="#D97A1E" stroke-width="1.6"/>
+<text xml:space="preserve" x="290.0" y="169.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">3</text>
+<text xml:space="preserve" x="290.0" y="195.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">receives</text>
+<circle cx="380.0" cy="165.0" r="13" fill="#FDE9D3" stroke="#D97A1E" stroke-width="1.6"/>
+<text xml:space="preserve" x="380.0" y="169.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">4</text>
+<text xml:space="preserve" x="380.0" y="195.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">saves loan</text>
+<circle cx="470.0" cy="165.0" r="13" fill="#FDE9D3" stroke="#D97A1E" stroke-width="1.6"/>
+<text xml:space="preserve" x="470.0" y="169.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">5</text>
+<text xml:space="preserve" x="470.0" y="195.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">sends job</text>
+<circle cx="180.0" cy="245.0" r="13" fill="#FDE9D3" stroke="#D97A1E" stroke-width="1.6"/>
+<text xml:space="preserve" x="180.0" y="249.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">1</text>
+<text xml:space="preserve" x="180.0" y="275.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">starts</text>
+<circle cx="580.0" cy="245.0" r="13" fill="#FDE9D3" stroke="#D97A1E" stroke-width="1.6"/>
+<text xml:space="preserve" x="580.0" y="249.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">6</text>
+<text xml:space="preserve" x="580.0" y="275.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">receives</text>
+<circle cx="690.0" cy="245.0" r="13" fill="#FDE9D3" stroke="#D97A1E" stroke-width="1.6"/>
+<text xml:space="preserve" x="690.0" y="249.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">7</text>
+<text xml:space="preserve" x="690.0" y="275.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">email sent</text>
+<text xml:space="preserve" x="540.0" y="200.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="start" fill="#2F6FB0" font-weight="700">max(1, 5) + 1 = 6</text>
+<text xml:space="preserve" x="410.0" y="300.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#5B6672" font-weight="400">Numbers in circles are Lamport clocks. Cause always gets a smaller number than effect.</text>
+<text xml:space="preserve" x="410.0" y="320.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#5B6672" font-weight="400">worker “starts” (1) and phone “taps” (1) are unrelated: equal or crossing numbers say nothing about order.</text>
+</svg>

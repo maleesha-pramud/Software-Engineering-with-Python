@@ -130,8 +130,12 @@ Give every request an id, put it on **every** log line, and send it back in a re
 - A **counter** only goes up: `requests_total{route="/borrow",status="201"}`.
 - A **timing** records how long things took. We store the count, the sum, the maximum, and **buckets** (how many were under 50 ms, 100 ms, and so on). From buckets you can estimate percentiles such as p95.
 
+![[p4-average-hides.svg]]
+
 > [!warning] Watch the cardinality
 > Every different label value makes a **new series**. `route="/borrow"` is fine, since there are a few routes. `member="sam"` is **not**: 5,000 members make 5,000 series, and your metrics system slows to a crawl. Put high-detail values (member, request id) in **logs**, and keep metric labels to a small set.
+
+![[p4-cardinality.svg]]
 
 ## Lab 2 - Fix It
 
@@ -432,6 +436,8 @@ Request d5d8d85b:
   repo_call  add_loan                       416 ms
   request    POST /borrow -> 201            439 ms
 ```
+
+![[p4-trace-waterfall.svg]]
 
 The average for `add_loan` is **108 ms**, but the slowest is **416 ms**. That gap is the clue: it's **slow only sometimes**. Averages hide this, and the *maximum* and the *distribution* show it. (Look at `GET /metrics` too: the `repo_call_seconds_bucket` lines count how many `add_loan` calls were under 50 ms, and how many needed more.)
 

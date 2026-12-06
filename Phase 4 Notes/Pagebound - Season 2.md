@@ -268,6 +268,8 @@ Your `due_on` is 14 days after today. The rules of the app are small:
 
 Look at that last column. That is the first problem.
 
+![[p4-starter-tangle.svg]]
+
 **4. Make your first commit.** Create `.gitignore`:
 
 ```text

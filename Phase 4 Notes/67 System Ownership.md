@@ -119,6 +119,8 @@ Stop the server. (Remove the environment variable in PowerShell: `Remove-Item En
 
 ### SLI, SLO, SLA
 
+![[p4-sli-slo-sla.svg]]
+
 | Term | Meaning | Pagebound example |
 |---|---|---|
 | **SLI** (indicator) | A **measurement** of service quality | The share of Borrow requests under 300 ms |
@@ -129,9 +131,13 @@ Choose SLOs that match **what users care about**: availability, speed, and corre
 
 ### The error budget
 
+![[p4-error-budget.svg]]
+
 A 99.5% target means you may fail **0.5%** of the time: that's your **error budget**. Over a 30-day month that's about **3.6 hours** (30 × 24 × 0.005). While there's budget left, you can ship fast and take risks. If it's spent, you **slow down and fix reliability** first. It turns "reliability vs new features" from an argument into a measurement.
 
 ### On-call and incident response
+
+![[p4-incident-flow.svg]]
 
 An **incident** is something that harms users now. A calm routine beats heroics:
 
@@ -143,6 +149,8 @@ An **incident** is something that harms users now. A calm routine beats heroics:
 6. **Write the postmortem.**
 
 ### Blameless postmortems
+
+![[p4-blame-vs-blameless.svg]]
 
 After an incident, the team writes down what happened and **how to prevent it**. It's **blameless**: it asks *"what in our system allowed this?"* and not *"whose fault is it?"*. People make mistakes in all systems. If you blame, people hide problems and the next failure arrives in secret. If you look for the **weak spot** (no alert, no test, an unsafe default), you fix it for everyone.
 

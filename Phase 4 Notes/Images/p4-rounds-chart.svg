@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300">
+<rect x="1" y="1" width="818" height="298" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" text-anchor="middle" fill="#1F2933" font-weight="700">Three load-test rounds, one change each</text>
+<text xml:space="preserve" x="290.0" y="82.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="400">Round 0 · baseline</text>
+<rect x="300" y="64" width="81.2" height="28" rx="4" fill="#2F6FB0" opacity="0.9"/>
+<text xml:space="preserve" x="389.2" y="82.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="700">about 25 members/s · p95 3,100 ms</text>
+<text xml:space="preserve" x="290.0" y="126.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="400">Round 1 · WAL mode</text>
+<rect x="300" y="108" width="146.2" height="28" rx="4" fill="#2F6FB0" opacity="0.9"/>
+<text xml:space="preserve" x="454.2" y="126.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="700">about 45 · p95 670 ms</text>
+<text xml:space="preserve" x="290.0" y="170.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="400">Round 2 · reuse connections + index</text>
+<rect x="300" y="152" width="227.5" height="28" rx="4" fill="#2F6FB0" opacity="0.9"/>
+<text xml:space="preserve" x="535.5" y="170.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="700">about 70 · p95 520 ms</text>
+<text xml:space="preserve" x="290.0" y="214.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="400">Round 3 · a second server</text>
+<rect x="300" y="196" width="260.0" height="28" rx="4" fill="#2F6FB0" opacity="0.9"/>
+<text xml:space="preserve" x="568.0" y="214.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="700">about 80 · p95 450 ms</text>
+<line x1="300.0" y1="58.0" x2="300.0" y2="230.0" stroke="#5B6672" stroke-width="1"/>
+<text xml:space="preserve" x="410.0" y="260.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#5B6672" font-weight="400">Each bar is ONE change, measured with loadtest.py 200 20. Round 3 helped least: both servers share one database file.</text>
+<text xml:space="preserve" x="410.0" y="282.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">Members per second, higher is better. p95 is written next to each bar, not on a second axis.</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="280" viewBox="0 0 820 280">
+<rect x="1" y="1" width="818" height="278" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" text-anchor="middle" fill="#1F2933" font-weight="700">An incident, from page to postmortem</text>
+<rect x="24" y="92" width="118" height="80" rx="8" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="83.0" y="118.4" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#1F2933" font-weight="700">Acknowledge</text>
+<text xml:space="preserve" x="83.0" y="136.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">02:07</text>
+<text xml:space="preserve" x="83.0" y="154.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">“I'm on it”</text>
+<line x1="142.0" y1="132.0" x2="154.0" y2="132.0" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="154.0,132.0 145.8,135.7 145.8,128.3" fill="#5B6672"/>
+<rect x="155" y="92" width="118" height="80" rx="8" fill="#FDE9D3" stroke="#D97A1E" stroke-width="1.6"/>
+<text xml:space="preserve" x="214.0" y="118.4" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#1F2933" font-weight="700">Assess</text>
+<text xml:space="preserve" x="214.0" y="136.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">02:12</text>
+<text xml:space="preserve" x="214.0" y="154.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">SLO at 75%</text>
+<line x1="273.0" y1="132.0" x2="285.0" y2="132.0" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="285.0,132.0 276.8,135.7 276.8,128.3" fill="#5B6672"/>
+<rect x="286" y="92" width="118" height="80" rx="8" fill="#FFF4C2" stroke="#B58900" stroke-width="1.6"/>
+<text xml:space="preserve" x="345.0" y="118.4" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#1F2933" font-weight="700">Mitigate</text>
+<text xml:space="preserve" x="345.0" y="136.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">02:20</text>
+<text xml:space="preserve" x="345.0" y="154.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">roll back</text>
+<line x1="404.0" y1="132.0" x2="416.0" y2="132.0" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="416.0,132.0 407.8,135.7 407.8,128.3" fill="#5B6672"/>
+<rect x="417" y="92" width="118" height="80" rx="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="476.0" y="118.4" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#1F2933" font-weight="700">Communicate</text>
+<text xml:space="preserve" x="476.0" y="136.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">02:25</text>
+<text xml:space="preserve" x="476.0" y="154.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">5-part update</text>
+<line x1="535.0" y1="132.0" x2="547.0" y2="132.0" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="547.0,132.0 538.8,135.7 538.8,128.3" fill="#5B6672"/>
+<rect x="548" y="92" width="118" height="80" rx="8" fill="#EAE3F8" stroke="#7452B8" stroke-width="1.6"/>
+<text xml:space="preserve" x="607.0" y="118.4" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#1F2933" font-weight="700">Find cause</text>
+<text xml:space="preserve" x="607.0" y="136.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">02:40</text>
+<text xml:space="preserve" x="607.0" y="154.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">logs: add_loan</text>
+<line x1="666.0" y1="132.0" x2="678.0" y2="132.0" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="678.0,132.0 669.8,135.7 669.8,128.3" fill="#5B6672"/>
+<rect x="679" y="92" width="118" height="80" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="738.0" y="118.4" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#1F2933" font-weight="700">Postmortem</text>
+<text xml:space="preserve" x="738.0" y="136.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">next day</text>
+<text xml:space="preserve" x="738.0" y="154.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">blameless</text>
+<line x1="24.0" y1="196.0" x2="404.0" y2="196.0" stroke="#C94343" stroke-width="3"/>
+<text xml:space="preserve" x="214.0" y="216.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#C94343" font-weight="700">the pain stops at MITIGATE, before anyone knows the cause</text>
+<text xml:space="preserve" x="410.0" y="256.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#5B6672" font-weight="400">Times from the fire drill in this note. Stop the pain first; understanding can wait until morning.</text>
+</svg>

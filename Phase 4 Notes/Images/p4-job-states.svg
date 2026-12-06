@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" viewBox="0 0 820 330">
+<rect x="1" y="1" width="818" height="328" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" text-anchor="middle" fill="#1F2933" font-weight="700">The life of one email job in jobs.py</text>
+<rect x="60" y="130" width="140" height="60" rx="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="130.0" y="155.4" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#1F2933" font-weight="700">ready</text>
+<text xml:space="preserve" x="130.0" y="173.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">waiting for a worker</text>
+<rect x="330" y="130" width="160" height="60" rx="8" fill="#FDE9D3" stroke="#D97A1E" stroke-width="1.6"/>
+<text xml:space="preserve" x="410.0" y="155.4" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#1F2933" font-weight="700">running</text>
+<text xml:space="preserve" x="410.0" y="173.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">a worker holds a lease</text>
+<rect x="620" y="70" width="140" height="60" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="690.0" y="95.4" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#1F2933" font-weight="700">done</text>
+<text xml:space="preserve" x="690.0" y="113.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">acked: finished</text>
+<rect x="620" y="210" width="140" height="60" rx="8" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="690.0" y="235.4" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#1F2933" font-weight="700">dead</text>
+<text xml:space="preserve" x="690.0" y="253.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.0" text-anchor="middle" fill="#5B6672" font-weight="400">failed 3 times</text>
+<line x1="200.0" y1="150.0" x2="328.0" y2="150.0" stroke="#5B6672" stroke-width="2"/>
+<polygon points="328.0,150.0 319.8,153.7 319.8,146.3" fill="#5B6672"/>
+<text xml:space="preserve" x="264.0" y="140.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="700">take()</text>
+<line x1="490.0" y1="145.0" x2="618.0" y2="102.0" stroke="#2E8B57" stroke-width="2"/>
+<polygon points="618.0,102.0 611.4,108.1 609.0,101.1" fill="#2E8B57"/>
+<text xml:space="preserve" x="560.0" y="112.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#2E8B57" font-weight="700">ack()</text>
+<line x1="490.0" y1="178.0" x2="618.0" y2="238.0" stroke="#C94343" stroke-width="2"/>
+<polygon points="618.0,238.0 609.0,237.8 612.1,231.2" fill="#C94343"/>
+<text xml:space="preserve" x="540.0" y="256.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#C94343" font-weight="700">fail() on try 3</text>
+<path d="M400,192 Q270,270 140,192" fill="none" stroke="#D97A1E" stroke-width="1.8" stroke-dasharray="6 5"/>
+<polygon points="140.0,192.0 148.9,193.1 145.2,199.4" fill="#D97A1E"/>
+<text xml:space="preserve" x="270.0" y="262.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#D97A1E" font-weight="700">fail() on try 1 or 2, or the lease runs out</text>
+<text xml:space="preserve" x="270.0" y="278.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">(the worker crashed): back in line</text>
+<text xml:space="preserve" x="410.0" y="314.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#5B6672" font-weight="400">Every job is in exactly one state. Nothing is ever “just gone”.</text>
+</svg>

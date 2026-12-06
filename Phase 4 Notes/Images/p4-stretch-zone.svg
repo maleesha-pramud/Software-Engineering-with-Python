@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340">
+<rect x="1" y="1" width="818" height="338" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" text-anchor="middle" fill="#1F2933" font-weight="700">Where growth happens: the stretch zone</text>
+<circle cx="230.0" cy="190.0" r="140" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<circle cx="230.0" cy="190.0" r="95" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<circle cx="230.0" cy="190.0" r="48" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="230.0" y="194.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#1F2933" font-weight="700">Comfort</text>
+<text xml:space="preserve" x="230.0" y="126.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" text-anchor="middle" fill="#1F2933" font-weight="700">Stretch</text>
+<text xml:space="preserve" x="230.0" y="74.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#1F2933" font-weight="700">Panic</text>
+<circle cx="418.0" cy="96.0" r="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="434.0" y="100.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" text-anchor="start" fill="#1F2933" font-weight="700">Comfort</text>
+<text xml:space="preserve" x="434.0" y="122.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">Tasks they've done before. Useful, but no growth.</text>
+<circle cx="418.0" cy="150.0" r="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="434.0" y="154.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" text-anchor="start" fill="#1F2933" font-weight="700">Stretch: aim here</text>
+<text xml:space="preserve" x="434.0" y="176.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">A bit harder than before, important but not urgent,</text>
+<text xml:space="preserve" x="434.0" y="194.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">with a plan, check-ins, and a way out.</text>
+<circle cx="418.0" cy="222.0" r="8" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="434.0" y="226.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" text-anchor="start" fill="#1F2933" font-weight="700">Panic</text>
+<text xml:space="preserve" x="434.0" y="248.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">Too big, too lonely, too urgent. People freeze or hide it.</text>
+<text xml:space="preserve" x="434.0" y="290.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="700">Example stretch task for the new engineer:</text>
+<text xml:space="preserve" x="434.0" y="310.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">“Add the overdue-members feature, with tests.”</text>
+</svg>

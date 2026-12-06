@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" viewBox="0 0 820 330">
+<rect x="1" y="1" width="818" height="328" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" text-anchor="middle" fill="#1F2933" font-weight="700">A cache stampede, and how single flight stops it</text>
+<text xml:space="preserve" x="205.0" y="62.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#C94343" font-weight="700">Without protection: 20 queries</text>
+<text xml:space="preserve" x="615.0" y="62.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#2E8B57" font-weight="700">With get_or_load: 1 query</text>
+<circle cx="40.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="73.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="106.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="139.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="172.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="205.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="238.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="271.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="304.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="337.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<path d="M135,229 L135,281 A70.0,9 0 0 0 275,281 L275,229" fill="#EAE3F8" stroke="#7452B8" stroke-width="1.6"/>
+<ellipse cx="205.0" cy="229" rx="70.0" ry="9" fill="#EAE3F8" stroke="#7452B8" stroke-width="1.6"/>
+<text xml:space="preserve" x="205.0" y="255.1" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Database</text>
+<text xml:space="preserve" x="205.0" y="272.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">120 ms a query</text>
+<line x1="40.0" y1="102.0" x2="160.0" y2="224.0" stroke="#C94343" stroke-width="1.3"/>
+<polygon points="160.0,224.0 151.6,220.7 156.9,215.6" fill="#C94343"/>
+<line x1="73.0" y1="102.0" x2="169.0" y2="224.0" stroke="#C94343" stroke-width="1.3"/>
+<polygon points="169.0,224.0 161.0,219.8 166.8,215.3" fill="#C94343"/>
+<line x1="106.0" y1="102.0" x2="178.0" y2="224.0" stroke="#C94343" stroke-width="1.3"/>
+<polygon points="178.0,224.0 170.7,218.8 177.0,215.1" fill="#C94343"/>
+<line x1="139.0" y1="102.0" x2="187.0" y2="224.0" stroke="#C94343" stroke-width="1.3"/>
+<polygon points="187.0,224.0 180.6,217.7 187.4,215.0" fill="#C94343"/>
+<line x1="172.0" y1="102.0" x2="196.0" y2="224.0" stroke="#C94343" stroke-width="1.3"/>
+<polygon points="196.0,224.0 190.8,216.6 198.0,215.2" fill="#C94343"/>
+<line x1="205.0" y1="102.0" x2="205.0" y2="224.0" stroke="#C94343" stroke-width="1.3"/>
+<polygon points="205.0,224.0 201.3,215.8 208.7,215.8" fill="#C94343"/>
+<line x1="238.0" y1="102.0" x2="214.0" y2="224.0" stroke="#C94343" stroke-width="1.3"/>
+<polygon points="214.0,224.0 212.0,215.2 219.2,216.6" fill="#C94343"/>
+<line x1="271.0" y1="102.0" x2="223.0" y2="224.0" stroke="#C94343" stroke-width="1.3"/>
+<polygon points="223.0,224.0 222.6,215.0 229.4,217.7" fill="#C94343"/>
+<line x1="304.0" y1="102.0" x2="232.0" y2="224.0" stroke="#C94343" stroke-width="1.3"/>
+<polygon points="232.0,224.0 233.0,215.1 239.3,218.8" fill="#C94343"/>
+<line x1="337.0" y1="102.0" x2="241.0" y2="224.0" stroke="#C94343" stroke-width="1.3"/>
+<polygon points="241.0,224.0 243.2,215.3 249.0,219.8" fill="#C94343"/>
+<circle cx="450.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="483.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="516.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="549.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="582.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="615.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="648.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="681.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="714.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="747.0" cy="92.0" r="9" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<path d="M545,229 L545,281 A70.0,9 0 0 0 685,281 L685,229" fill="#EAE3F8" stroke="#7452B8" stroke-width="1.6"/>
+<ellipse cx="615.0" cy="229" rx="70.0" ry="9" fill="#EAE3F8" stroke="#7452B8" stroke-width="1.6"/>
+<text xml:space="preserve" x="615.0" y="255.1" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Database</text>
+<text xml:space="preserve" x="615.0" y="272.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">120 ms a query</text>
+<rect x="535" y="140" width="160" height="40" rx="8" fill="#FFF4C2" stroke="#B58900" stroke-width="1.6"/>
+<text xml:space="preserve" x="615.0" y="164.1" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="700">one lock per key</text>
+<line x1="450.0" y1="102.0" x2="615.0" y2="140.0" stroke="#D5DAE0" stroke-width="1.2"/>
+<line x1="483.0" y1="102.0" x2="615.0" y2="140.0" stroke="#D5DAE0" stroke-width="1.2"/>
+<line x1="516.0" y1="102.0" x2="615.0" y2="140.0" stroke="#D5DAE0" stroke-width="1.2"/>
+<line x1="549.0" y1="102.0" x2="615.0" y2="140.0" stroke="#D5DAE0" stroke-width="1.2"/>
+<line x1="582.0" y1="102.0" x2="615.0" y2="140.0" stroke="#D5DAE0" stroke-width="1.2"/>
+<line x1="615.0" y1="102.0" x2="615.0" y2="140.0" stroke="#D5DAE0" stroke-width="1.2"/>
+<line x1="648.0" y1="102.0" x2="615.0" y2="140.0" stroke="#D5DAE0" stroke-width="1.2"/>
+<line x1="681.0" y1="102.0" x2="615.0" y2="140.0" stroke="#D5DAE0" stroke-width="1.2"/>
+<line x1="714.0" y1="102.0" x2="615.0" y2="140.0" stroke="#D5DAE0" stroke-width="1.2"/>
+<line x1="747.0" y1="102.0" x2="615.0" y2="140.0" stroke="#D5DAE0" stroke-width="1.2"/>
+<line x1="615.0" y1="180.0" x2="615.0" y2="222.0" stroke="#2E8B57" stroke-width="2.4"/>
+<polygon points="615.0,222.0 611.3,213.8 618.7,213.8" fill="#2E8B57"/>
+<text xml:space="preserve" x="710.0" y="205.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="start" fill="#5B6672" font-weight="400">the other 19 wait,</text>
+<text xml:space="preserve" x="710.0" y="220.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="start" fill="#5B6672" font-weight="400">then find it cached</text>
+<line x1="410.0" y1="50.0" x2="410.0" y2="300.0" stroke="#D5DAE0" stroke-width="1.4" stroke-dasharray="4 4"/>
+<text xml:space="preserve" x="410.0" y="316.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#5B6672" font-weight="400">20 requests arrive just as the entry expires (10 drawn). From stampede_demo.py: “asked 20 times” without protection, “asked 1 time” with it.</text>
+</svg>

@@ -63,6 +63,8 @@ Stop the server, and run `python seed.py` again to reset the loans.
 
 Don't do slow, unreliable work **while the user waits**. Write down *"someone should send this email"* on a to-do list, and answer straight away. A separate **worker** reads the list and does the job.
 
+![[p4-sync-vs-async.svg]]
+
 ![[p4-queue-lease.svg]]
 
 A **message queue** is that list, with rules:
@@ -90,6 +92,8 @@ sequenceDiagram
 How does the queue know a job is finished? The worker must send an **ack** (acknowledgement). If a worker takes a job and **dies**, no ack comes. After a time limit, called the **lease** or *visibility timeout*, the queue gives the job to someone else. Nothing is lost.
 
 ### Delivery guarantees
+
+![[p4-delivery-guarantees.svg]]
 
 | Guarantee | Meaning | Danger |
 |---|---|---|
@@ -174,6 +178,8 @@ class JobQueue:
             rows = db.execute("SELECT state, COUNT(*) FROM jobs GROUP BY state").fetchall()
         return dict(rows)
 ```
+
+![[p4-job-states.svg]]
 
 **Step 2: the worker.** It loops: take a job, handle it, ack it. If something goes wrong it calls `fail`. The handler first checks whether this email was already sent, which makes the worker **idempotent**. (`CRASH_ON_LOAN` is for the lab only: it makes the worker die *after* sending an email but *before* the ack, the worst moment.)
 

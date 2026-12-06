@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Phase 2 Notes/20 Trees and Heaps.md",
-                "mode": "source",
+                "file": "Phase 4 Notes/58 Message Queues.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "20 Trees and Heaps"
+              "title": "58 Message Queues"
             }
           }
         ]
@@ -188,32 +188,36 @@
       "bases:Create new base": false
     }
   },
-  "active": "06bfc2ed855b297d",
+  "active": "daa2d6e18b2d6f70",
   "lastOpenFiles": [
+    "Phase 4 Notes/59 Observability.md",
+    "Phase 4 Notes/65 Technical Communication.md",
     "Phase 4 Notes/Phase 4 - Start Here.md",
+    "Phase 4 Notes/Images/p4-season-results.svg",
+    "Phase 4 Notes/Images/p4-release-check.svg",
+    "Phase 4 Notes/Images/p4-final-architecture.svg",
+    "Phase 4 Notes/Images/p4-blame-vs-blameless.svg",
+    "Phase 4 Notes/Images/p4-incident-flow.svg",
+    "Phase 4 Notes/Images/p4-error-budget.svg",
+    "Phase 4 Notes/Images/p4-sli-slo-sla.svg",
+    "Phase 4 Notes/Images/p4-feedback-shape.svg",
+    "Phase 4 Notes/Images/p4-stretch-zone.svg",
+    "Phase 4 Notes/Images/p4-nudge-ladder.svg",
     "Phase 4 Notes/Pagebound - Season 2.md",
     "Phase 4 Notes/68 Phase 4 Final Project.md",
     "Phase 4 Notes/67 System Ownership.md",
     "Phase 4 Notes/66 Mentoring.md",
-    "Phase 4 Notes/65 Technical Communication.md",
+    "Phase 4 Notes/57 Caching.md",
+    "Phase 4 Notes/54 Layered Architecture.md",
+    "Phase 2 Notes/20 Trees and Heaps.md",
     "Phase 4 Notes/64 System Design.md",
     "Phase 4 Notes/63 Distributed Computing.md",
     "Phase 4 Notes/62 Scalability.md",
     "Phase 4 Notes/61 Infrastructure as Code.md",
     "Phase 4 Notes/60 Cloud Computing.md",
-    "Phase 4 Notes/59 Observability.md",
     "Phase 4 Notes/58 Message Queues.md",
-    "Phase 4 Notes/57 Caching.md",
     "Phase 4 Notes/56 Domain-Driven Design.md",
     "Phase 4 Notes/55 Clean Architecture.md",
-    "Phase 4 Notes/54 Layered Architecture.md",
-    "Phase 4 Notes/Images/p4-retry-lost-reply.svg",
-    "Phase 4 Notes/Images/p4-scale-loop.svg",
-    "Phase 4 Notes/Images/p4-three-signals.svg",
-    "Phase 4 Notes/Images/p4-queue-lease.svg",
-    "Phase 4 Notes/Images/p4-cache-aside.svg",
-    "Phase 4 Notes/Images/p4-layers.svg",
-    "Phase 4 Notes/Images/p4-season-map.svg",
     "Phase 4 Notes/Images",
     "Phase 4 Notes",
     "Phase 3 Notes/45 Security Fundamentals.md.tmp.7204.ad8683032f92",
@@ -225,16 +229,11 @@
     "Phase 3 Notes/45 Security Fundamentals.md.tmp.7204.36f1d182e99f",
     "Phase 3 Notes/45 Security Fundamentals.md.tmp.7204.f94988b15d5f",
     "Phase 3 Notes/Pagebound - The Running Story.md",
-    "Phase 3 Notes/Images/p3-note-loop.svg",
-    "Phase 3 Notes/Images/p3-season-map.svg",
     "Phase 2 Notes/34 Phase 2 Final Project.md",
     "Phase 3 Notes/46 OWASP Top 10.md",
     "Phase 3 Notes/47 Integration Testing.md",
     "Phase 1 Notes/12 Mathematical Logic.md",
     "Phase 1 Notes/11 Unit Testing Basics.md",
-    "Phase 1 Notes/10 Debugging.md",
-    "Phase 1 Notes/09 Git Basics.md",
-    "Phase 1 Notes/08 Linux Basics.md",
-    "Phase 3 Notes/Images/write-cost.svg"
+    "Phase 1 Notes/10 Debugging.md"
   ]
 }

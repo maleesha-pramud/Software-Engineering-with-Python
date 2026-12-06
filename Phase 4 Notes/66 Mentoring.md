@@ -100,6 +100,8 @@ A question lets the person *discover* the problem, and what they discover, they 
 
 ### 2. The nudge ladder
 
+![[p4-nudge-ladder.svg]]
+
 If a question isn't enough, go **one step** at a time, and stop as soon as they've got it:
 
 1. **Ask** a question.
@@ -112,12 +114,16 @@ If a question isn't enough, go **one step** at a time, and stop as soon as they'
 
 Good feedback is **specific**, about **behaviour or code** (not the person), **explains why**, and says what **good looks like**. Say what is good, too. People repeat what you notice.
 
+![[p4-feedback-shape.svg]]
+
 > [!example] A review comment, rewritten
 > **Before:** "This is wrong. Use a set and one query."
 >
 > **After:** "Nice start: it runs, and the names are clear. 👍 Two things to look at. **1.** Try this with a member who has *two* overdue books. What does the list show? **2.** `loans_of` is called once per member. With 5,000 members, how many database calls is that? Have a go, and ping me if you want to talk it through. I'm free at 3."
 
 ### 4. Delegate stretch tasks, with a safety net
+
+![[p4-stretch-zone.svg]]
 
 Growth happens just beyond someone's comfort. A good **stretch task** is a bit **harder than what they've done**, **important but not urgent**, and has a clear goal, a **check-in rhythm** ("show me your plan on Tuesday"), and **a way out** ("if you're stuck for more than an hour, ask"). Don't take it back when they struggle. That teaches them to wait for rescue.
 

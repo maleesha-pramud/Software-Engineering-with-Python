@@ -112,6 +112,8 @@ flowchart TD
 
 ### Where does this piece of code go?
 
+![[p4-where-does-it-go.svg]]
+
 Ask one question: **"What would force this code to change?"**
 
 | If it changes when... | It belongs in |
@@ -459,6 +461,8 @@ python -m pytest -q
 
 Five rules checked in 0.02 seconds. Before, one rule took 1.4 seconds. That's the boss fight for speed.
 
+![[p4-test-speed.svg]]
+
 **Step 5: check that the app still works.** Run `python seed.py`, then `python main.py`, and repeat the calls from the setup page:
 
 ```bash
@@ -499,6 +503,8 @@ Stop the server, then run `python main_memory.py` and `python tryit.py GET books
 ```text
 200 {"id": 1, "title": "Dune", "copies": 5, "available": 5}
 ```
+
+![[p4-swap-store.svg]]
 
 > [!success] Boss fight won
 > You changed where the data lives, and you changed **one new file**. `web.py` and `service.py` didn't change at all. In the old tangle, the same swap meant editing every handler. (This is the exercise from the roadmap: "swap the data store and count the files changed.")

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="310" viewBox="0 0 820 310">
+<rect x="1" y="1" width="818" height="308" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" text-anchor="middle" fill="#1F2933" font-weight="700">Borrow, drawn on a clock: who waits for the email?</text>
+<text xml:space="preserve" x="160.0" y="88.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="700">Before: member waits</text>
+<rect x="170.0" y="70" width="43.5" height="30" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<rect x="213.5" y="70" width="435.0" height="30" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="431.0" y="90.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="700">send email · 300 ms</text>
+<text xml:space="preserve" x="185.0" y="64.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#5B6672" font-weight="400">borrow</text>
+<line x1="651.4" y1="70.0" x2="651.4" y2="104.0" stroke="#C94343" stroke-width="1.8"/>
+<polygon points="651.4,104.0 647.7,95.8 655.1,95.8" fill="#C94343"/>
+<text xml:space="preserve" x="645.4" y="120.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#C94343" font-weight="700">answer at 332 ms</text>
+<text xml:space="preserve" x="160.0" y="168.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="700">After: member waits</text>
+<rect x="170.0" y="150" width="43.5" height="30" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<line x1="213.5" y1="150.0" x2="213.5" y2="184.0" stroke="#2E8B57" stroke-width="1.8"/>
+<polygon points="213.5,184.0 209.8,175.8 217.2,175.8" fill="#2E8B57"/>
+<text xml:space="preserve" x="219.5" y="200.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#2E8B57" font-weight="700">answer at 30 ms</text>
+<text xml:space="preserve" x="160.0" y="248.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="700">Worker, later</text>
+<rect x="228.0" y="230" width="435.0" height="30" rx="4" fill="#FFF4C2" stroke="#B58900" stroke-width="1.6"/>
+<text xml:space="preserve" x="445.5" y="250.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="700">from the queue: send email · 300 ms · nobody waits</text>
+<text xml:space="preserve" x="410.0" y="294.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#5B6672" font-weight="400">Same amount of work. The difference is WHO waits for it.</text>
+</svg>
