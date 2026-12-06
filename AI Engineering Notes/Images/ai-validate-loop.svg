@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330">
+<rect x="1" y="1" width="878" height="328" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="440.0" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#1F2933" font-weight="700">Never trust the reply: check it, retry once, then ask a human</text>
+<rect x="30" y="120" width="120" height="60" rx="8" fill="#EAE3F8" stroke="#7452B8" stroke-width="1.6"/>
+<text xml:space="preserve" x="90.0" y="145.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">LLM</text>
+<text xml:space="preserve" x="90.0" y="163.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">temperature 0</text>
+<rect x="200" y="120" width="150" height="60" rx="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="275.0" y="145.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Find JSON</text>
+<text xml:space="preserve" x="275.0" y="163.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">ignore chat, fences</text>
+<rect x="400" y="120" width="160" height="60" rx="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="480.0" y="145.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Validate</text>
+<text xml:space="preserve" x="480.0" y="163.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">keys, genre, pages</text>
+<rect x="620" y="60" width="220" height="60" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="730.0" y="94.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Save to database</text>
+<rect x="620" y="190" width="220" height="60" rx="8" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="730.0" y="215.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Librarian fills it in</text>
+<text xml:space="preserve" x="730.0" y="233.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">after 2 bad tries</text>
+<line x1="152" y1="150" x2="198" y2="150" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="198.0,150.0 189.7,146.5 189.7,153.5" fill="#5B6672"/>
+<line x1="352" y1="150" x2="398" y2="150" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="398.0,150.0 389.7,146.5 389.7,153.5" fill="#5B6672"/>
+<line x1="562" y1="135" x2="618" y2="95" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="618.0,95.0 609.2,97.0 613.3,102.7" fill="#5B6672"/>
+<text xml:space="preserve" x="590.0" y="107.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#2E8B57" font-weight="700">ok</text>
+<line x1="562" y1="165" x2="618" y2="215" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="618.0,215.0 614.2,206.9 609.5,212.1" fill="#5B6672"/>
+<text xml:space="preserve" x="552.0" y="204.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#C94343" font-weight="700">bad twice</text>
+<path d="M 480 182 C 480 290, 90 290, 90 184" stroke="#C8691C" stroke-width="2.2" fill="none" stroke-dasharray="6 5"/>
+<polygon points="90,182 85.5,192 94.5,192" fill="#C8691C"/>
+<text xml:space="preserve" x="285" y="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#C8691C" font-weight="700">bad once: send the error back and ask again</text>
+</svg>

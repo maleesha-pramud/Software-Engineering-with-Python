@@ -41,18 +41,23 @@ def _post(path, body, timeout=60):
             return json.loads(resp.read())
     except urllib.error.HTTPError as e:
         raise LLMError(f"HTTP {e.code}: {e.read().decode()[:300]}") from None
+    except (TimeoutError, urllib.error.URLError) as e:
+        raise LLMError(f"network problem or timeout: {e}") from None
 
 
-def chat(messages, temperature=1.0, max_tokens=None):
+def chat(messages, temperature=1.0, max_tokens=None, json_mode=False, timeout=60):
     """Send a list of {"role": ..., "content": ...} messages.
+    json_mode=True asks the API to reply with a JSON object (note 73).
     Returns {"text": ..., "in_tokens": ..., "out_tokens": ..., "ms": ...}."""
     if isinstance(messages, str):
         messages = [{"role": "user", "content": messages}]
     body = {"model": MODEL, "messages": messages, "temperature": temperature}
     if max_tokens:
         body["max_tokens"] = max_tokens
+    if json_mode:
+        body["response_format"] = {"type": "json_object"}
     start = time.perf_counter()
-    data = _post("/chat/completions", body)
+    data = _post("/chat/completions", body, timeout=timeout)
     ms = round((time.perf_counter() - start) * 1000)
     usage = data.get("usage", {})
     return {"text": data["choices"][0]["message"]["content"] or "",

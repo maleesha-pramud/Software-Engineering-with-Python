@@ -13,6 +13,9 @@ LABS = {  # note -> commands, in the order the note runs them
     "71": [["keyword_search.py"], ["hand_vectors.py"], ["similar.py"]],
     "72": [["tiny_lm.py", "0"], ["tiny_lm.py", "1"], ["check_llm.py"],
            ["break_it.py"], ["librarian.py"]],
+    "73": [["extract_naive.py"], ["messy_replies.py"],
+           ["-m", "pytest", "-q", "test_extract.py"], ["extract.py"]],
+    "74": [["load_test.py"], ["-m", "pytest", "-q", "test_resilient.py"]],
 }
 
 shutil.rmtree(run, ignore_errors=True)

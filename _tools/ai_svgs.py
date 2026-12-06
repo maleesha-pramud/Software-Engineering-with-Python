@@ -434,3 +434,89 @@ PART1 = [confusion, precision_recall, leakage, three_piles, downhill, vector_spa
          tfidf, words_vs_meaning]
 for build in PART1:
     build()
+
+# ---- Part 2: notes 73-74 ----
+
+
+def prompt_anatomy():
+    s = Svg(860, 400, "A good prompt is a small spec")
+    rows = [("Role", "You turn messy book notes into JSON for a library database.", "purple"),
+            ("Rules", "Keys: title, author, genre, pages. Genre is one of [...]", "blue"),
+            ("Format", "Reply with the JSON object only. No other text.", "teal"),
+            ("Example", "\"treasure island by r.l. stevenson...\" → {\"title\": ...}", "yellow"),
+            ("Input", "NEW ARRIVAL!!! dracula - stoker, bram (1897)...", "grey")]
+    for i, (name, text, c) in enumerate(rows):
+        y = 60 + i * 58
+        s.box(40, y, 130, 46, name, color=c)
+        s.rect(180, y, 640, 46, c, rx=8)
+        s.text(195, y + 28, text, size=12, anchor="start")
+    s.line(30, 60, 30, 278, color="purple", width=3)
+    s.line(30, 292, 30, 338, color="grey", width=3)
+    s.text(40, 372, "purple bar: the system message (the rules)", size=11, color="purple",
+           bold=True, anchor="start")
+    s.text(40, 390, "grey bar: the user message (the data)", size=11, color=MUTED,
+           bold=True, anchor="start")
+    s.text(600, 372, "Same habits as a good ticket or API doc (note 65):", size=11.5,
+           color=MUTED)
+    s.text(600, 390, "clear job, exact rules, one example.", size=11.5, color=MUTED)
+    s.save(OUT + "ai-prompt-anatomy.svg")
+
+
+def validate_loop():
+    s = Svg(880, 330, "Never trust the reply: check it, retry once, then ask a human")
+    s.box(30, 120, 120, 60, "LLM", "temperature 0", color="purple")
+    s.box(200, 120, 150, 60, "Find JSON", "ignore chat, fences", color="blue")
+    s.box(400, 120, 160, 60, "Validate", "keys, genre, pages", color="blue")
+    s.box(620, 60, 220, 60, "Save to database", color="green")
+    s.box(620, 190, 220, 60, "Librarian fills it in", "after 2 bad tries", color="red")
+    s.arrow(152, 150, 198, 150)
+    s.arrow(352, 150, 398, 150)
+    s.arrow(562, 135, 618, 95, "ok", label_color="green", dy=-8)
+    s.arrow(562, 165, 618, 215, "bad twice", label_color="red", dx=-38, dy=14)
+    s.path("M 480 182 C 480 290, 90 290, 90 184", color="orange", dash=True)
+    s.parts.append('<polygon points="90,182 85.5,192 94.5,192" fill="#C8691C"/>')
+    s.text(285, 280, "bad once: send the error back and ask again", size=11.5, bold=True,
+           color="orange")
+    s.save(OUT + "ai-validate-loop.svg")
+
+
+def resilient_call():
+    s = Svg(880, 360, "Four layers around every LLM call")
+    layers = [("Cache", "same question at temperature 0? answer from memory", "green", 0),
+              ("Timeout", "10 s, not 60: nobody waits longer", "blue", 1),
+              ("Retry + backoff", "only 429, 5xx, timeouts. Wait 1 s, 2 s... plus jitter",
+               "orange", 2),
+              ("Fallback", "a polite message instead of an error page", "purple", 3)]
+    for name, text, c, i in layers:
+        x, y, w, h = 40 + i * 30, 60 + i * 42, 800 - i * 60, 276 - i * 62
+        s.rect(x, y, w, h, c, rx=12)
+        s.text(x + 16, y + 26, name, bold=True, anchor="start")
+        s.text(x + w - 16, y + 26, text, size=11.5, anchor="end", color=MUTED)
+    s.box(330, 236, 220, 36, "LLM API call", color="grey")
+    s.save(OUT + "ai-resilient-call.svg")
+
+
+def naive_vs_resilient():
+    s = Svg(860, 360, "200 questions on a bad evening (15% errors, 5% hangs)")
+    metrics = [("answered", 170, 200, 200, ""), ("API calls (= cost)", 200, 146, 200, ""),
+               ("total wait", 434, 206, 434, " s"), ("worst wait", 30, 16, 30, " s")]
+    for i, (name, a, b, mx, unit) in enumerate(metrics):
+        y = 70 + i * 60
+        s.text(190, y + 26, name, bold=True, anchor="end")
+        wa, wb = a / mx * 520, b / mx * 520
+        s.rect(205, y + 4, wa, 20, "red", rx=3, width=1)
+        s.text(210 + wa, y + 19, f"{a}{unit}", size=11, anchor="start", color=MUTED)
+        s.rect(205, y + 28, wb, 20, "green", rx=3, width=1)
+        s.text(210 + wb, y + 43, f"{b}{unit}", size=11, anchor="start", color=MUTED)
+    s.rect(560, 325, 14, 14, "red", rx=2, width=1)
+    s.text(580, 337, "naive", size=11, anchor="start")
+    s.rect(640, 325, 14, 14, "green", rx=2, width=1)
+    s.text(660, 337, "resilient", size=11, anchor="start")
+    s.text(40, 337, "Simulated with fake_llm.py; real output of load_test.py.", size=11,
+           anchor="start", color=MUTED)
+    s.save(OUT + "ai-naive-vs-resilient.svg")
+
+
+PART2 = [prompt_anatomy, validate_loop, resilient_call, naive_vs_resilient]
+for build in PART2:
+    build()

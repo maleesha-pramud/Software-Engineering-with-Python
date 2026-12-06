@@ -53,8 +53,8 @@ Pagebound now runs for four libraries. Members want more than search by title. T
 
 ### Part 2 - Talk to an LLM
 - [ ] [[72 How LLMs Work]]: tokens, temperature, memory, and why it makes things up
-- [ ] 73 Prompts and Structured Output: get JSON your code can trust
-- [ ] 74 LLM Calls in Production: timeouts, retries, rate limits and caching · **v3.2**
+- [ ] [[73 Prompts and Structured Output]]: get JSON your code can trust
+- [ ] [[74 LLM Calls in Production]]: timeouts, retries, rate limits and caching · **v3.2**
 
 ### Part 3 - Ground it in your data
 - [ ] 75 Vector Search: find by meaning, fast

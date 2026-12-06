@@ -155,18 +155,23 @@ Create the files below in that folder. Open each callout to copy its code.
 >             return json.loads(resp.read())
 >     except urllib.error.HTTPError as e:
 >         raise LLMError(f"HTTP {e.code}: {e.read().decode()[:300]}") from None
+>     except (TimeoutError, urllib.error.URLError) as e:
+>         raise LLMError(f"network problem or timeout: {e}") from None
 >
 >
-> def chat(messages, temperature=1.0, max_tokens=None):
+> def chat(messages, temperature=1.0, max_tokens=None, json_mode=False, timeout=60):
 >     """Send a list of {"role": ..., "content": ...} messages.
+>     json_mode=True asks the API to reply with a JSON object (note 73).
 >     Returns {"text": ..., "in_tokens": ..., "out_tokens": ..., "ms": ...}."""
 >     if isinstance(messages, str):
 >         messages = [{"role": "user", "content": messages}]
 >     body = {"model": MODEL, "messages": messages, "temperature": temperature}
 >     if max_tokens:
 >         body["max_tokens"] = max_tokens
+>     if json_mode:
+>         body["response_format"] = {"type": "json_object"}
 >     start = time.perf_counter()
->     data = _post("/chat/completions", body)
+>     data = _post("/chat/completions", body, timeout=timeout)
 >     ms = round((time.perf_counter() - start) * 1000)
 >     usage = data.get("usage", {})
 >     return {"text": data["choices"][0]["message"]["content"] or "",
@@ -179,6 +184,56 @@ Create the files below in that folder. Open each callout to copy its code.
 >     """Turn a list of texts into a list of vectors (lists of numbers)."""
 >     data = _post("/embeddings", {"model": EMBED_MODEL, "input": list(texts)})
 >     return [item["embedding"] for item in data["data"]]
+> ```
+
+> [!example]- fake_llm.py (a fake model for offline tests, used from note 73)
+> %% embed _tools/ai_labs/starter/fake_llm.py %%
+> ```python
+> """A fake LLM for tests and offline labs: a test double, like in note 47.
+>
+> It has the same chat() shape as llm.py, but it never calls the network.
+>   FakeLLM(replies=[...])      returns these replies in order (then repeats the last)
+>   FakeLLM(reply_fn=f)         calls f(messages) to decide the reply
+>   fail_rate, slow_rate        sometimes raise HTTP 429/503, or take 30 s
+> Time is simulated: fake.clock adds up how long calls "took", without sleeping.
+> """
+> import random
+> from llm import LLMError
+>
+>
+> class FakeTimeout(LLMError):
+>     pass
+>
+>
+> class FakeLLM:
+>     def __init__(self, replies=None, reply_fn=None, fail_rate=0.0, slow_rate=0.0,
+>                  seed=0, ms=800):
+>         self.replies, self.reply_fn = list(replies or ["OK"]), reply_fn
+>         self.fail_rate, self.slow_rate, self.ms = fail_rate, slow_rate, ms
+>         self.rng = random.Random(seed)
+>         self.calls, self.clock = 0, 0.0
+>
+>     def chat(self, messages, temperature=1.0, max_tokens=None, json_mode=False,
+>              timeout=60):
+>         if isinstance(messages, str):
+>             messages = [{"role": "user", "content": messages}]
+>         self.calls += 1
+>         roll = self.rng.random()
+>         if roll < self.fail_rate:
+>             self.clock += 0.2
+>             raise LLMError(self.rng.choice(["HTTP 429: rate limit", "HTTP 503: overloaded"]))
+>         took = 30.0 if roll < self.fail_rate + self.slow_rate else self.ms / 1000
+>         if took > timeout:
+>             self.clock += timeout
+>             raise FakeTimeout(f"timed out after {timeout} s")
+>         self.clock += took
+>         if self.reply_fn:
+>             text = self.reply_fn(messages)
+>         else:
+>             text = self.replies[min(self.calls - 1, len(self.replies) - 1)]
+>         words = sum(len(m["content"].split()) for m in messages)
+>         return {"text": text, "in_tokens": round(words * 1.3),
+>                 "out_tokens": round(len(text.split()) * 1.3), "ms": round(took * 1000)}
 > ```
 
 > [!example]- check_llm.py (checks your key)

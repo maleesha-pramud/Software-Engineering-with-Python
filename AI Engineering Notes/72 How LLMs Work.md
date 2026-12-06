@@ -6,7 +6,7 @@ aliases: [How LLMs Work, Large Language Models, Tokens, Context Window, Temperat
 
 # How LLMs Work
 
-← [[71 Embeddings and Similarity]] · [[AI Engineering - Start Here|Home]] · **Next:** 73 Prompts and Structured Output (coming after the pilot) → · [[Software Engineering Roadmap#AI and Machine Learning Engineering Path|Roadmap card]]
+← [[71 Embeddings and Similarity]] · [[AI Engineering - Start Here|Home]] · **Next:** [[73 Prompts and Structured Output]] → · [[Software Engineering Roadmap#AI and Machine Learning Engineering Path|Roadmap card]]
 
 > [!abstract] After this note, you can
 > Explain what a **large language model (LLM)** really does: predict the next **token**, again and again. You'll see why it gives different answers, why it forgets you, and why it confidently invents facts. Then you'll build Pagebound's first **Ask the Librarian** that keeps a conversation and only talks about books you really own.
@@ -290,4 +290,4 @@ git commit -m "Ask the Librarian: history, temperature 0, catalog in system prom
 > - The API has **no memory**. Your code sends the whole history.
 > - The model doesn't know **your** data. Give it the facts, and tell it to use only those.
 
-**Next:** 73 Prompts and Structured Output (after the pilot): get answers your code can trust, as JSON.
+**Next:** [[73 Prompts and Structured Output]]: get answers your code can trust, as JSON.
