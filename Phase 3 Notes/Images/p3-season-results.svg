@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="590" viewBox="0 0 880 590">
+<rect x="1" y="1" width="878" height="588" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="440.0" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#1F2933" font-weight="700">Pagebound, Season 1: one incident per note, one number per fix</text>
+<text xml:space="preserve" x="150" y="60" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="700">note</text>
+<text xml:space="preserve" x="260" y="60" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="700">incident</text>
+<text xml:space="preserve" x="470" y="60" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="700">before</text>
+<text xml:space="preserve" x="720" y="60" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="700">after</text>
+<text xml:space="preserve" x="70" y="87" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#7452B8" font-weight="700">v0.1</text>
+<text xml:space="preserve" x="150" y="87" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">35</text>
+<text xml:space="preserve" x="260" y="87" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">fines</text>
+<rect x="370" y="74" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="87" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">0.30000000000000004</text>
+<rect x="620" y="74" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="87" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">exact cents</text>
+<text xml:space="preserve" x="150" y="111" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">36</text>
+<text xml:space="preserve" x="260" y="111" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">/health 404</text>
+<rect x="370" y="98" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="111" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">2 servers, 1 port</text>
+<rect x="620" y="98" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="111" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">port refused</text>
+<text xml:space="preserve" x="150" y="135" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">37</text>
+<text xml:space="preserve" x="260" y="135" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">race</text>
+<rect x="370" y="122" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="135" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">loans &gt; copies</text>
+<rect x="620" y="122" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="135" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">3 of 3</text>
+<text xml:space="preserve" x="150" y="159" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">38</text>
+<text xml:space="preserve" x="260" y="159" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">memory leak</text>
+<rect x="370" y="146" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="159" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">40 MB</text>
+<rect x="620" y="146" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="159" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">0.2 MB</text>
+<text xml:space="preserve" x="70" y="183" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#7452B8" font-weight="700">v0.2</text>
+<text xml:space="preserve" x="150" y="183" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">39</text>
+<text xml:space="preserve" x="260" y="183" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">password reset</text>
+<rect x="370" y="170" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="183" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">50 tickets a week</text>
+<rect x="620" y="170" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="183" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">self-service</text>
+<text xml:space="preserve" x="150" y="207" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">40</text>
+<text xml:space="preserve" x="260" y="207" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">code review</text>
+<rect x="370" y="194" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="207" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">4 of 3 copies</text>
+<rect x="620" y="194" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="207" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">caught in review</text>
+<text xml:space="preserve" x="150" y="231" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">41</text>
+<text xml:space="preserve" x="260" y="231" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">refactor</text>
+<rect x="370" y="218" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="231" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">8 of 11 same</text>
+<rect x="620" y="218" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="231" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">11 of 11</text>
+<text xml:space="preserve" x="70" y="255" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#7452B8" font-weight="700">v0.3</text>
+<text xml:space="preserve" x="150" y="255" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">42</text>
+<text xml:space="preserve" x="260" y="255" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">mail server down</text>
+<rect x="370" y="242" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="255" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">4.5 s, loan undone</text>
+<rect x="620" y="242" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="255" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">0.27 s</text>
+<text xml:space="preserve" x="150" y="279" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">43</text>
+<text xml:space="preserve" x="260" y="279" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">audiobook</text>
+<rect x="370" y="266" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="279" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">crash</text>
+<rect x="620" y="266" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="279" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">21 days, no old code</text>
+<text xml:space="preserve" x="150" y="303" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">44</text>
+<text xml:space="preserve" x="260" y="303" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">search page</text>
+<rect x="370" y="290" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="303" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">118,936 bytes</text>
+<rect x="620" y="290" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="303" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">1,400 bytes</text>
+<text xml:space="preserve" x="70" y="327" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#7452B8" font-weight="700">v0.4</text>
+<text xml:space="preserve" x="150" y="327" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">45</text>
+<text xml:space="preserve" x="260" y="327" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">SQL injection</text>
+<rect x="370" y="314" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="327" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">admin, no password</text>
+<rect x="620" y="314" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="327" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">401</text>
+<text xml:space="preserve" x="150" y="351" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">46</text>
+<text xml:space="preserve" x="260" y="351" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">My loans</text>
+<rect x="370" y="338" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="351" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">anyone could see</text>
+<rect x="620" y="338" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="351" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">401 / 403</text>
+<text xml:space="preserve" x="150" y="375" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">47</text>
+<text xml:space="preserve" x="260" y="375" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">log out</text>
+<rect x="370" y="362" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="375" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">501, token alive</text>
+<rect x="620" y="362" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="375" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">200, token dead</text>
+<text xml:space="preserve" x="150" y="399" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">48</text>
+<text xml:space="preserve" x="260" y="399" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">container</text>
+<rect x="370" y="386" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="399" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">nobody answers</text>
+<rect x="620" y="386" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="399" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">HOST, SIGTERM</text>
+<text xml:space="preserve" x="150" y="423" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">49</text>
+<text xml:space="preserve" x="260" y="423" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">broken main</text>
+<rect x="370" y="410" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="423" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">2 days unnoticed</text>
+<rect x="620" y="410" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="423" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">blocked on push</text>
+<text xml:space="preserve" x="70" y="447" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#7452B8" font-weight="700">v0.5</text>
+<text xml:space="preserve" x="150" y="447" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">50</text>
+<text xml:space="preserve" x="260" y="447" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">clean-up script</text>
+<rect x="370" y="434" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="447" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">5 of 5 accepted</text>
+<rect x="620" y="434" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="447" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">5 of 5 refused</text>
+<text xml:space="preserve" x="150" y="471" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">51</text>
+<text xml:space="preserve" x="260" y="471" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">slow pages</text>
+<rect x="370" y="458" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="471" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">13.6 ms</text>
+<rect x="620" y="458" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="471" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">0.5 ms</text>
+<text xml:space="preserve" x="150" y="495" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">52</text>
+<text xml:space="preserve" x="260" y="495" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">two servers</text>
+<rect x="370" y="482" width="200" height="19" rx="4" fill="#FBE0E0" stroke="#C94343" stroke-width="1"/>
+<text xml:space="preserve" x="470" y="495" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">6 loans, 3 copies</text>
+<rect x="620" y="482" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="495" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">3 loans</text>
+<text xml:space="preserve" x="70" y="519" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#7452B8" font-weight="700">v1.0</text>
+<text xml:space="preserve" x="150" y="519" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">53</text>
+<text xml:space="preserve" x="260" y="519" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">release check</text>
+<rect x="620" y="506" width="200" height="19" rx="4" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1"/>
+<text xml:space="preserve" x="720" y="519" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#1F2933" font-weight="400">PASS</text>
+<text xml:space="preserve" x="440.0" y="570" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">Note 48's container outputs are waiting for the Docker base image; everything else was run.</text>
+</svg>

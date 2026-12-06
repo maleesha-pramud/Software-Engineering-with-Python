@@ -74,6 +74,9 @@ LABS = {
            ["server"], ["server", "8001"], ["run", "race_check.py", "8000", "8001"], ["stop"],
            ["server"], ["run", "snapshot.py"], ["stop"], ["run", "data_check.py"],
            ["run", "-m", "pytest", "-q"]],
+    "53": [["file", "53", "release_check.py"], ["run", "release_check.py"], ["copy", "53"],
+           ["run", "release_check.py"], ["server"], ["run", "owasp_check.py"], ["stop"],
+           ["server"], ["run", "snapshot.py"], ["stop"]],
 }
 
 shutil.rmtree(run, ignore_errors=True)

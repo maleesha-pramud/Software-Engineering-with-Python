@@ -334,3 +334,48 @@ def atomic_borrow():
 PART5 = [schema_rules, index_scan, atomic_borrow]
 for build in PART5:
     build()
+
+
+# ---------- Note 53: the whole season ----------
+
+def season_results():
+    s = Svg(880, 590, "Pagebound, Season 1: one incident per note, one number per fix")
+    rows = [("v0.1", "35", "fines", "0.30000000000000004", "exact cents"),
+            ("", "36", "/health 404", "2 servers, 1 port", "port refused"),
+            ("", "37", "race", "loans > copies", "3 of 3"),
+            ("", "38", "memory leak", "40 MB", "0.2 MB"),
+            ("v0.2", "39", "password reset", "50 tickets a week", "self-service"),
+            ("", "40", "code review", "4 of 3 copies", "caught in review"),
+            ("", "41", "refactor", "8 of 11 same", "11 of 11"),
+            ("v0.3", "42", "mail server down", "4.5 s, loan undone", "0.27 s"),
+            ("", "43", "audiobook", "crash", "21 days, no old code"),
+            ("", "44", "search page", "118,936 bytes", "1,400 bytes"),
+            ("v0.4", "45", "SQL injection", "admin, no password", "401"),
+            ("", "46", "My loans", "anyone could see", "401 / 403"),
+            ("", "47", "log out", "501, token alive", "200, token dead"),
+            ("", "48", "container", "nobody answers", "HOST, SIGTERM"),
+            ("", "49", "broken main", "2 days unnoticed", "blocked on push"),
+            ("v0.5", "50", "clean-up script", "5 of 5 accepted", "5 of 5 refused"),
+            ("", "51", "slow pages", "13.6 ms", "0.5 ms"),
+            ("", "52", "two servers", "6 loans, 3 copies", "3 loans"),
+            ("v1.0", "53", "release check", "", "PASS")]
+    s.text(150, 60, "note", bold=True, size=11)
+    s.text(260, 60, "incident", bold=True, size=11)
+    s.text(470, 60, "before", bold=True, size=11)
+    s.text(720, 60, "after", bold=True, size=11)
+    for i, (tag, note, what, before, after) in enumerate(rows):
+        y = 72 + i * 24
+        if tag:
+            s.text(70, y + 15, tag, bold=True, size=11, color="#7452B8")
+        s.text(150, y + 15, note, size=11)
+        s.text(260, y + 15, what, size=11)
+        if before:
+            s.rect(370, y + 2, 200, 19, "red", rx=4, width=1)
+            s.text(470, y + 15, before, size=10.5)
+        s.rect(620, y + 2, 200, 19, "green", rx=4, width=1)
+        s.text(720, y + 15, after, size=10.5)
+    s.note("Note 48's container outputs are waiting for the Docker base image; everything else was run.")
+    s.save(OUT + "p3-season-results.svg")
+
+
+season_results()

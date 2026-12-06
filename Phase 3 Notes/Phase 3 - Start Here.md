@@ -38,8 +38,8 @@ Notes with an **Incident Card** start with one of these real problems. You break
 
 You don't wait until week 50 to ship. **After each Part, you pass a boss check and tag a release.** Set up your repo first, which takes about 10 minutes: [[Pagebound - The Running Story]].
 
-> [!info] Which notes have an Incident Card so far?
-> [[37 Concurrency and Parallelism]], [[39 Software Development Lifecycle]] and [[45 Security Fundamentals]]. The rest still teach in the older way, and you can read them in the same order.
+> [!info] Every note has an Incident Card
+> Notes 35 to 52 each start with a real Pagebound problem, and each Part ends with a boss check and a release tag (v0.1 to v0.5). [[53 Phase 3 Final Project]] ships **v1.0**, with one release check that proves it all.
 
 ## The Notes, in Order
 

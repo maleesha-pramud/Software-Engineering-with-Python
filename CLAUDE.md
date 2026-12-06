@@ -2,6 +2,7 @@
 
 Obsidian vault for a beginner's software engineering roadmap. Roadmap: the roadmap note.
 Phases: `Phase 1..4 Notes/`. Phases 3-4 use the "Pagebound" running story (see each phase's Start Here and Pagebound page).
+Phase 3 lab code: `_tools/p3_labs/` (`starter/`, then `<note>_break/` for Lab 1 and `<note>/` for Lab 2, final state). Replay 35-53 in order: `python _tools/p3_labs/replay.py <run dir> [notes]` (needs pytest). Pictures: `python _tools/p3_svgs.py`.
 AI track: `AI Engineering Notes/` (notes 69-82, Pagebound Season 3). Lab code lives in `_tools/ai_labs/` (starter + one folder per note); notes pull it in via `%% embed <file> %%` markers, so edit the file, then run `python _tools/embed_code.py "<note>"`. Replay labs: `python _tools/ai_labs/replay.py <run dir> [notes]` (needs scikit-learn; API labs need `_tools/ai_labs/.env`, git-ignored). Pictures: `python _tools/ai_svgs.py` (uses `_tools/svg_kit.py`).
 
 ## Writing style
