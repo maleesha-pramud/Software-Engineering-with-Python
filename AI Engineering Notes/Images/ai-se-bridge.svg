@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="430" viewBox="0 0 880 430">
+<rect x="1" y="1" width="878" height="428" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="440.0" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#1F2933" font-weight="700">What you learned becomes AI engineering</text>
+<text xml:space="preserve" x="195" y="62" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#5B6672" font-weight="700">You learned (SE notes)</text>
+<text xml:space="preserve" x="650" y="62" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#5B6672" font-weight="700">You'll use it for (AI notes)</text>
+<rect x="30" y="74" width="330" height="36" rx="8" fill="#EEF1F4" stroke="#8A96A3" stroke-width="1.6"/>
+<text xml:space="preserve" x="195.0" y="96.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">11 Unit Testing · 47 Integration Testing</text>
+<rect x="440" y="74" width="410" height="36" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="645.0" y="96.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Evals: tests for AI answers  (77)</text>
+<line x1="362" y1="92" x2="438" y2="92" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="438.0,92.0 429.7,88.5 429.7,95.5" fill="#5B6672"/>
+<rect x="30" y="120" width="330" height="36" rx="8" fill="#EEF1F4" stroke="#8A96A3" stroke-width="1.6"/>
+<text xml:space="preserve" x="195.0" y="142.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">57 Caching</text>
+<rect x="440" y="120" width="410" height="36" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="645.0" y="142.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Cache repeated LLM answers, save money  (74)</text>
+<line x1="362" y1="138" x2="438" y2="138" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="438.0,138.0 429.7,134.5 429.7,141.5" fill="#5B6672"/>
+<rect x="30" y="166" width="330" height="36" rx="8" fill="#EEF1F4" stroke="#8A96A3" stroke-width="1.6"/>
+<text xml:space="preserve" x="195.0" y="188.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">58 Message Queues</text>
+<rect x="440" y="166" width="410" height="36" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="645.0" y="188.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Run slow AI jobs in the background  (74, 80)</text>
+<line x1="362" y1="184" x2="438" y2="184" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="438.0,184.0 429.7,180.5 429.7,187.5" fill="#5B6672"/>
+<rect x="30" y="212" width="330" height="36" rx="8" fill="#EEF1F4" stroke="#8A96A3" stroke-width="1.6"/>
+<text xml:space="preserve" x="195.0" y="234.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">59 Observability</text>
+<rect x="440" y="212" width="410" height="36" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="645.0" y="234.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Trace tokens, cost and latency  (80)</text>
+<line x1="362" y1="230" x2="438" y2="230" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="438.0,230.0 429.7,226.5 429.7,233.5" fill="#5B6672"/>
+<rect x="30" y="258" width="330" height="36" rx="8" fill="#EEF1F4" stroke="#8A96A3" stroke-width="1.6"/>
+<text xml:space="preserve" x="195.0" y="280.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">45 Security · 46 OWASP Top 10</text>
+<rect x="440" y="258" width="410" height="36" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="645.0" y="280.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Prompt injection and data leaks  (79)</text>
+<line x1="362" y1="276" x2="438" y2="276" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="438.0,276.0 429.7,272.5 429.7,279.5" fill="#5B6672"/>
+<rect x="30" y="304" width="330" height="36" rx="8" fill="#EEF1F4" stroke="#8A96A3" stroke-width="1.6"/>
+<text xml:space="preserve" x="195.0" y="326.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">19 Hash Tables · 22 Searching</text>
+<rect x="440" y="304" width="410" height="36" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="645.0" y="326.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Vector search: find by meaning  (75)</text>
+<line x1="362" y1="322" x2="438" y2="322" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="438.0,322.0 429.7,318.5 429.7,325.5" fill="#5B6672"/>
+<rect x="30" y="350" width="330" height="36" rx="8" fill="#EEF1F4" stroke="#8A96A3" stroke-width="1.6"/>
+<text xml:space="preserve" x="195.0" y="372.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">44 API Design</text>
+<rect x="440" y="350" width="410" height="36" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="645.0" y="372.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Tools an AI agent can call  (78)</text>
+<line x1="362" y1="368" x2="438" y2="368" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="438.0,368.0 429.7,364.5 429.7,371.5" fill="#5B6672"/>
+<text xml:space="preserve" x="440.0" y="410" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">AI engineering is mostly software engineering, plus one new part that doesn't always give the same answer.</text>
+</svg>

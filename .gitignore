@@ -1,0 +1,3 @@
+# Secrets: AI API keys live here. Never commit them.
+.env
+__pycache__/

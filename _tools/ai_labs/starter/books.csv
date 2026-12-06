@@ -1,0 +1,31 @@
+id,title,author,genre,copies,description
+1,Pride and Prejudice,Jane Austen,romance,3,A sharp young woman and a proud rich man misjudge each other in English country society.
+2,Emma,Jane Austen,romance,2,A clever matchmaker meddles in her neighbours' love lives and learns about her own heart.
+3,Jane Eyre,Charlotte Bronte,romance,2,An orphan becomes a governess in a gloomy house that hides a terrible secret.
+4,Wuthering Heights,Emily Bronte,romance,1,A wild love between two people on the Yorkshire moors turns into revenge across generations.
+5,Frankenstein,Mary Shelley,horror,2,A young scientist builds a living creature and runs from what he has made.
+6,Dracula,Bram Stoker,horror,2,Letters and diaries follow a group of friends hunting an ancient vampire from Transylvania.
+7,The Strange Case of Dr Jekyll and Mr Hyde,Robert Louis Stevenson,horror,1,A respected doctor finds a potion that releases his cruel hidden self.
+8,The Picture of Dorian Gray,Oscar Wilde,horror,1,A handsome young man stays young while his painted portrait shows every sin.
+9,A Study in Scarlet,Arthur Conan Doyle,mystery,2,A detective and an army doctor meet and solve a London murder with careful reasoning.
+10,The Hound of the Baskervilles,Arthur Conan Doyle,mystery,3,A detective investigates a giant ghostly dog said to haunt a family on the moors.
+11,The Moonstone,Wilkie Collins,mystery,1,A sacred diamond vanishes from a country house and many narrators try to explain how.
+12,The Mysterious Affair at Styles,Agatha Christie,mystery,2,A Belgian detective untangles a poisoning in an English country house.
+13,The Time Machine,H. G. Wells,science fiction,2,An inventor travels far into the future and finds humanity split into two strange races.
+14,The War of the Worlds,H. G. Wells,science fiction,2,Martians land in England and their machines overwhelm every army.
+15,Twenty Thousand Leagues Under the Seas,Jules Verne,science fiction,1,A professor is held aboard a secret submarine exploring the deep ocean.
+16,Journey to the Centre of the Earth,Jules Verne,science fiction,1,A professor and his nephew climb down a volcano into a hidden world underground.
+17,Treasure Island,Robert Louis Stevenson,adventure,3,A boy sails with pirates in search of buried gold and learns whom to trust.
+18,The Count of Monte Cristo,Alexandre Dumas,adventure,1,A sailor wrongly jailed escapes finds a fortune and plans careful revenge.
+19,Around the World in Eighty Days,Jules Verne,adventure,2,A precise English gentleman bets he can circle the globe in eighty days.
+20,The Call of the Wild,Jack London,adventure,2,A pet dog is stolen and sold into the harsh life of a sled team in the Yukon.
+21,Moby-Dick,Herman Melville,adventure,1,A sea captain hunts the white whale that took his leg at any cost.
+22,Alice's Adventures in Wonderland,Lewis Carroll,children,3,A girl falls down a rabbit hole into a world of nonsense riddles and odd creatures.
+23,The Wonderful Wizard of Oz,L. Frank Baum,children,2,A Kansas girl and three new friends follow a yellow road to meet a wizard.
+24,The Secret Garden,Frances Hodgson Burnett,children,2,A lonely girl finds a locked garden and brings it and a sick cousin back to life.
+25,Peter Pan,J. M. Barrie,children,2,A boy who will not grow up takes three children to an island of pirates and fairies.
+26,Little Women,Louisa May Alcott,classic,2,Four sisters grow up during hard times and follow very different dreams.
+27,Great Expectations,Charles Dickens,classic,2,A poor orphan gets money from a secret helper and learns what really matters.
+28,A Tale of Two Cities,Charles Dickens,classic,1,Lives in London and Paris become tangled during the French Revolution.
+29,The Adventures of Tom Sawyer,Mark Twain,classic,2,A mischievous boy on the Mississippi river finds trouble treasure and a murder.
+30,Meditations,Marcus Aurelius,philosophy,1,A Roman emperor's private notes on calm duty and living well.

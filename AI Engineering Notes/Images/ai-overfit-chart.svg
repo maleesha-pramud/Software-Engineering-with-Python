@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="380" viewBox="0 0 820 380">
+<rect x="1" y="1" width="818" height="378" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#1F2933" font-weight="700">More detail helps... until the tree starts memorizing</text>
+<rect x="509.2857142857142" y="70" width="210.71428571428578" height="230" rx="0" fill="#FBE0E0" stroke="#C94343" stroke-width="0"/>
+<text xml:space="preserve" x="617.1428571428571" y="88" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#C94343" font-weight="700">memorizing zone</text>
+<line x1="90" y1="300.0" x2="730" y2="300.0" stroke="#E3E7EB" stroke-width="1"/>
+<text xml:space="preserve" x="82" y="304.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="end" fill="#5B6672" font-weight="400">60%</text>
+<line x1="90" y1="242.5" x2="730" y2="242.5" stroke="#E3E7EB" stroke-width="1"/>
+<text xml:space="preserve" x="82" y="246.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="end" fill="#5B6672" font-weight="400">70%</text>
+<line x1="90" y1="185.0" x2="730" y2="185.0" stroke="#E3E7EB" stroke-width="1"/>
+<text xml:space="preserve" x="82" y="189.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="end" fill="#5B6672" font-weight="400">80%</text>
+<line x1="90" y1="127.5" x2="730" y2="127.5" stroke="#E3E7EB" stroke-width="1"/>
+<text xml:space="preserve" x="82" y="131.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="end" fill="#5B6672" font-weight="400">90%</text>
+<line x1="90" y1="70.0" x2="730" y2="70.0" stroke="#E3E7EB" stroke-width="1"/>
+<text xml:space="preserve" x="82" y="74.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="end" fill="#5B6672" font-weight="400">100%</text>
+<line x1="90" y1="300" x2="730" y2="300" stroke="#5B6672" stroke-width="1.4"/>
+<text xml:space="preserve" x="120.0" y="318" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">1</text>
+<text xml:space="preserve" x="202.85714285714286" y="318" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">2</text>
+<text xml:space="preserve" x="285.7142857142857" y="318" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">3</text>
+<text xml:space="preserve" x="368.57142857142856" y="318" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">4</text>
+<text xml:space="preserve" x="451.42857142857144" y="318" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">6</text>
+<text xml:space="preserve" x="534.2857142857142" y="318" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">8</text>
+<text xml:space="preserve" x="617.1428571428571" y="318" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">12</text>
+<text xml:space="preserve" x="700.0" y="318" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">none</text>
+<text xml:space="preserve" x="410.0" y="338" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">tree depth (max_depth)</text>
+<line x1="90" y1="277.0" x2="730" y2="277.0" stroke="#8A96A3" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text xml:space="preserve" x="726" y="271.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="end" fill="#5B6672" font-weight="400">baseline: always 'on time' 64.0%</text>
+<path d="M120.0,212.6 L202.9,212.6 L285.7,196.5 L368.6,191.3 L451.4,168.3 L534.3,152.8 L617.1,110.8 L700.0,89.6" stroke="#2F6FB0" stroke-width="2.2" fill="none"/>
+<circle cx="120.0" cy="212.59999999999997" r="3.5" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="202.85714285714286" cy="212.59999999999997" r="3.5" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="285.7142857142857" cy="196.5" r="3.5" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="368.57142857142856" cy="191.32499999999996" r="3.5" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="451.42857142857144" cy="168.32499999999996" r="3.5" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="534.2857142857142" cy="152.8" r="3.5" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="617.1428571428571" cy="110.82499999999996" r="3.5" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<circle cx="700.0" cy="89.55000000000004" r="3.5" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="712.0" y="93.55000000000004" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="start" fill="#2F6FB0" font-weight="700">train score 96.6%</text>
+<path d="M120.0,225.2 L202.9,225.2 L285.7,185.0 L368.6,189.6 L451.4,176.4 L534.3,191.9 L617.1,206.8 L700.0,216.6" stroke="#C8691C" stroke-width="2.2" fill="none"/>
+<circle cx="120.0" cy="225.25" r="3.5" fill="#FDE8D7" stroke="#C8691C" stroke-width="1.6"/>
+<circle cx="202.85714285714286" cy="225.25" r="3.5" fill="#FDE8D7" stroke="#C8691C" stroke-width="1.6"/>
+<circle cx="285.7142857142857" cy="185.0" r="3.5" fill="#FDE8D7" stroke="#C8691C" stroke-width="1.6"/>
+<circle cx="368.57142857142856" cy="189.59999999999997" r="3.5" fill="#FDE8D7" stroke="#C8691C" stroke-width="1.6"/>
+<circle cx="451.42857142857144" cy="176.375" r="3.5" fill="#FDE8D7" stroke="#C8691C" stroke-width="1.6"/>
+<circle cx="534.2857142857142" cy="191.90000000000003" r="3.5" fill="#FDE8D7" stroke="#C8691C" stroke-width="1.6"/>
+<circle cx="617.1428571428571" cy="206.84999999999997" r="3.5" fill="#FDE8D7" stroke="#C8691C" stroke-width="1.6"/>
+<circle cx="700.0" cy="216.625" r="3.5" fill="#FDE8D7" stroke="#C8691C" stroke-width="1.6"/>
+<text xml:space="preserve" x="712.0" y="220.625" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="start" fill="#C8691C" font-weight="700">test score 74.5%</text>
+<text xml:space="preserve" x="285.7142857142857" y="173.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#C8691C" font-weight="700">test 80.0%</text>
+</svg>

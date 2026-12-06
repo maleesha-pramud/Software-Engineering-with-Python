@@ -1,0 +1,29 @@
+"""Replay the AI track labs in note order, in a fresh folder.
+Usage: python _tools/ai_labs/replay.py RUN_DIR [note ...]     e.g. ... C:/tmp/run 69 72
+Needs numpy + scikit-learn in the Python that runs it. API labs need .env here."""
+import pathlib, shutil, subprocess, sys
+
+here = pathlib.Path(__file__).resolve().parent
+run = pathlib.Path(sys.argv[1]).resolve()
+notes = sys.argv[2:] or sorted(p.name for p in here.iterdir() if p.name.isdigit())
+
+LABS = {  # note -> commands, in the order the note runs them
+    "69": [["rule.py"], ["memorize.py"], ["train.py"]],
+    "72": [["tiny_lm.py", "0"], ["tiny_lm.py", "1"], ["check_llm.py"],
+           ["break_it.py"], ["librarian.py"]],
+}
+
+shutil.rmtree(run, ignore_errors=True)
+run.mkdir(parents=True)
+for f in (here / "starter").iterdir():
+    shutil.copy(f, run)
+if (here / ".env").exists():
+    shutil.copy(here / ".env", run)
+subprocess.run([sys.executable, "seed_ai.py"], cwd=run, check=True)
+
+for note in notes:
+    for f in (here / note).iterdir():
+        shutil.copy(f, run)
+    for cmd in LABS.get(note, []):
+        print(f"\n===== note {note}: python {' '.join(cmd)}", flush=True)
+        subprocess.run([sys.executable, *cmd], cwd=run)

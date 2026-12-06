@@ -97,6 +97,10 @@ The sections below are grouped by subject for reference. **This is the order to 
 > **Study notes:** [[Phase 4 - Start Here]]
 > [[#Layered Architecture]] → [[#Clean Architecture]] → [[#Domain-Driven Design]] → [[#Caching]] → [[#Message Queues]] → [[#Observability]] → [[#Cloud Computing]] → [[#Infrastructure as Code]] → [[#Scalability]] → [[#Distributed Computing]] → [[#System Design]] → [[#Technical Communication]] → [[#Mentoring]] → [[#System Ownership]]
 
+> [!note] AI Engineering track (about 4 to 6 months), an optional specialty
+> **Study notes:** [[AI Engineering - Start Here]]
+> Start once Phase 3 is done, alongside or after Phase 4. It reuses testing, caching, queues, observability and security, and adds models: machine learning basics → LLMs → RAG → evals → agents → AI security → cost and monitoring. Follows the [[#AI and Machine Learning Engineering Path]].
+
 > [!note] Phase 5: Multiply others (ongoing), target Senior and beyond
 > [[#Architectural Decision-Making]] → [[#Consensus Algorithms]] → [[#Technical Decision-Making]] → [[#Strategic Thinking]] → [[#Business and Product Understanding]] → one or two paths in [[#14. Specialized Engineering Career Paths]], or the management track via [[#Engineering Management]]
 
@@ -1084,7 +1088,7 @@ This section is what separates engineering from programming. It is universal to 
 - **Skills:** Reviewing generated code as critically as a colleague's. Beginners should solve problems unaided first, or the learning won't stick.
 - **Exercise:** Build a feature with an assistant, then write down each error you caught and how.
 - **Mastery:** You ship faster with no drop in quality, and you can explain every line you merge.
-- **Prereqs:** [[#Programming Fundamentals]], [[#Code Reviews]] → **Next:** [[#AI and Machine Learning Engineering Path]]
+- **Prereqs:** [[#Programming Fundamentals]], [[#Code Reviews]] → **Next:** [[#AI and Machine Learning Engineering Path]], study notes in [[AI Engineering - Start Here]]
 
 ---
 
@@ -3430,6 +3434,7 @@ Whatever your path, keep [[#Unit Testing]], [[#Integration Testing]], [[#Code Re
 ### AI and Machine Learning Engineering Path
 #specialized · Roles: ML Engineer, AI Engineer, Applied Scientist, MLOps Engineer
 - **What:** Building, deploying and operating systems that learn from data, including applications built on large language models.
+- **Study notes:** [[AI Engineering - Start Here]] (Pagebound Season 3)
 - **Why choose it:** Fast-growing field. Strong engineering skills are as valuable here as model knowledge, since most production work is data and systems.
 - **Prereqs:** [[#Linear Algebra]], [[#Calculus]], [[#Probability and Statistics]], Python, [[#SQL]]
 - **Roadmap:**
