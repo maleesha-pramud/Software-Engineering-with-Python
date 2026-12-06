@@ -6,7 +6,7 @@ aliases: [AI Security, Prompt Injection, LLM Security, Indirect Prompt Injection
 
 # AI Security
 
-← [[78 Tool Use and Agents]] · [[AI Engineering - Start Here|Home]] · **Next:** 80 Cost, Latency and AI Observability → · [[Software Engineering Roadmap#AI and Machine Learning Engineering Path|Roadmap card]]
+← [[78 Tool Use and Agents]] · [[AI Engineering - Start Here|Home]] · **Next:** [[80 Cost, Latency and AI Observability]] → · [[Software Engineering Roadmap#AI and Machine Learning Engineering Path|Roadmap card]]
 
 > [!abstract] After this note, you can
 > Explain **prompt injection**: text that tricks a model into following an attacker's instructions. You'll attack your own librarian with a poisoned book review, then defend it in layers: mark outside text as data, give the model **least privilege**, check its **output** before a member sees it, show it **only the data this member may see**, and **redact** personal data. And you'll learn why a better prompt is never the whole fix.
@@ -388,4 +388,4 @@ git tag v3.4
 > - A model can't leak what it never saw. **Never** put secrets in a prompt.
 > - **Redact** personal data, and turn every attack into a **test**.
 
-**Next:** 80 Cost, Latency and AI Observability: what each answer costs, and how to see it.
+**Next:** [[80 Cost, Latency and AI Observability]]: what each answer costs, and how to see it.

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330">
+<rect x="1" y="1" width="878" height="328" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="440.0" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#1F2933" font-weight="700">What one call costs</text>
+<rect x="40" y="70" width="230" height="64" rx="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="155.0" y="88.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Tokens in</text>
+<text xml:space="preserve" x="155.0" y="106.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">instructions + sources</text>
+<text xml:space="preserve" x="155.0" y="124.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">+ history + question</text>
+<rect x="325" y="70" width="230" height="64" rx="8" fill="#EAE3F8" stroke="#7452B8" stroke-width="1.6"/>
+<text xml:space="preserve" x="440.0" y="88.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Tokens out</text>
+<text xml:space="preserve" x="440.0" y="106.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">the answer</text>
+<text xml:space="preserve" x="440.0" y="124.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">(priced about 4x higher)</text>
+<rect x="610" y="70" width="230" height="64" rx="8" fill="#FFF4C2" stroke="#B58900" stroke-width="1.6"/>
+<text xml:space="preserve" x="725.0" y="88.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Price list</text>
+<text xml:space="preserve" x="725.0" y="106.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">dollars per 1 million</text>
+<text xml:space="preserve" x="725.0" y="124.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">tokens, per model</text>
+<text xml:space="preserve" x="440" y="172" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="700">cost = in x price_in  +  out x price_out</text>
+<rect x="40" y="196" width="380" height="84" rx="8" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="230" y="222" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">one review summary, big model</text>
+<text xml:space="preserve" x="230" y="244" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="400">508 x $2.50/M + 75 x $10/M</text>
+<text xml:space="preserve" x="230" y="266" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#C94343" font-weight="700">= $0.00202</text>
+<rect x="460" y="196" width="380" height="84" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="650" y="222" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">the same call, small model</text>
+<text xml:space="preserve" x="650" y="244" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="400">508 x $0.10/M + 75 x $0.40/M</text>
+<text xml:space="preserve" x="650" y="266" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#2E8B57" font-weight="700">= $0.00008  (25x cheaper)</text>
+<text xml:space="preserve" x="440.0" y="310" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">Tiny per call. Multiply by 6,000 page views a day, 30 days a month. Example prices, not a real price list.</text>
+</svg>

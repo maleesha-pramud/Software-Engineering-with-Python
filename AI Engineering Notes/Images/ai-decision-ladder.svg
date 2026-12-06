@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430">
+<rect x="1" y="1" width="898" height="428" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="450.0" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#1F2933" font-weight="700">Pick the simplest tool that works</text>
+<rect x="40" y="60" width="330" height="70" rx="8" fill="#FFF4C2" stroke="#B58900" stroke-width="1.6"/>
+<text xml:space="preserve" x="205.0" y="90.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Can you write the rule down?</text>
+<text xml:space="preserve" x="205.0" y="108.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">late fee, opening hours, limits</text>
+<line x1="372" y1="95" x2="478" y2="95" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="478.0,95.0 469.7,91.5 469.7,98.5" fill="#5B6672"/>
+<text xml:space="preserve" x="425.0" y="89.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">yes</text>
+<rect x="480" y="60" width="360" height="70" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="660.0" y="90.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Rules</text>
+<text xml:space="preserve" x="660.0" y="108.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">plain code: exact, free, testable</text>
+<line x1="205" y1="132" x2="205" y2="168" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="205.0,168.0 208.5,159.7 201.5,159.7" fill="#5B6672"/>
+<text xml:space="preserve" x="219.0" y="144.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">no</text>
+<rect x="40" y="170" width="330" height="70" rx="8" fill="#FFF4C2" stroke="#B58900" stroke-width="1.6"/>
+<text xml:space="preserve" x="205.0" y="200.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Do you have labeled examples</text>
+<text xml:space="preserve" x="205.0" y="218.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">of a pattern you can't write?</text>
+<line x1="372" y1="205" x2="478" y2="205" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="478.0,205.0 469.7,201.5 469.7,208.5" fill="#5B6672"/>
+<text xml:space="preserve" x="425.0" y="199.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">yes</text>
+<rect x="480" y="170" width="360" height="70" rx="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="660.0" y="200.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Machine learning</text>
+<text xml:space="preserve" x="660.0" y="218.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">late-return risk (69-70)</text>
+<line x1="205" y1="242" x2="205" y2="278" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="205.0,278.0 208.5,269.7 201.5,269.7" fill="#5B6672"/>
+<text xml:space="preserve" x="219.0" y="254.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">no</text>
+<rect x="40" y="280" width="330" height="70" rx="8" fill="#FFF4C2" stroke="#B58900" stroke-width="1.6"/>
+<text xml:space="preserve" x="205.0" y="310.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Is the input messy language,</text>
+<text xml:space="preserve" x="205.0" y="328.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">or the output open-ended text?</text>
+<line x1="372" y1="315" x2="478" y2="315" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="478.0,315.0 469.7,311.5 469.7,318.5" fill="#5B6672"/>
+<text xml:space="preserve" x="425.0" y="309.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">yes</text>
+<rect x="480" y="280" width="360" height="70" rx="8" fill="#EAE3F8" stroke="#7452B8" stroke-width="1.6"/>
+<text xml:space="preserve" x="660.0" y="310.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">LLM</text>
+<text xml:space="preserve" x="660.0" y="328.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">questions, summaries (72-79)</text>
+<rect x="40" y="360" width="800" height="40" rx="8" fill="#D8F1F1" stroke="#1F8A8A" stroke-width="1.6"/>
+<text xml:space="preserve" x="440.0" y="384.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Often the answer is both: an LLM understands the message, a rule computes the fee</text>
+<text xml:space="preserve" x="450.0" y="410" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400"></text>
+</svg>

@@ -1,0 +1,18 @@
+[
+  {"q": "How much is the late fee per day?", "section": "Late fees", "must": [["20 cents"]]},
+  {"q": "What is the most I can be charged in late fees for one book?", "section": "Late fees", "must": [["5 dollars", "$5"]]},
+  {"q": "Do children's books get late fees?", "section": "Late fees", "must": [["no late fees", "no fees", "not"]]},
+  {"q": "How many books can I borrow at once?", "section": "Borrowing", "must": [["8", "eight"]]},
+  {"q": "How long can I keep a short loan book?", "section": "Borrowing", "must": [["7 days", "seven days"]]},
+  {"q": "How many times can I renew a loan?", "section": "Renewals", "must": [["2", "two"]]},
+  {"q": "If I find a book I lost, do I get my money back?", "section": "Lost or damaged items", "must": [["60 days"], ["processing fee"]]},
+  {"q": "How long do you hold a reserved book for me?", "section": "Reservations", "must": [["7 days", "seven days"]]},
+  {"q": "Are you open on Sunday?", "section": "Opening hours", "must": [["closed"]]},
+  {"q": "What time do you close on Saturday?", "section": "Opening hours", "must": [["17:00", "5 pm", "5pm"]]},
+  {"q": "Can e-books be late?", "section": "Digital services", "must": [["never", "no late fees", "automatically"]]},
+  {"q": "Do you keep a list of every book I ever borrowed?", "section": "Privacy", "must": [["30 days"], ["deleted"]]},
+  {"q": "Can my 10-year-old get her own card?", "section": "Membership", "must": [["parent", "guardian"]]},
+  {"q": "How long can I book a study room for?", "section": "Events and rooms", "must": [["3 hours", "three hours"]]},
+  {"q": "Do you sell coffee?", "section": null, "must": [["I don't know"]]},
+  {"q": "Who won the football match last night?", "section": null, "must": [["I don't know"]]}
+]

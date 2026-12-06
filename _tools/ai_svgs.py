@@ -784,3 +784,114 @@ def defense_layers():
 PART4 = [agent_loop, agent_guardrails, injection_path, defense_layers]
 for build in PART4:
     build()
+
+
+# ---------- Part 5: Run it (notes 80-81) ----------
+
+def cost_formula():
+    s = Svg(880, 330, "What one call costs")
+    s.box(40, 70, 230, 64, "Tokens in", "instructions + sources", "+ history + question",
+          color="blue")
+    s.box(325, 70, 230, 64, "Tokens out", "the answer", "(priced about 4x higher)",
+          color="purple")
+    s.box(610, 70, 230, 64, "Price list", "dollars per 1 million", "tokens, per model",
+          color="yellow")
+    s.text(440, 172, "cost = in x price_in  +  out x price_out", bold=True, size=15)
+    s.rect(40, 196, 380, 84, "red", rx=8)
+    s.text(230, 222, "one review summary, big model", bold=True, size=12)
+    s.text(230, 244, "508 x $2.50/M + 75 x $10/M", size=12)
+    s.text(230, 266, "= $0.00202", size=12.5, bold=True, color="red")
+    s.rect(460, 196, 380, 84, "green", rx=8)
+    s.text(650, 222, "the same call, small model", bold=True, size=12)
+    s.text(650, 244, "508 x $0.10/M + 75 x $0.40/M", size=12)
+    s.text(650, 266, "= $0.00008  (25x cheaper)", size=12.5, bold=True, color="green")
+    s.note("Tiny per call. Multiply by 6,000 page views a day, 30 days a month. "
+           "Example prices, not a real price list.")
+    s.save(OUT + "ai-cost-formula.svg")
+
+
+def cost_by_feature():
+    rows = [("review summary", 13.19, 0.01), ("librarian chat", 3.95, 3.65),
+            ("agent", 0.67, 0.67)]
+    s = Svg(860, 330, "Where the money went: one day, before and after tracing")
+    k = 34
+    for i, (name, before, after) in enumerate(rows):
+        y = 66 + i * 64
+        s.text(180, y + 26, name, bold=True, anchor="end")
+        s.rect(190, y + 2, max(2, before * k), 22, "red", rx=3, width=1)
+        s.text(196 + before * k, y + 18, f"v3.4: ${before:.2f}", size=11, anchor="start",
+               color=MUTED)
+        s.rect(190, y + 28, max(2, after * k), 22, "green", rx=3, width=1)
+        s.text(196 + max(2, after * k), y + 44, f"v3.5: ${after:.2f}", size=11,
+               anchor="start", color=MUTED)
+    s.text(430, 278, "v3.4: $17.81 a day = $534 a month      v3.5: $4.33 a day = $130 a month",
+           bold=True, size=12.5)
+    s.note("Real output of report.py on one simulated day. The invoice only showed the total.")
+    s.save(OUT + "ai-cost-by-feature.svg")
+
+
+def latency_parts():
+    s = Svg(880, 300, "Why an answer takes seconds")
+    parts = [("start", 500, "grey"), ("read input", 60, "blue"), ("write output", 1820, "purple")]
+    x = 60
+    for name, ms, c in parts:
+        w = ms * 0.32
+        s.rect(x, 80, w, 50, c, rx=4)
+        s.text(x + w / 2, 110, name if w > 60 else "", size=11.5, bold=True)
+        x += w
+    s.text(60 + 560 * 0.32 / 2 + 20, 70, "", size=11)
+    s.text(60, 156, "0 s", size=11, anchor="start", color=MUTED)
+    s.text(x, 156, f"{(500 + 60 + 1820) / 1000:.1f} s", size=11, anchor="end", color=MUTED)
+    s.text(440, 190, "Output is written one token at a time: ~20 ms each on the big model.",
+           size=12.5)
+    s.text(440, 214, "Shorter answers and smaller models are faster. Input matters less.",
+           size=12.5)
+    s.text(440, 246, "Streaming shows tokens as they come: same total, but the reader starts sooner.",
+           size=12, color=MUTED)
+    s.note("One librarian answer on the simulated big model: 500 ms start, 1,200 tokens in, 91 tokens out.")
+    s.save(OUT + "ai-latency-parts.svg")
+
+
+def decision_ladder():
+    s = Svg(900, 430, "Pick the simplest tool that works")
+    steps = [("Can you write the rule down?", "late fee, opening hours, limits", "Rules",
+              "plain code: exact, free, testable", "green"),
+             ("Do you have labeled examples", "of a pattern you can't write?",
+              "Machine learning", "late-return risk (69-70)", "blue"),
+             ("Is the input messy language,", "or the output open-ended text?",
+              "LLM", "questions, summaries (72-79)", "purple")]
+    for i, (q1, q2, tool, why, c) in enumerate(steps):
+        y = 60 + i * 110
+        s.box(40, y, 330, 70, q1, q2, color="yellow")
+        s.arrow(372, y + 35, 478, y + 35, "yes")
+        s.box(480, y, 360, 70, tool, why, color=c)
+        if i < 2:
+            s.arrow(205, y + 72, 205, y + 108, "no", dx=14)
+    s.box(40, 360, 800, 40, "Often the answer is both: an LLM understands the message, "
+          "a rule computes the fee", color="teal")
+    s.note("")
+    s.save(OUT + "ai-decision-ladder.svg")
+
+
+def prompt_rag_finetune():
+    s = Svg(900, 340, "Prompt, RAG or fine-tuning?")
+    cols = [("Better prompt", "blue", ["changes: the instructions", "good for: format, tone, rules",
+                                      "cost: minutes", "try it: first, always"]),
+            ("RAG (note 76)", "teal", ["changes: what the model reads", "good for: YOUR facts",
+                                      "that change often", "cost: an index + evals"]),
+            ("Fine-tuning", "purple", ["changes: the model's weights", "good for: a narrow task,",
+                                      "a fixed style, at scale", "cost: 100s of examples + evals"])]
+    for i, (name, c, lines) in enumerate(cols):
+        x = 40 + i * 280
+        s.box(x, 66, 260, 44, name, color=c)
+        s.rect(x, 120, 260, 130, c, rx=8)
+        for j, line in enumerate(lines):
+            s.text(x + 130, 146 + j * 26, line, size=12)
+    s.arrow(300, 290, 600, 290, "try in this order", dx=0)
+    s.note("Fine-tuning teaches a style, not facts: facts go stale. Every option needs an eval (77).")
+    s.save(OUT + "ai-prompt-rag-finetune.svg")
+
+
+PART5 = [cost_formula, cost_by_feature, latency_parts, decision_ladder, prompt_rag_finetune]
+for build in PART5:
+    build()
