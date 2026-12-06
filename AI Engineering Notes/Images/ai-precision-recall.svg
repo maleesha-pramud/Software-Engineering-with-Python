@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="380" viewBox="0 0 820 380">
+<rect x="1" y="1" width="818" height="378" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<rect x="207" y="78" width="88" height="250" rx="6" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text xml:space="preserve" x="410.0" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#1F2933" font-weight="700">Moving the threshold trades one kind of mistake for the other</text>
+<rect x="110" y="179.04" width="34" height="120.96000000000001" rx="3" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1"/>
+<rect x="148" y="103.64999999999998" width="34" height="196.35000000000002" rx="3" fill="#FDE8D7" stroke="#C8691C" stroke-width="1"/>
+<text xml:space="preserve" x="127" y="173.04" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#5B6672" font-weight="400">58</text>
+<text xml:space="preserve" x="165" y="97.64999999999998" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#5B6672" font-weight="400">94</text>
+<text xml:space="preserve" x="146" y="318" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">0.2</text>
+<rect x="215" y="165.39000000000001" width="34" height="134.60999999999999" rx="3" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1"/>
+<rect x="253" y="109.74000000000001" width="34" height="190.26" rx="3" fill="#FDE8D7" stroke="#C8691C" stroke-width="1"/>
+<text xml:space="preserve" x="232" y="159.39000000000001" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#5B6672" font-weight="400">64</text>
+<text xml:space="preserve" x="270" y="103.74000000000001" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#5B6672" font-weight="400">91</text>
+<text xml:space="preserve" x="251" y="318" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="700">0.3</text>
+<rect x="320" y="158.67000000000002" width="34" height="141.32999999999998" rx="3" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1"/>
+<rect x="358" y="134.1" width="34" height="165.9" rx="3" fill="#FDE8D7" stroke="#C8691C" stroke-width="1"/>
+<text xml:space="preserve" x="337" y="152.67000000000002" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#5B6672" font-weight="400">67</text>
+<text xml:space="preserve" x="375" y="128.1" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#5B6672" font-weight="400">79</text>
+<text xml:space="preserve" x="356" y="318" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">0.4</text>
+<rect x="425" y="141.66" width="34" height="158.34" rx="3" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1"/>
+<rect x="463" y="141.66" width="34" height="158.34" rx="3" fill="#FDE8D7" stroke="#C8691C" stroke-width="1"/>
+<text xml:space="preserve" x="442" y="135.66" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#5B6672" font-weight="400">75</text>
+<text xml:space="preserve" x="480" y="135.66" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#5B6672" font-weight="400">75</text>
+<text xml:space="preserve" x="461" y="318" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">0.5</text>
+<rect x="530" y="133.47000000000003" width="34" height="166.52999999999997" rx="3" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1"/>
+<rect x="568" y="166.02" width="34" height="133.98" rx="3" fill="#FDE8D7" stroke="#C8691C" stroke-width="1"/>
+<text xml:space="preserve" x="547" y="127.47000000000003" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#5B6672" font-weight="400">79</text>
+<text xml:space="preserve" x="585" y="160.02" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#5B6672" font-weight="400">64</text>
+<text xml:space="preserve" x="566" y="318" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">0.6</text>
+<rect x="635" y="110.16" width="34" height="189.84" rx="3" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1"/>
+<rect x="673" y="185.97000000000003" width="34" height="114.02999999999999" rx="3" fill="#FDE8D7" stroke="#C8691C" stroke-width="1"/>
+<text xml:space="preserve" x="652" y="104.16" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#5B6672" font-weight="400">90</text>
+<text xml:space="preserve" x="690" y="179.97000000000003" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="middle" fill="#5B6672" font-weight="400">54</text>
+<text xml:space="preserve" x="671" y="318" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">0.7</text>
+<line x1="100" y1="300" x2="740" y2="300" stroke="#5B6672" stroke-width="1.4"/>
+<text xml:space="preserve" x="251" y="352" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#2E8B57" font-weight="700">our pick</text>
+<text xml:space="preserve" x="425" y="338" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">threshold: send a reminder if chance ≥ this</text>
+<rect x="560" y="52" width="14" height="14" rx="2" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1"/>
+<text xml:space="preserve" x="580" y="64" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="start" fill="#1F2933" font-weight="400">precision: reminders that were needed</text>
+<rect x="560" y="72" width="14" height="14" rx="2" fill="#FDE8D7" stroke="#C8691C" stroke-width="1"/>
+<text xml:space="preserve" x="580" y="84" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="start" fill="#1F2933" font-weight="400">recall: late loans we caught</text>
+</svg>

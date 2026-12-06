@@ -6,7 +6,7 @@ aliases: [How Machines Learn, Machine Learning Basics, Training a Model, Overfit
 
 # How Machines Learn
 
-← [[Pagebound - Season 3]] · [[AI Engineering - Start Here|Home]] · **Next:** 70 Evaluating Models (coming after the pilot) → · [[Software Engineering Roadmap#AI and Machine Learning Engineering Path|Roadmap card]]
+← [[Pagebound - Season 3]] · [[AI Engineering - Start Here|Home]] · **Next:** [[70 Evaluating Models]] → · [[Software Engineering Roadmap#AI and Machine Learning Engineering Path|Roadmap card]]
 
 > [!abstract] After this note, you can
 > Explain how a computer can learn rules from examples. You'll train your first model, catch it **memorizing** instead of learning, and fix that with a **test set** and a **simpler model**. Pagebound will then predict which loans will come back late, and beat both a librarian's hunch and a lazy guess.
@@ -307,4 +307,4 @@ git commit -m "Predict late loans with a depth-3 decision tree"
 > - **Overfitting** = memorizing. Train score up, test score down.
 > - Prefer the **simplest model** that's nearly as good. It's easier to explain and to trust.
 
-**Next:** 70 Evaluating Models (after the pilot): why accuracy can lie, and what to measure instead.
+**Next:** [[70 Evaluating Models]]: why accuracy can lie, and what to measure instead.

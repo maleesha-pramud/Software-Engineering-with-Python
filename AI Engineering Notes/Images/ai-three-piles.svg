@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="250" viewBox="0 0 820 250">
+<rect x="1" y="1" width="818" height="248" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="410.0" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#1F2933" font-weight="700">Three piles: learn, choose, then check once</text>
+<rect x="40" y="70" width="440" height="60" rx="6" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="260" y="98" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">train · 1,200</text>
+<text xml:space="preserve" x="260" y="116" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">the model learns here</text>
+<rect x="480" y="70" width="150" height="60" rx="6" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="555" y="98" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">validation · 400</text>
+<text xml:space="preserve" x="555" y="116" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">choose settings here</text>
+<rect x="630" y="70" width="150" height="60" rx="6" fill="#FFF4C2" stroke="#B58900" stroke-width="1.6"/>
+<text xml:space="preserve" x="705" y="98" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">test · 400</text>
+<text xml:space="preserve" x="705" y="116" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="400">open once, at the end</text>
+<text xml:space="preserve" x="260" y="165" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#2E8B57" font-weight="700">fit(...)</text>
+<text xml:space="preserve" x="555" y="165" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#2F6FB0" font-weight="700">depth? threshold?</text>
+<text xml:space="preserve" x="705" y="165" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#B58900" font-weight="700">the honest score</text>
+<text xml:space="preserve" x="410.0" y="230" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">Choosing on the test set makes its score too hopeful. That's why choosing gets its own pile.</text>
+</svg>

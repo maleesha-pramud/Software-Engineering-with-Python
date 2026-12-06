@@ -254,3 +254,183 @@ def stateless():
 for build in [track_map, se_bridge, rules_vs_learning, train_test, overfit_chart,
               decision_tree, next_token, tokens, temperature, stateless]:
     build()
+
+# ---- Part 1: notes 70-71 ----
+
+
+def confusion():
+    s = Svg(820, 360, "The confusion matrix: four kinds of answer")
+    s.text(470, 66, "the model guessed...", bold=True, color=MUTED)
+    s.text(370, 88, "on time", bold=True)
+    s.text(590, 88, "late", bold=True)
+    s.text(140, 150, "really on time", bold=True, anchor="end")
+    s.text(140, 250, "really late", bold=True, anchor="end")
+    s.box(260, 100, 220, 95, "211", "true negatives", "right: no email", color="green")
+    s.box(480, 100, 220, 95, "45", "false positives", "annoying email", color="yellow")
+    s.box(260, 195, 220, 95, "35", "false negatives", "missed: book comes late", color="red")
+    s.box(480, 195, 220, 95, "109", "true positives", "right: reminder sent", color="green")
+    s.text(720, 340, "", size=1)
+    s.note("Accuracy = (211 + 109) / 400 = 80%. It hides that 35 of 144 late loans "
+           "got no reminder.")
+    s.save(OUT + "ai-confusion.svg")
+
+
+def precision_recall():
+    th = [0.2, 0.3, 0.4, 0.5, 0.6, 0.7]
+    prec = [57.6, 64.1, 67.3, 75.4, 79.3, 90.4]
+    rec = [93.5, 90.6, 79.0, 75.4, 63.8, 54.3]
+    s = Svg(820, 380, "Moving the threshold trades one kind of mistake for the other")
+    x0, y0, h = 110, 300, 210
+    for i, (t, p, r) in enumerate(zip(th, prec, rec)):
+        x = x0 + i * 105
+        s.rect(x, y0 - p / 100 * h, 34, p / 100 * h, "blue", rx=3, width=1)
+        s.rect(x + 38, y0 - r / 100 * h, 34, r / 100 * h, "orange", rx=3, width=1)
+        s.text(x + 17, y0 - p / 100 * h - 6, f"{p:.0f}", size=10.5, color=MUTED)
+        s.text(x + 55, y0 - r / 100 * h - 6, f"{r:.0f}", size=10.5, color=MUTED)
+        s.text(x + 36, y0 + 18, f"{t}", size=11.5, bold=(t == 0.3))
+    s.line(x0 - 10, y0, x0 + 6 * 105, y0, width=1.4)
+    s.rect(x0 + 105 - 8, y0 - h - 12, 88, h + 40, "green", rx=6, dash=True, width=1.4)
+    s.parts.insert(1, s.parts.pop())   # draw the highlight behind the bars
+    s.text(x0 + 105 + 36, y0 + 52, "our pick", size=11, bold=True, color="green")
+    s.text(x0 + 3 * 105, y0 + 38, "threshold: send a reminder if chance ≥ this",
+           size=11.5, color=MUTED)
+    s.rect(560, 52, 14, 14, "blue", rx=2, width=1)
+    s.text(580, 64, "precision: reminders that were needed", size=11, anchor="start")
+    s.rect(560, 72, 14, 14, "orange", rx=2, width=1)
+    s.text(580, 84, "recall: late loans we caught", size=11, anchor="start")
+    s.save(OUT + "ai-precision-recall.svg")
+
+
+def leakage():
+    s = Svg(860, 300, "Data leakage: a clue from the future")
+    s.line(60, 150, 800, 150, width=2.5)
+    for x, top, sub, c in [(110, "Loan starts", "pages, past_late", "blue"),
+                           (330, "We predict", "send a reminder?", "purple"),
+                           (560, "Book returned", "late or not", "grey"),
+                           (750, "Fine paid", "fine_paid", "red")]:
+        s.circle(x, 150, 9, c)
+        s.box(x - 80, 70, 160, 54, top, sub, color=c)
+    s.rect(60, 175, 270, 40, "green", rx=6)
+    s.text(195, 200, "known at prediction time: OK to use", bold=True, size=11.5)
+    s.rect(335, 175, 465, 40, "red", rx=6)
+    s.text(567, 200, "not known yet: using it is cheating", bold=True, size=11.5)
+    s.note("fine_paid gave 100% in the lab, and would be useless in real life: "
+           "when we predict, there is no fine yet.")
+    s.save(OUT + "ai-leakage.svg")
+
+
+def three_piles():
+    s = Svg(820, 250, "Three piles: learn, choose, then check once")
+    s.rect(40, 70, 440, 60, "green", rx=6)
+    s.text(260, 98, "train · 1,200", bold=True)
+    s.text(260, 116, "the model learns here", size=11)
+    s.rect(480, 70, 150, 60, "blue", rx=6)
+    s.text(555, 98, "validation · 400", bold=True)
+    s.text(555, 116, "choose settings here", size=11)
+    s.rect(630, 70, 150, 60, "yellow", rx=6)
+    s.text(705, 98, "test · 400", bold=True)
+    s.text(705, 116, "open once, at the end", size=11)
+    s.text(260, 165, "fit(...)", size=12, color="green", bold=True)
+    s.text(555, 165, "depth? threshold?", size=12, color="blue", bold=True)
+    s.text(705, 165, "the honest score", size=12, color="#B58900", bold=True)
+    s.note("Choosing on the test set makes its score too hopeful. "
+           "That's why choosing gets its own pile.")
+    s.save(OUT + "ai-three-piles.svg")
+
+
+def downhill():
+    import math
+    ws = [0.0, 0.289, 0.395, 0.446, 0.473, 0.489, 0.498, 0.503]
+    es = [0.6931, 0.5808, 0.5643, 0.5603, 0.5591, 0.5587, 0.5586, 0.5586]
+    s = Svg(900, 380, "Learning = guess, measure the error, step downhill")
+    X = lambda w: 110 + w / 1.0 * 560
+    Y = lambda e: 270 - (e - 0.5586) / (0.6931 - 0.5586) * 190
+    curve = [(w / 100, 0.5586 + 0.532 * (w / 100 - 0.503) ** 2) for w in range(0, 101)]
+    s.path("M" + " L".join(f"{X(w):.1f},{Y(e):.1f}" for w, e in curve), "grey")
+    s.line(100, 310, 690, 310, width=1.4)
+    s.line(100, 310, 100, 60, width=1.4)
+    s.text(395, 330, "the weight w (how much 'pages' matters)", size=11.5, color=MUTED)
+    s.text(84, 175, "error", size=11.5, color=MUTED, anchor="end")
+    for i, (w, e) in enumerate(zip(ws, es)):
+        s.circle(X(w), Y(e), 7 if i in (0, 7) else 5, "orange" if i < 7 else "green")
+        if i < 2:
+            s.text(X(w) + 10, Y(e) - 10, f"step {i}: {e:.3f}", size=10.5,
+                   anchor="start", color=MUTED)
+    s.text(X(0.503) + 60, Y(0.5586) + 26, "steps 2 to 7 creep to the bottom: 0.559", size=11, bold=True, color="green")
+    s.text(715, 100, "1. measure the slope", size=11.5, anchor="start")
+    s.text(715, 122, "2. step the other way", size=11.5, anchor="start")
+    s.text(715, 144, "3. repeat", size=11.5, anchor="start")
+    s.note("Real numbers from downhill.py. Big models do the same with billions of weights.")
+    s.save(OUT + "ai-downhill.svg")
+
+
+def vector_space():
+    import math
+    books = {"Dracula": (9, 4), "Frankenstein": (8, 3), "Moby-Dick": (4, 8),
+             "Treasure Island": (3, 9), "Emma": (0, 1)}
+    s = Svg(820, 400, "A book as a point: close points are similar books")
+    ox, oy, k = 90, 340, 28
+    s.line(ox, oy, ox + 10.5 * k, oy, width=1.4)
+    s.line(ox, oy, ox, oy - 10.5 * k, width=1.4)
+    s.text(ox + 5 * k, oy + 28, "scary (0 to 10)", size=11.5, color=MUTED)
+    s.text(ox - 12, oy - 5 * k, "adventure", size=11.5, color=MUTED, anchor="end")
+    for t, (a, b) in books.items():
+        c = "red" if t in ("Dracula", "Frankenstein") else (
+            "blue" if t in ("Moby-Dick", "Treasure Island") else "grey")
+        s.line(ox, oy, ox + a * k, oy - b * k, color="#D5DAE0", width=1.2)
+        s.circle(ox + a * k, oy - b * k, 7, c)
+        s.text(ox + a * k + 11, oy - b * k + 4, f"{t} [{a}, {b}]", size=11, anchor="start")
+    s.text(600, 90, "cosine similarity", bold=True)
+    s.text(600, 110, "compares the direction of two arrows", size=11.5, color=MUTED)
+    for i, (t, v) in enumerate([("Frankenstein", "0.998"), ("Moby-Dick", "0.772"),
+                                ("Treasure Island", "0.674"), ("Emma", "0.406")]):
+        s.text(530, 145 + i * 24, f"Dracula vs {t}", size=11.5, anchor="start")
+        s.text(720, 145 + i * 24, v, size=11.5, bold=True, anchor="start")
+    s.text(600, 260, "1.0 = same direction", size=11, color="green")
+    s.text(600, 280, "0 = nothing in common", size=11, color="red")
+    s.save(OUT + "ai-vector-space.svg")
+
+
+def tfidf():
+    s = Svg(860, 300, "TF-IDF: the computer makes the vector from the words")
+    s.box(30, 70, 250, 80, "Dracula's description", "\"...hunting an ancient",
+          "vampire from Transylvania\"", color="grey")
+    s.arrow(282, 110, 340, 110)
+    words = [("horror", "0.46"), ("vampire", "0.31"), ("hunting", "0.31"),
+             ("friends", "0.27"), ("the", "removed"), ("...", "")]
+    for i, (w, v) in enumerate(words):
+        x = 350 + i * 80
+        s.rect(x, 70, 74, 80, "red" if w == "the" else "blue", rx=6, dash=(w == "the"))
+        s.text(x + 37, 102, w, bold=True, size=11.5)
+        s.text(x + 37, 124, v, size=11)
+    s.text(645, 175, "203 numbers in all, mostly 0", size=11.5, color=MUTED)
+    s.text(430, 220, "Rare words that this book uses a lot get big numbers.", size=12)
+    s.text(430, 242, "Common words like \"the\" and \"on\" get removed or tiny ones.", size=12)
+    s.note("Real weights for Dracula. TF = how often in this book; "
+           "IDF = how rare across all books. \"horror\" counts twice: genre is added twice.")
+    s.save(OUT + "ai-tfidf.svg")
+
+
+def words_vs_meaning():
+    s = Svg(860, 300, "Same words, or same meaning?")
+    s.text(220, 66, "TF-IDF (note 71): shared WORDS", bold=True)
+    s.box(80, 85, 280, 46, "\"scary monster\"", color="blue")
+    s.box(80, 160, 280, 60, "Frankenstein: \"...builds a living",
+          "creature and runs from it...\"", color="grey", size=11)
+    s.line(220, 133, 220, 158, color="red", dash=True)
+    s.text(320, 150, "no shared word = score 0", size=11, bold=True, color="red")
+    s.text(640, 66, "Learned embeddings (note 75): shared MEANING", bold=True)
+    s.box(500, 85, 280, 46, "\"scary monster\"", color="blue")
+    s.box(500, 160, 280, 60, "Frankenstein: \"...builds a living",
+          "creature and runs from it...\"", color="grey", size=11)
+    s.arrow(640, 133, 640, 158, None, color="green")
+    s.text(720, 150, "close in meaning", size=11, bold=True, color="green")
+    s.note("A model trained on lots of text learns that monster ≈ creature and "
+           "scary ≈ horror. That needs an AI model.")
+    s.save(OUT + "ai-words-vs-meaning.svg")
+
+
+PART1 = [confusion, precision_recall, leakage, three_piles, downhill, vector_space,
+         tfidf, words_vs_meaning]
+for build in PART1:
+    build()

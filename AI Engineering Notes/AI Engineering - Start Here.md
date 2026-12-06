@@ -42,14 +42,14 @@ Pagebound now runs for four libraries. Members want more than search by title. T
 
 ## The Notes, in Order
 
-> [!info] This is the pilot
-> Notes **69** and **72** are written. The others are planned, and will be written after your feedback on the pilot. Names without links aren't written yet.
+> [!info] Being written Part by Part
+> Names without links aren't written yet.
 
 ### Part 1 - Learn from data
 *No AI key needed. Everything runs on your computer.*
 - [ ] [[69 How Machines Learn]]: let the computer find the rules, and catch it memorizing
-- [ ] 70 Evaluating Models: why accuracy can lie, and what to measure instead
-- [ ] 71 Embeddings and Similarity: turn books into numbers, and find "books like this" · **v3.1**
+- [ ] [[70 Evaluating Models]]: why accuracy can lie, and what to measure instead
+- [ ] [[71 Embeddings and Similarity]]: turn books into numbers, and find "books like this" · **v3.1**
 
 ### Part 2 - Talk to an LLM
 - [ ] [[72 How LLMs Work]]: tokens, temperature, memory, and why it makes things up

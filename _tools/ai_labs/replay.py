@@ -9,6 +9,8 @@ notes = sys.argv[2:] or sorted(p.name for p in here.iterdir() if p.name.isdigit(
 
 LABS = {  # note -> commands, in the order the note runs them
     "69": [["rule.py"], ["memorize.py"], ["train.py"]],
+    "70": [["confusion.py"], ["leak.py"], ["downhill.py"], ["evaluate.py"]],
+    "71": [["keyword_search.py"], ["hand_vectors.py"], ["similar.py"]],
     "72": [["tiny_lm.py", "0"], ["tiny_lm.py", "1"], ["check_llm.py"],
            ["break_it.py"], ["librarian.py"]],
 }

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380">
+<rect x="1" y="1" width="898" height="378" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="450.0" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#1F2933" font-weight="700">Learning = guess, measure the error, step downhill</text>
+<path d="M110.0,79.9 L115.6,87.3 L121.2,94.7 L126.8,101.9 L132.4,108.9 L138.0,115.8 L143.6,122.5 L149.2,129.1 L154.8,135.5 L160.4,141.8 L166.0,147.9 L171.6,153.9 L177.2,159.8 L182.8,165.4 L188.4,171.0 L194.0,176.4 L199.6,181.6 L205.2,186.7 L210.8,191.6 L216.4,196.4 L222.0,201.0 L227.6,205.5 L233.2,209.8 L238.8,214.0 L244.4,218.0 L250.0,221.9 L255.6,225.6 L261.2,229.2 L266.8,232.6 L272.4,235.9 L278.0,239.0 L283.6,242.0 L289.2,244.8 L294.8,247.5 L300.4,250.0 L306.0,252.4 L311.6,254.6 L317.2,256.7 L322.8,258.6 L328.4,260.4 L334.0,262.0 L339.6,263.5 L345.2,264.8 L350.8,266.0 L356.4,267.0 L362.0,267.9 L367.6,268.6 L373.2,269.2 L378.8,269.6 L384.4,269.9 L390.0,270.0 L395.6,270.0 L401.2,269.8 L406.8,269.5 L412.4,269.0 L418.0,268.3 L423.6,267.6 L429.2,266.6 L434.8,265.5 L440.4,264.3 L446.0,262.9 L451.6,261.4 L457.2,259.7 L462.8,257.9 L468.4,255.9 L474.0,253.8 L479.6,251.5 L485.2,249.0 L490.8,246.5 L496.4,243.7 L502.0,240.8 L507.6,237.8 L513.2,234.6 L518.8,231.3 L524.4,227.8 L530.0,224.2 L535.6,220.4 L541.2,216.4 L546.8,212.3 L552.4,208.1 L558.0,203.7 L563.6,199.2 L569.2,194.5 L574.8,189.6 L580.4,184.7 L586.0,179.5 L591.6,174.2 L597.2,168.8 L602.8,163.2 L608.4,157.4 L614.0,151.6 L619.6,145.5 L625.2,139.3 L630.8,133.0 L636.4,126.5 L642.0,119.8 L647.6,113.0 L653.2,106.1 L658.8,99.0 L664.4,91.8 L670.0,84.4" stroke="#8A96A3" stroke-width="2.2" fill="none"/>
+<line x1="100" y1="310" x2="690" y2="310" stroke="#5B6672" stroke-width="1.4"/>
+<line x1="100" y1="310" x2="100" y2="60" stroke="#5B6672" stroke-width="1.4"/>
+<text xml:space="preserve" x="395" y="330" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">the weight w (how much 'pages' matters)</text>
+<text xml:space="preserve" x="84" y="175" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="end" fill="#5B6672" font-weight="400">error</text>
+<circle cx="110.0" cy="80.0" r="7" fill="#FDE8D7" stroke="#C8691C" stroke-width="1.6"/>
+<text xml:space="preserve" x="120.0" y="70.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="start" fill="#5B6672" font-weight="400">step 0: 0.693</text>
+<circle cx="271.84" cy="238.63940520446099" r="5" fill="#FDE8D7" stroke="#C8691C" stroke-width="1.6"/>
+<text xml:space="preserve" x="281.84" y="228.63940520446099" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="start" fill="#5B6672" font-weight="400">step 1: 0.581</text>
+<circle cx="331.20000000000005" cy="261.9479553903345" r="5" fill="#FDE8D7" stroke="#C8691C" stroke-width="1.6"/>
+<circle cx="359.76" cy="267.59851301115236" r="5" fill="#FDE8D7" stroke="#C8691C" stroke-width="1.6"/>
+<circle cx="374.88" cy="269.2936802973977" r="5" fill="#FDE8D7" stroke="#C8691C" stroke-width="1.6"/>
+<circle cx="383.84" cy="269.85873605947955" r="5" fill="#FDE8D7" stroke="#C8691C" stroke-width="1.6"/>
+<circle cx="388.88" cy="270.0" r="5" fill="#FDE8D7" stroke="#C8691C" stroke-width="1.6"/>
+<circle cx="391.68" cy="270.0" r="7" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="451.68" y="296.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#2E8B57" font-weight="700">steps 2 to 7 creep to the bottom: 0.559</text>
+<text xml:space="preserve" x="715" y="100" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="start" fill="#1F2933" font-weight="400">1. measure the slope</text>
+<text xml:space="preserve" x="715" y="122" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="start" fill="#1F2933" font-weight="400">2. step the other way</text>
+<text xml:space="preserve" x="715" y="144" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="start" fill="#1F2933" font-weight="400">3. repeat</text>
+<text xml:space="preserve" x="450.0" y="360" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">Real numbers from downhill.py. Big models do the same with billions of weights.</text>
+</svg>

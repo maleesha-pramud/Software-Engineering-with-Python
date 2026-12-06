@@ -6,7 +6,7 @@ aliases: [How LLMs Work, Large Language Models, Tokens, Context Window, Temperat
 
 # How LLMs Work
 
-← 71 Embeddings and Similarity (coming after the pilot) · [[AI Engineering - Start Here|Home]] · **Next:** 73 Prompts and Structured Output (coming after the pilot) → · [[Software Engineering Roadmap#AI and Machine Learning Engineering Path|Roadmap card]]
+← [[71 Embeddings and Similarity]] · [[AI Engineering - Start Here|Home]] · **Next:** 73 Prompts and Structured Output (coming after the pilot) → · [[Software Engineering Roadmap#AI and Machine Learning Engineering Path|Roadmap card]]
 
 > [!abstract] After this note, you can
 > Explain what a **large language model (LLM)** really does: predict the next **token**, again and again. You'll see why it gives different answers, why it forgets you, and why it confidently invents facts. Then you'll build Pagebound's first **Ask the Librarian** that keeps a conversation and only talks about books you really own.
