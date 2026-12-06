@@ -188,8 +188,15 @@
       "bases:Create new base": false
     }
   },
-  "active": "daa2d6e18b2d6f70",
+  "active": "06bfc2ed855b297d",
   "lastOpenFiles": [
+    "sedbmzwmb",
+    "_tools/check_vault.py.tmp.15072.d396efa9e32e",
+    "_tools/sed2tQWBx",
+    "CLAUDE.md",
+    "_tools/extract_code.py",
+    "_tools/check_vault.py",
+    "_tools",
     "Phase 4 Notes/59 Observability.md",
     "Phase 4 Notes/65 Technical Communication.md",
     "Phase 4 Notes/Phase 4 - Start Here.md",
@@ -223,17 +230,11 @@
     "Phase 3 Notes/45 Security Fundamentals.md.tmp.7204.ad8683032f92",
     "Phase 3 Notes/45 Security Fundamentals.md.tmp.7204.2d478234e281",
     "Phase 3 Notes/45 Security Fundamentals.md.tmp.7204.60f35b053cac",
-    "Phase 3 Notes/45 Security Fundamentals.md.tmp.7204.375850ead569",
-    "Phase 3 Notes/45 Security Fundamentals.md.tmp.7204.70f2bc2d0249",
-    "Phase 3 Notes/45 Security Fundamentals.md.tmp.7204.95c1f827effa",
-    "Phase 3 Notes/45 Security Fundamentals.md.tmp.7204.36f1d182e99f",
-    "Phase 3 Notes/45 Security Fundamentals.md.tmp.7204.f94988b15d5f",
     "Phase 3 Notes/Pagebound - The Running Story.md",
     "Phase 2 Notes/34 Phase 2 Final Project.md",
     "Phase 3 Notes/46 OWASP Top 10.md",
     "Phase 3 Notes/47 Integration Testing.md",
     "Phase 1 Notes/12 Mathematical Logic.md",
-    "Phase 1 Notes/11 Unit Testing Basics.md",
-    "Phase 1 Notes/10 Debugging.md"
+    "Phase 1 Notes/11 Unit Testing Basics.md"
   ]
 }
