@@ -9,7 +9,219 @@ aliases: [Code Smells, Legacy Code, Characterization Tests, Strangler Fig]
 ← [[40 Code Reviews]] · [[Phase 3 - Start Here|Home]] · **Next:** [[42 SOLID Principles]] → · [[Software Engineering Roadmap#Refactoring|Roadmap card]]
 
 > [!abstract] After this note, you can
-> Spot code smells, improve messy code in tiny safe steps, and change old code that has no tests.
+> Spot code smells, improve messy code in tiny safe steps, and change old code that has no tests. You'll also refactor [[Pagebound - The Running Story|Pagebound]]'s server with a safety net, and ship release **v0.2**.
+
+> [!bug] Incident Card · Pagebound
+> **Thursday, 15:00.** `server.py` has grown one `elif` at a time: health, stats, search, books, borrow, return, login. Every new endpoint means editing two long methods, and last week's change nearly broke borrowing.
+>
+> A teammate tidies it up over lunch: *"Pure refactor, nothing changes."* The tests pass. They push.
+>
+> An hour later, the mobile team reports: *"Every book page says not found."*
+>
+> **Your job:** find out what the "pure refactor" changed, and learn to refactor so that nothing does.
+
+## Lab 1 - Break It
+
+*About 15 minutes.* The unit tests passed, because they test `store.py` and `fines.py`, and the refactor only touched `server.py`. Nothing was watching the **API**. So build a watcher first.
+
+`snapshot.py` sends 11 requests to the running server and saves every answer: status and body. Run it again later, and it compares.
+
+> [!example]- snapshot.py
+> %% embed _tools/p3_labs/41_break/snapshot.py %%
+> ```python
+> """A safety net for refactoring: record what the API answers now, then compare later.
+>
+> First run: saves snapshot.json. Later runs: compares every answer with the saved one.
+> Start the server fresh before each run, so the data is the same.
+> """
+> import json
+> import os
+> import urllib.error
+> import urllib.request
+>
+> BASE = "http://127.0.0.1:8000"
+> REQUESTS = [
+>     ("GET", "/health", None), ("GET", "/books/1", None), ("GET", "/books/99", None),
+>     ("GET", "/search?q=Du", None), ("POST", "/borrow", {"book_id": 1, "member": "sam"}),
+>     ("POST", "/return", {"loan_id": 1}), ("POST", "/return", {"loan_id": 1}),
+>     ("POST", "/return", {"loan_id": 999}), ("POST", "/login", {"name": "sam", "password": "pass123"}),
+>     ("POST", "/login", {"name": "sam", "password": "wrong"}), ("GET", "/nowhere", None),
+> ]
+>
+>
+> def call(method, path, body):
+>     data = json.dumps(body).encode() if body is not None else None
+>     request = urllib.request.Request(BASE + path, data=data, method=method,
+>                                      headers={"Content-Type": "application/json"})
+>     try:
+>         with urllib.request.urlopen(request) as response:
+>             return [response.status, json.loads(response.read())]
+>     except urllib.error.HTTPError as error:
+>         return [error.code, json.loads(error.read())]
+>
+>
+> answers = [call(*r) for r in REQUESTS]
+> if not os.path.exists("snapshot.json"):
+>     json.dump(answers, open("snapshot.json", "w"), indent=1)
+>     print(f"Saved {len(answers)} answers to snapshot.json")
+> else:
+>     saved = json.load(open("snapshot.json"))
+>     same = 0
+>     for (method, path, _), old, new in zip(REQUESTS, saved, answers):
+>         if old == new:
+>             same += 1
+>         else:
+>             print(f"DIFFERENT  {method} {path}\n   before: {old}\n   now:    {new}")
+>     print(f"{same} of {len(answers)} answers are the same")
+> ```
+
+Start the server with the code **before** the refactor (the one from [[40 Code Reviews]]), and record it:
+
+```bash
+python snapshot.py
+```
+
+```text
+Saved 11 answers to snapshot.json
+```
+
+Now replace `server.py` with the teammate's quick refactor. It turns the long `if/elif` chains into a table of small functions, which is a good idea:
+
+> [!example]- server.py, the quick refactor (complete file)
+> %% embed _tools/p3_labs/41_break/server.py %%
+> ```python
+> import json
+> import os
+> import sys
+> from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+> from urllib.parse import parse_qs, urlparse
+>
+> import stats
+> from store import Store
+>
+> store = Store()
+>
+>
+> # Quick refactor: each route is a small function: (query, body) -> (status, reply). Easy to read, easy to add.
+> STATUS = {"ok": 201, "returned": 200, "none_left": 409, "no_such_book": 404, "no_such_loan": 404}
+>
+>
+> def health(query, body):
+>     return 200, {"status": "ok"}
+>
+>
+> def show_stats(query, body):
+>     return 200, stats.top_pages()
+>
+>
+> def search(query, body):
+>     return 200, store.search(query.get("q", ""))
+>
+>
+> def show_book(book_id):
+>     book = store.get_book(book_id)
+>     return (200, book) if book else (404, {"error": "not found"})
+>
+>
+> def borrow(query, body):
+>     result = store.borrow(body["book_id"], body["member"])
+>     return STATUS[result["result"]], result
+>
+>
+> def return_book(query, body):
+>     return 200, store.return_book(body["loan_id"])
+>
+>
+> def login(query, body):
+>     user = store.login(body.get("name", ""), body.get("password", ""))
+>     return (200, user) if user else (401, {"error": "wrong name or password"})
+>
+>
+> ROUTES = {
+>     ("GET", "/health"): health,
+>     ("GET", "/stats"): show_stats,
+>     ("GET", "/search"): search,
+>     ("POST", "/borrow"): borrow,
+>     ("POST", "/return"): return_book,
+>     ("POST", "/login"): login,
+> }
+>
+>
+> class Handler(BaseHTTPRequestHandler):
+>     def reply(self, status, body):
+>         data = json.dumps(body).encode()
+>         self.send_response(status)
+>         self.send_header("Content-Type", "application/json")
+>         self.send_header("Content-Length", str(len(data)))
+>         self.end_headers()
+>         self.wfile.write(data)
+>
+>     def do_GET(self):
+>         self.route("GET")
+>
+>     def do_POST(self):
+>         self.route("POST")
+>
+>     def route(self, method):
+>         url = urlparse(self.path)
+>         query = {key: values[0] for key, values in parse_qs(url.query).items()}
+>         body = {}
+>         if method == "POST":
+>             size = int(self.headers.get("Content-Length", 0))
+>             body = json.loads(self.rfile.read(size) or b"{}")
+>         else:
+>             stats.record(url.path, self.headers)
+>         if (method, url.path) in ROUTES:
+>             status, reply = ROUTES[(method, url.path)](query, body)
+>         else:
+>             status, reply = 404, {"error": "not found"}
+>         self.reply(status, reply)
+>
+>     def log_message(self, *args):
+>         pass  # Keep the terminal quiet
+>
+>
+> class Server(ThreadingHTTPServer):
+>     allow_reuse_address = os.name != "nt"  # Windows: never share a port with another copy
+>
+>
+> if __name__ == "__main__":
+>     port = int(os.environ.get("PORT", "8000"))  # The environment decides, not the code
+>     store.reset_demo()
+>     try:
+>         server = Server(("127.0.0.1", port), Handler)
+>     except OSError as error:
+>         sys.exit(f"Port {port} is busy. Is another Pagebound still running? ({error})")
+>     print(f"Pagebound is running at http://127.0.0.1:{port}  (process {os.getpid()}, Ctrl+C to stop)")
+>     try:
+>         server.serve_forever()
+>     except KeyboardInterrupt:
+>         pass
+>     finally:
+>         server.server_close()  # Give the port back to the operating system
+>         print("Pagebound stopped cleanly.")
+> ```
+
+Restart the server (so the data resets), and compare:
+
+```text
+DIFFERENT  GET /books/1
+   before: [200, {'id': 1, 'title': 'Dune', 'copies': 3, 'available': 3, 'loans': 0}]
+   now:    [404, {'error': 'not found'}]
+DIFFERENT  POST /return
+   before: [404, {'result': 'no_such_loan'}]
+   now:    [200, {'result': 'no_such_loan'}]
+DIFFERENT  POST /return
+   before: [404, {'result': 'no_such_loan'}]
+   now:    [200, {'result': 'no_such_loan'}]
+8 of 11 answers are the same
+```
+
+> [!bug] A "pure refactor" that changed behaviour
+> - `/books/1` isn't a fixed path like `/health`. The id changes, so it can't be a key in the table. The quick refactor forgot it, and **every book page** became 404.
+> - Failed returns now say 200 instead of 404. Small, but the mobile app shows "Returned!" when nothing was returned.
+>
+> The idea was right. The **method** was wrong: one big change, with nothing watching behaviour.
 
 ## The Big Idea
 
@@ -326,6 +538,178 @@ def test_mystery_large():
 
 Now you can restructure it, and the tests will tell you if anything changed. If you find a real bug, fix it **separately**, and mention it, since someone might depend on it.
 
+### Lab 2 - Fix It
+
+*About 20 minutes.* `snapshot.py` **is** a characterization test: it records what the code does today, right or wrong, so you notice any change. Now refactor again, in small steps. Restart the server and run `snapshot.py` after **each** step: you want `11 of 11` every time. If not, undo that one small step.
+
+1. Move the body-reading into one `route()` method that `do_GET` and `do_POST` both call.
+2. Turn each `if` branch into a small function that returns `(status, reply)`.
+3. Put the fixed paths in a `ROUTES` table. Keep `/books/<id>` as its own branch, because its path changes.
+4. Use **one** `STATUS` table for every result, so borrow and return can't disagree.
+
+![[p3-snapshot-net.svg]]
+
+> [!example]- server.py after the careful refactor (complete file)
+> %% embed _tools/p3_labs/41/server.py %%
+> ```python
+> import json
+> import os
+> import sys
+> from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+> from urllib.parse import parse_qs, urlparse
+>
+> import stats
+> from store import Store
+>
+> store = Store()
+>
+>
+> # Each route is a small function: (query, body) -> (status, reply). Easy to read, easy to add.
+> STATUS = {"ok": 201, "returned": 200, "none_left": 409, "no_such_book": 404, "no_such_loan": 404}
+>
+>
+> def health(query, body):
+>     return 200, {"status": "ok"}
+>
+>
+> def show_stats(query, body):
+>     return 200, stats.top_pages()
+>
+>
+> def search(query, body):
+>     return 200, store.search(query.get("q", ""))
+>
+>
+> def show_book(book_id):
+>     book = store.get_book(book_id)
+>     return (200, book) if book else (404, {"error": "not found"})
+>
+>
+> def borrow(query, body):
+>     result = store.borrow(body["book_id"], body["member"])
+>     return STATUS[result["result"]], result
+>
+>
+> def return_book(query, body):
+>     result = store.return_book(body["loan_id"])
+>     return STATUS[result["result"]], result
+>
+>
+> def login(query, body):
+>     user = store.login(body.get("name", ""), body.get("password", ""))
+>     return (200, user) if user else (401, {"error": "wrong name or password"})
+>
+>
+> ROUTES = {
+>     ("GET", "/health"): health,
+>     ("GET", "/stats"): show_stats,
+>     ("GET", "/search"): search,
+>     ("POST", "/borrow"): borrow,
+>     ("POST", "/return"): return_book,
+>     ("POST", "/login"): login,
+> }
+>
+>
+> class Handler(BaseHTTPRequestHandler):
+>     def reply(self, status, body):
+>         data = json.dumps(body).encode()
+>         self.send_response(status)
+>         self.send_header("Content-Type", "application/json")
+>         self.send_header("Content-Length", str(len(data)))
+>         self.end_headers()
+>         self.wfile.write(data)
+>
+>     def do_GET(self):
+>         self.route("GET")
+>
+>     def do_POST(self):
+>         self.route("POST")
+>
+>     def route(self, method):
+>         url = urlparse(self.path)
+>         query = {key: values[0] for key, values in parse_qs(url.query).items()}
+>         body = {}
+>         if method == "POST":
+>             size = int(self.headers.get("Content-Length", 0))
+>             body = json.loads(self.rfile.read(size) or b"{}")
+>         else:
+>             stats.record(url.path, self.headers)
+>         if method == "GET" and url.path.startswith("/books/"):
+>             status, reply = show_book(int(url.path.split("/")[-1]))
+>         elif (method, url.path) in ROUTES:
+>             status, reply = ROUTES[(method, url.path)](query, body)
+>         else:
+>             status, reply = 404, {"error": "not found"}
+>         self.reply(status, reply)
+>
+>     def log_message(self, *args):
+>         pass  # Keep the terminal quiet
+>
+>
+> class Server(ThreadingHTTPServer):
+>     allow_reuse_address = os.name != "nt"  # Windows: never share a port with another copy
+>
+>
+> if __name__ == "__main__":
+>     port = int(os.environ.get("PORT", "8000"))  # The environment decides, not the code
+>     store.reset_demo()
+>     try:
+>         server = Server(("127.0.0.1", port), Handler)
+>     except OSError as error:
+>         sys.exit(f"Port {port} is busy. Is another Pagebound still running? ({error})")
+>     print(f"Pagebound is running at http://127.0.0.1:{port}  (process {os.getpid()}, Ctrl+C to stop)")
+>     try:
+>         server.serve_forever()
+>     except KeyboardInterrupt:
+>         pass
+>     finally:
+>         server.server_close()  # Give the port back to the operating system
+>         print("Pagebound stopped cleanly.")
+> ```
+
+```text
+11 of 11 answers are the same
+```
+
+Look at what you gained. Adding an endpoint is now **one small function and one line** in `ROUTES`. The status codes live in one place. And each function can be read on its own.
+
+Run everything else too: `python -m pytest -q` says `13 passed`, and `race_check.py` still says `BOSS CHECK: PASS`.
+
+> [!tip] Keep the safety net
+> Commit `snapshot.py`. When you *mean* to change behaviour (a new field, a new status code), delete `snapshot.json` and record it again, in the same pull request, so reviewers can see the change. In [[47 Integration Testing]] you'll turn this idea into proper tests.
+
+> [!success] Fixed, and proven
+> Commit in four small commits, one per step, and open a pull request. Add to `LOG.md`:
+>
+> ```markdown
+> ## 41 - A "pure refactor" broke every book page
+> - **What broke:** /books/<id> returned 404; failed returns said 200.
+> - **Why:** one big change, and no test watched the API's answers.
+> - **Fix:** snapshot.py records 11 answers; refactored in 4 small steps, 11 of 11 the same after each.
+> ```
+
+### Boss Check: Release v0.2
+
+Part 2 is done. You walked a ticket through the whole lifecycle (39), caught bugs in review (40), and reshaped the server without changing what it does (41). The boss check: **a pull request with a review is merged, and the tests are still green.**
+
+```bash
+python -m pytest -q
+```
+
+```text
+.............                                                            [100%]
+13 passed in 0.51s
+```
+
+Merge the refactor's pull request after a review, then tag the release on `main`:
+
+```bash
+git switch main
+git pull
+git tag v0.2
+git push --tags
+```
+
 ### Seams - Making Old Code Testable
 
 A **seam** is a place where you can change behaviour without editing the code around it. The common trick is to pass the hard dependency in.
@@ -461,6 +845,7 @@ print(student_report([1, 3]), sales_report([5, 2]))
 
 ## Can You Do This?
 
+- [ ] Record an API's answers before refactoring, and compare after each step
 - [ ] Name at least six code smells
 - [ ] Use Rename, Extract Function and Inline
 - [ ] Refactor in tiny steps, with tests passing throughout
@@ -474,7 +859,7 @@ print(student_report([1, 3]), sales_report([5, 2]))
 > [!success] Remember
 > - Refactoring **changes structure, not behaviour**.
 > - **Tests first**, then tiny steps.
-> - **Characterize** legacy code before changing it.
+> - **Characterize** legacy code before changing it. A snapshot of the API's answers is a quick start.
 > - **Replace gradually.** Avoid big rewrites.
 
 **Next:** [[42 SOLID Principles]] →

@@ -11,7 +11,7 @@ Usage: python _tools/embed_code.py "AI Engineering Notes/Pagebound - Season 3.md
 import pathlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
-LANG = {".py": "python", ".csv": "text", ".txt": "text", ".md": "markdown"}
+LANG = {".py": "python", ".diff": "diff", ".yml": "yaml", ".csv": "text", ".txt": "text", ".md": "markdown"}
 marker = re.compile(r"^(>?\s?)%% embed (\S+) %%\s*$")
 
 for name in sys.argv[1:]:

@@ -22,7 +22,7 @@ aliases: [Concurrency, Parallelism, Race Conditions, Mutex, Deadlock, Async]
 
 *About 10 minutes.* You need [[Pagebound - The Running Story#Set Up Your Repo|Pagebound set up]] first.
 
-Create `race_test.py` next to `server.py`. It sends 20 Borrow requests at the same instant, then counts the loans.
+Create `race_check.py` next to `server.py`. It sends 20 Borrow requests at the same instant, then counts the loans.
 
 ```python
 import json
@@ -73,7 +73,7 @@ python server.py
 ```
 
 ```bash
-python race_test.py
+python race_check.py
 ```
 
 ```text
@@ -85,7 +85,7 @@ BOSS CHECK: FAIL
 > [!bug] You just reproduced the bug
 > **Anything above 3 loans is the bug.** Your number may differ a little. Stranger still: the shelf says 2 copies are left, yet 20 books went out.
 
-Stop the server with `Ctrl+C`, and keep `race_test.py` for later.
+Stop the server with `Ctrl+C`, and keep `race_check.py` for later.
 
 ## The Big Idea
 
@@ -203,7 +203,7 @@ python server.py
 ```
 
 ```bash
-python race_test.py
+python race_check.py
 ```
 
 ```text
@@ -238,7 +238,7 @@ The safest shared data is data that isn't shared.
 > | **Semaphore** | Allows up to N holders | A car park with N spaces |
 > | **Condition variable** | Waits until something's true | Wait until a table is free |
 > | **Event** | A one-time signal | A starting gun |
-> | **Barrier** | Waits until N threads arrive | Friends meeting before leaving (your `race_test.py` used one) |
+> | **Barrier** | Waits until N threads arrive | Friends meeting before leaving (your `race_check.py` used one) |
 
 > [!example]- A semaphore limits how many run at once
 > Only 2 of the 5 tasks can run at the same time. It's useful for limiting database connections, or calls to an API.
@@ -637,7 +637,7 @@ print(withdraw(30), balance)
 
 **5. Build.** Use `ThreadPoolExecutor` and `urllib.request` to build a small web crawler that fetches 10 pages from a site you own, with at most 3 at once.
 
-**6. Pagebound challenge.** Change `MEMBERS` in `race_test.py` to 200. Does the fixed version still pass? Time it, then undo your fix and time the broken version too. Which one is faster, and why?
+**6. Pagebound challenge.** Change `MEMBERS` in `race_check.py` to 200. Does the fixed version still pass? Time it, then undo your fix and time the broken version too. Which one is faster, and why?
 
 > [!example]- Answer to question 6
 > The fixed version still passes: 3 loans, 0 left. And it's **faster**. On one test computer, it took about 1.2 seconds, against about 8.8 seconds for the broken one. Your numbers will differ, but the order should be the same.

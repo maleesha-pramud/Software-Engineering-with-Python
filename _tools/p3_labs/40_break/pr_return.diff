@@ -1,0 +1,43 @@
+diff --git a/store.py b/store.py
+--- a/store.py
++++ b/store.py
+@@ -49,13 +49,19 @@ class Store:
+             with self.connect() as db:
+                 row = db.execute("SELECT available FROM books WHERE id = ?", (book_id,)).fetchone()
+                 if row is None:
+-                    return "no_such_book"
++                    return {"result": "no_such_book"}
+                 if row[0] < 1:
+-                    return "none_left"
++                    return {"result": "none_left"}
+                 time.sleep(0.01)  # Pretend: check the member's fines, and so on
+                 db.execute("UPDATE books SET available = ? WHERE id = ?", (row[0] - 1, book_id))
+-                db.execute("INSERT INTO loans (book_id, member) VALUES (?, ?)", (book_id, member))
+-                return "ok"
++                cursor = db.execute("INSERT INTO loans (book_id, member) VALUES (?, ?)", (book_id, member))
++                return {"result": "ok", "loan_id": cursor.lastrowid}
++
++    def return_book(self, loan_id):
++        with self.connect() as db:
++            book_id = db.execute(f"SELECT book_id FROM loans WHERE id = {loan_id}").fetchone()[0]
++            db.execute("UPDATE books SET available = available + 1 WHERE id = ?", (book_id,))
++        return {"result": "returned"}
+ 
+     def search(self, text):
+         with self.connect() as db:
+diff --git a/server.py b/server.py
+--- a/server.py
++++ b/server.py
+@@ -40,8 +40,10 @@ class Handler(BaseHTTPRequestHandler):
+         data = json.loads(self.rfile.read(size) or b"{}")
+         if self.path == "/borrow":
+             result = store.borrow(data["book_id"], data["member"])
+-            status = {"ok": 201, "none_left": 409, "no_such_book": 404}[result]
+-            self.reply(status, {"result": result})
++            status = {"ok": 201, "none_left": 409, "no_such_book": 404}[result["result"]]
++            self.reply(status, result)
++        elif self.path == "/return":
++            self.reply(200, store.return_book(data["loan_id"]))
+         elif self.path == "/login":
+             user = store.login(data.get("name", ""), data.get("password", ""))
+             self.reply(200 if user else 401, user or {"error": "wrong name or password"})

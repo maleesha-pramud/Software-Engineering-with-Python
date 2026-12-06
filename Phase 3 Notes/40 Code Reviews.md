@@ -9,7 +9,133 @@ aliases: [Pull Request Reviews, PR Reviews]
 ← [[39 Software Development Lifecycle]] · [[Phase 3 - Start Here|Home]] · **Next:** [[41 Refactoring]] → · [[Software Engineering Roadmap#Code Reviews|Roadmap card]]
 
 > [!abstract] After this note, you can
-> Write pull requests that are easy to review, find real problems in other people's code, and give feedback that helps instead of hurts.
+> Write pull requests that are easy to review, find real problems in other people's code, and give feedback that helps instead of hurts. You'll also review a real pull request for [[Pagebound - The Running Story|Pagebound]], catch three bugs before they reach members, and help fix them.
+
+> [!bug] Incident Card · Pagebound
+> **Monday, 11:00.** Members can borrow books, but there's no way to **give them back**. Alex, a new teammate, opens pull request #2: *"Add returns. Small change, should be quick to approve!"*
+>
+> The code looks short and tidy. It's tempting to click **Approve** after a glance. Last week someone did exactly that, and the bug reached members.
+>
+> **Your job:** review the pull request properly: read it, run it, and poke at the edges.
+
+## Lab 1 - Break It
+
+*About 15 minutes.* Here is Alex's change, as a **diff**: lines starting with `-` were removed, lines with `+` were added.
+
+> [!example]- pr_return.diff (Alex's pull request)
+> %% embed _tools/p3_labs/40_break/pr_return.diff %%
+> ```diff
+> diff --git a/store.py b/store.py
+> --- a/store.py
+> +++ b/store.py
+> @@ -49,13 +49,19 @@ class Store:
+>              with self.connect() as db:
+>                  row = db.execute("SELECT available FROM books WHERE id = ?", (book_id,)).fetchone()
+>                  if row is None:
+> -                    return "no_such_book"
+> +                    return {"result": "no_such_book"}
+>                  if row[0] < 1:
+> -                    return "none_left"
+> +                    return {"result": "none_left"}
+>                  time.sleep(0.01)  # Pretend: check the member's fines, and so on
+>                  db.execute("UPDATE books SET available = ? WHERE id = ?", (row[0] - 1, book_id))
+> -                db.execute("INSERT INTO loans (book_id, member) VALUES (?, ?)", (book_id, member))
+> -                return "ok"
+> +                cursor = db.execute("INSERT INTO loans (book_id, member) VALUES (?, ?)", (book_id, member))
+> +                return {"result": "ok", "loan_id": cursor.lastrowid}
+> +
+> +    def return_book(self, loan_id):
+> +        with self.connect() as db:
+> +            book_id = db.execute(f"SELECT book_id FROM loans WHERE id = {loan_id}").fetchone()[0]
+> +            db.execute("UPDATE books SET available = available + 1 WHERE id = ?", (book_id,))
+> +        return {"result": "returned"}
+>
+>      def search(self, text):
+>          with self.connect() as db:
+> diff --git a/server.py b/server.py
+> --- a/server.py
+> +++ b/server.py
+> @@ -40,8 +40,10 @@ class Handler(BaseHTTPRequestHandler):
+>          data = json.loads(self.rfile.read(size) or b"{}")
+>          if self.path == "/borrow":
+>              result = store.borrow(data["book_id"], data["member"])
+> -            status = {"ok": 201, "none_left": 409, "no_such_book": 404}[result]
+> -            self.reply(status, {"result": result})
+> +            status = {"ok": 201, "none_left": 409, "no_such_book": 404}[result["result"]]
+> +            self.reply(status, result)
+> +        elif self.path == "/return":
+> +            self.reply(200, store.return_book(data["loan_id"]))
+>          elif self.path == "/login":
+>              user = store.login(data.get("name", ""), data.get("password", ""))
+>              self.reply(200 if user else 401, user or {"error": "wrong name or password"})
+> ```
+
+A good reviewer doesn't only read. Put the change on a branch and **run it**. Save the diff as `pr_return.diff` in your repo, then:
+
+```bash
+git switch -c review/returns
+git apply pr_return.diff
+python server.py
+```
+
+Reading code shows you what it *says*. Running it with odd inputs shows you what it *does*. Save this as `pr_check.py`, and run it in a second terminal:
+
+> [!example]- pr_check.py
+> %% embed _tools/p3_labs/40_break/pr_check.py %%
+> ```python
+> """Lab 1: try the pull request the way a reviewer should: run it, and poke at the edges."""
+> import json
+> import urllib.error
+> import urllib.request
+>
+> BASE = "http://127.0.0.1:8000"
+>
+>
+> def call(method, path, body=None):
+>     data = json.dumps(body).encode() if body is not None else None
+>     request = urllib.request.Request(BASE + path, data=data, method=method,
+>                                      headers={"Content-Type": "application/json"})
+>     try:
+>         with urllib.request.urlopen(request) as response:
+>             return response.status, json.loads(response.read())
+>     except urllib.error.HTTPError as error:
+>         return error.code, json.loads(error.read())
+>     except (ConnectionError, urllib.error.URLError) as error:
+>         return "no reply", f"the server crashed on this request ({type(error).__name__})"
+>
+>
+> status, loan = call("POST", "/borrow", {"book_id": 1, "member": "sam"})
+> print("1. Sam borrows Dune:          ", status, loan)
+> print("2. Sam returns it:            ", *call("POST", "/return", {"loan_id": loan["loan_id"]}))
+> print("3. Sam returns it AGAIN:      ", *call("POST", "/return", {"loan_id": loan["loan_id"]}))
+> print("4. Dune now:                  ", *call("GET", "/books/1"))
+> print("5. Return a loan that is not: ", *call("POST", "/return", {"loan_id": 999}))
+> ```
+
+```text
+1. Sam borrows Dune:           201 {'result': 'ok', 'loan_id': 1}
+2. Sam returns it:             200 {'result': 'returned'}
+3. Sam returns it AGAIN:       200 {'result': 'returned'}
+4. Dune now:                   200 {'id': 1, 'title': 'Dune', 'copies': 3, 'available': 4, 'loans': 1}
+5. Return a loan that is not:  no reply the server crashed on this request (RemoteDisconnected)
+```
+
+And in the server's terminal:
+
+```text
+    book_id = db.execute(f"SELECT book_id FROM loans WHERE id = {loan_id}").fetchone()[0]
+TypeError: 'NoneType' object is not subscriptable
+```
+
+> [!bug] The "quick approve" would have shipped this
+> - Returning twice makes **4 copies available** of a book the library owns 3 of.
+> - The returned loan still counts as open (`"loans": 1`).
+> - An unknown loan id **crashes** the request: `fetchone()` found nothing, so it returned `None`.
+> - And the new query builds SQL with an f-string, the same pattern you'll attack in [[45 Security Fundamentals]].
+>
+> None of this is visible in a 20-line diff at a glance. Before you write your comments, learn how good reviewers think.
+
+![[p3-review-edges.svg]]
 
 ## The Big Idea
 
@@ -215,6 +341,274 @@ nit: Could this be `is_active` for consistency?
 praise: Great test coverage on the retry logic.
 ```
 
+### Lab 2 - Fix It
+
+*About 20 minutes.* First, the **review**. Write your comments on Alex's pull request, with a label on each. Then compare with ours.
+
+> [!example]- Our review of pull request #2
+> ```text
+> praise: Returning loan_id from /borrow is a nice touch. Members need it to give a book back.
+>
+> blocking: Returning the same loan twice adds a second copy (I got available: 4 for a
+> 3-copy book). Could we mark the loan as returned, and refuse a second return?
+>
+> blocking: POST /return with an unknown loan_id crashes the request (TypeError on
+> fetchone()[0]). Could it reply 404 instead?
+>
+> blocking: The SELECT builds SQL with an f-string. Please use a ? placeholder, like borrow does.
+>
+> suggestion: GET /books/1 still counts returned loans ("loans": 1 after the return).
+> Count only open loans?
+>
+> question: Could we add tests for these cases? Then nobody can bring them back by accident.
+> ```
+>
+> Notice the tone: each comment says **what happened**, **how to see it**, and **a suggestion**. None of them says "you".
+
+Now play Alex, and fix it. The loans table gets a `returned` column. `return_book` uses a placeholder, refuses unknown or already-returned loans, and marks the loan. The server replies 404 when there's nothing to return.
+
+> [!example]- store.py after the fix (complete file)
+> %% embed _tools/p3_labs/40/store.py %%
+> ```python
+> import sqlite3
+> import threading
+> import time
+> from contextlib import contextmanager
+>
+>
+> class Store:
+>     def __init__(self, path="pagebound.db"):
+>         self.path = path
+>         self.borrow_lock = threading.Lock()
+>
+>     @contextmanager
+>     def connect(self):
+>         db = sqlite3.connect(self.path, timeout=30)
+>         try:
+>             with db:  # Save on success, undo on error
+>                 yield db
+>         finally:
+>             db.close()
+>
+>     def reset_demo(self):
+>         """Wipe everything and add fresh demo data."""
+>         with self.connect() as db:
+>             db.executescript("""
+>                 DROP TABLE IF EXISTS books;
+>                 DROP TABLE IF EXISTS loans;
+>                 DROP TABLE IF EXISTS users;
+>                 CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT, copies INTEGER, available INTEGER);
+>                 CREATE TABLE loans (id INTEGER PRIMARY KEY, book_id INTEGER, member TEXT, returned INTEGER DEFAULT 0);
+>                 CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, password TEXT, is_admin INTEGER);
+>                 INSERT INTO books VALUES (1, 'Dune', 3, 3), (2, 'Emma', 5, 5);
+>                 INSERT INTO users VALUES (1, 'admin', 'Tr0ub4dor&3', 1), (2, 'sam', 'pass123', 0);
+>             """)
+>
+>     def get_book(self, book_id):
+>         with self.connect() as db:
+>             row = db.execute(
+>                 "SELECT id, title, copies, available FROM books WHERE id = ?", (book_id,)
+>             ).fetchone()
+>             if row is None:
+>                 return None
+>             loans = db.execute(
+>                 "SELECT COUNT(*) FROM loans WHERE book_id = ? AND returned = 0", (book_id,)
+>             ).fetchone()[0]
+>         return {"id": row[0], "title": row[1], "copies": row[2], "available": row[3], "loans": loans}
+>
+>     def borrow(self, book_id, member):
+>         with self.borrow_lock:  # One borrower at a time
+>             with self.connect() as db:
+>                 row = db.execute("SELECT available FROM books WHERE id = ?", (book_id,)).fetchone()
+>                 if row is None:
+>                     return {"result": "no_such_book"}
+>                 if row[0] < 1:
+>                     return {"result": "none_left"}
+>                 time.sleep(0.01)  # Pretend: check the member's fines, and so on
+>                 db.execute("UPDATE books SET available = ? WHERE id = ?", (row[0] - 1, book_id))
+>                 cursor = db.execute("INSERT INTO loans (book_id, member) VALUES (?, ?)", (book_id, member))
+>                 return {"result": "ok", "loan_id": cursor.lastrowid}
+>
+>     def return_book(self, loan_id):
+>         with self.connect() as db:
+>             row = db.execute(
+>                 "SELECT book_id FROM loans WHERE id = ? AND returned = 0", (loan_id,)
+>             ).fetchone()
+>             if row is None:
+>                 return {"result": "no_such_loan"}  # unknown, or already returned
+>             db.execute("UPDATE loans SET returned = 1 WHERE id = ?", (loan_id,))
+>             db.execute("UPDATE books SET available = available + 1 WHERE id = ?", (row[0],))
+>         return {"result": "returned"}
+>
+>     def search(self, text):
+>         with self.connect() as db:
+>             sql = f"SELECT id, title, available FROM books WHERE title LIKE '%{text}%'"
+>             return [list(row) for row in db.execute(sql).fetchall()]
+>
+>     def login(self, name, password):
+>         with self.connect() as db:
+>             sql = f"SELECT id, name, is_admin FROM users WHERE name = '{name}' AND password = '{password}'"
+>             row = db.execute(sql).fetchone()
+>         if row is None:
+>             return None
+>         return {"id": row[0], "name": row[1], "is_admin": bool(row[2])}
+> ```
+
+> [!example]- server.py after the fix (complete file)
+> %% embed _tools/p3_labs/40/server.py %%
+> ```python
+> import json
+> import os
+> import sys
+> from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+> from urllib.parse import parse_qs, urlparse
+>
+> import stats
+> from store import Store
+>
+> store = Store()
+>
+>
+> class Handler(BaseHTTPRequestHandler):
+>     def reply(self, status, body):
+>         data = json.dumps(body).encode()
+>         self.send_response(status)
+>         self.send_header("Content-Type", "application/json")
+>         self.send_header("Content-Length", str(len(data)))
+>         self.end_headers()
+>         self.wfile.write(data)
+>
+>     def do_GET(self):
+>         url = urlparse(self.path)
+>         stats.record(url.path, self.headers)
+>         if url.path == "/search":
+>             text = parse_qs(url.query).get("q", [""])[0]
+>             self.reply(200, store.search(text))
+>         elif url.path == "/stats":
+>             self.reply(200, stats.top_pages())
+>         elif url.path == "/health":
+>             self.reply(200, {"status": "ok"})
+>         elif url.path.startswith("/books/"):
+>             book = store.get_book(int(url.path.split("/")[-1]))
+>             self.reply(200 if book else 404, book or {"error": "not found"})
+>         else:
+>             self.reply(404, {"error": "not found"})
+>
+>     def do_POST(self):
+>         size = int(self.headers.get("Content-Length", 0))
+>         data = json.loads(self.rfile.read(size) or b"{}")
+>         if self.path == "/borrow":
+>             result = store.borrow(data["book_id"], data["member"])
+>             status = {"ok": 201, "none_left": 409, "no_such_book": 404}[result["result"]]
+>             self.reply(status, result)
+>         elif self.path == "/return":
+>             result = store.return_book(data["loan_id"])
+>             self.reply(200 if result["result"] == "returned" else 404, result)
+>         elif self.path == "/login":
+>             user = store.login(data.get("name", ""), data.get("password", ""))
+>             self.reply(200 if user else 401, user or {"error": "wrong name or password"})
+>         else:
+>             self.reply(404, {"error": "not found"})
+>
+>     def log_message(self, *args):
+>         pass  # Keep the terminal quiet
+>
+>
+> class Server(ThreadingHTTPServer):
+>     allow_reuse_address = os.name != "nt"  # Windows: never share a port with another copy
+>
+>
+> if __name__ == "__main__":
+>     port = int(os.environ.get("PORT", "8000"))  # The environment decides, not the code
+>     store.reset_demo()
+>     try:
+>         server = Server(("127.0.0.1", port), Handler)
+>     except OSError as error:
+>         sys.exit(f"Port {port} is busy. Is another Pagebound still running? ({error})")
+>     print(f"Pagebound is running at http://127.0.0.1:{port}  (process {os.getpid()}, Ctrl+C to stop)")
+>     try:
+>         server.serve_forever()
+>     except KeyboardInterrupt:
+>         pass
+>     finally:
+>         server.server_close()  # Give the port back to the operating system
+>         print("Pagebound stopped cleanly.")
+> ```
+
+And the tests the review asked for. They use a fresh database file in a temporary folder (`tmp_path`, a pytest feature), so they never touch your real data:
+
+> %% embed _tools/p3_labs/40/test_return.py %%
+> ```python
+> """Tests for returning a book, against a real (temporary) database file."""
+> import pytest
+>
+> from store import Store
+>
+>
+> @pytest.fixture
+> def store(tmp_path):
+>     s = Store(str(tmp_path / "test.db"))
+>     s.reset_demo()
+>     return s
+>
+>
+> def test_return_puts_the_copy_back(store):
+>     loan = store.borrow(1, "sam")
+>     assert store.return_book(loan["loan_id"]) == {"result": "returned"}
+>     assert store.get_book(1)["available"] == 3
+>
+>
+> def test_cannot_return_the_same_loan_twice(store):
+>     loan = store.borrow(1, "sam")
+>     store.return_book(loan["loan_id"])
+>     assert store.return_book(loan["loan_id"]) == {"result": "no_such_loan"}
+>     assert store.get_book(1)["available"] == 3
+>
+>
+> def test_unknown_loan_is_refused(store):
+>     assert store.return_book(999) == {"result": "no_such_loan"}
+>
+>
+> def test_open_loans_count_drops_after_return(store):
+>     loan = store.borrow(1, "sam")
+>     store.return_book(loan["loan_id"])
+>     assert store.get_book(1)["loans"] == 0
+> ```
+
+Restart the server and run `pr_check.py` again:
+
+```text
+1. Sam borrows Dune:           201 {'result': 'ok', 'loan_id': 1}
+2. Sam returns it:             200 {'result': 'returned'}
+3. Sam returns it AGAIN:       404 {'result': 'no_such_loan'}
+4. Dune now:                   200 {'id': 1, 'title': 'Dune', 'copies': 3, 'available': 3, 'loans': 0}
+5. Return a loan that is not:  404 {'result': 'no_such_loan'}
+```
+
+```bash
+python -m pytest -q
+```
+
+```text
+.............                                                            [100%]
+13 passed in 0.79s
+```
+
+That's 5 fines tests, 4 reset-token tests and the 4 new ones. (`race_check.py` still passes too: run it with the server up.)
+
+> [!success] Fixed, reviewed, and merged
+> Commit the fix on the branch, push, and the reviewer approves. On GitHub, merge pull request #2 and delete the branch. Add to `LOG.md`:
+>
+> ```markdown
+> ## 40 - A "quick" pull request would have created books from nothing
+> - **What we caught:** double return made 4 of 3 copies; unknown loan crashed; f-string SQL.
+> - **How:** ran the branch and tried the edges, not just read the diff.
+> - **Fix:** returned column, placeholder, 404 for no such loan. 4 new tests (13 total).
+> ```
+
+> [!tip] Make reviews a rule, not a favour
+> On GitHub, go to **Settings → Branches** and add a rule for `main`: *require a pull request* and *require 1 approval*. Then nobody can push straight to `main`, not even you. (This step happens on GitHub, so we couldn't run it here.)
+
 ### When Is It Good Enough?
 
 Google's guide says to approve when a change **definitely improves the overall health of the code**, even if it isn't perfect. Don't hold changes back over personal taste.
@@ -283,6 +677,7 @@ print(average_rating([{"stars": 4}, {"stars": 5}]))
 
 ## Can You Do This?
 
+- [ ] Run a pull request locally and test its edges before approving
 - [ ] Split a big change into small pull requests
 - [ ] Write a description that answers what, why and how to check it
 - [ ] Review your own code first
@@ -299,5 +694,6 @@ print(average_rating([{"stars": 4}, {"stars": 5}]))
 > - **Comment on the code, not the person.**
 > - **Label** how serious each comment is.
 > - The goal is **better code health**, not perfection.
+> - **Run the change.** Odd inputs find what reading misses.
 
 **Next:** [[41 Refactoring]] →

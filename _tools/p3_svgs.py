@@ -68,3 +68,47 @@ def leak_chart():
 PART1 = [float_money, two_servers, leak_chart]
 for build in PART1:
     build()
+
+
+# ---------- Part 2: Work like a professional (39-41) ----------
+
+def review_edges():
+    s = Svg(880, 320, "Reading a diff vs running it")
+    s.box(40, 70, 360, 60, "Read the diff", "tidy, short, looks right", color="grey")
+    s.box(40, 160, 360, 60, "Quick approve", "3 bugs go to members", color="red")
+    s.arrow(220, 132, 220, 158)
+    s.box(480, 70, 360, 60, "Run the branch, try the edges", "return twice, unknown id",
+          color="blue")
+    rows = [("return twice", "4 of 3 copies"), ("unknown loan", "crash"),
+            ("f-string SQL", "injection risk")]
+    for i, (t, r) in enumerate(rows):
+        y = 150 + i * 40
+        s.rect(480, y, 360, 32, "orange", rx=6, width=1)
+        s.text(496, y + 21, t, anchor="start", size=12, bold=True)
+        s.text(824, y + 21, r, anchor="end", size=12)
+    s.arrow(660, 132, 660, 148)
+    s.note("Labelled comments (blocking, suggestion, praise) tell the author what matters.")
+    s.save(OUT + "p3-review-edges.svg")
+
+
+def snapshot_net():
+    s = Svg(880, 350, "Refactor with a safety net: snapshot, small step, compare")
+    steps = [("Snapshot", "save 11 answers", "teal"), ("Small step", "one change", "blue"),
+             ("Compare", "11 of 11 the same?", "purple"), ("Commit", "next step", "green")]
+    for i, (t, sub, c) in enumerate(steps):
+        s.box(40 + i * 210, 80, 170, 60, t, sub, color=c)
+        if i:
+            s.arrow(40 + i * 210 - 38, 110, 40 + i * 210 - 2, 110)
+    s.path("M 755 142 C 755 200, 335 200, 335 144", width=2)
+    s.text(420, 200, "repeat", size=11.5, color=MUTED)
+    s.box(480, 240, 220, 50, "Different?", "undo that one step", color="red")
+    s.arrow(545, 142, 590, 238, dash=True)
+    s.box(80, 240, 330, 50, "One big change, no snapshot", "every book page became 404",
+          color="red", dash=True)
+    s.note("snapshot.py is a characterization test: it records what the code does today.")
+    s.save(OUT + "p3-snapshot-net.svg")
+
+
+PART2 = [review_edges, snapshot_net]
+for build in PART2:
+    build()

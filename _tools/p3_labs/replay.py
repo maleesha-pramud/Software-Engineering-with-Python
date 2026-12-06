@@ -20,11 +20,18 @@ LABS = {
            ["run", "-m", "pytest", "-q", "test_fines.py"]],
     "36": [["copy", "36"], ["server"], ["run", "server.py"], ["run", "tryit.py", "GET", "health"],
            ["stop"]],
-    "37": [["server"], ["run", "race_test.py"], ["stop"], ["copy", "37"], ["server"],
-           ["run", "race_test.py"], ["stop"]],
+    "37": [["server"], ["run", "race_check.py"], ["stop"], ["copy", "37"], ["server"],
+           ["run", "race_check.py"], ["stop"]],
     "38": [["run", "leak_check.py"], ["copy", "38"], ["run", "leak_check.py"],
            ["server"], ["run", "tryit.py", "GET", "books/1"], ["run", "tryit.py", "GET", "stats"],
-           ["run", "race_test.py"], ["stop"]],
+           ["run", "race_check.py"], ["stop"]],
+    "39": [["copy", "39"], ["run", "-m", "pytest", "-q", "test_reset_token.py"]],
+    "40": [["server"], ["run", "pr_check.py"], ["stop"], ["copy", "40"], ["server"],
+           ["run", "pr_check.py"], ["run", "race_check.py"], ["stop"],
+           ["run", "-m", "pytest", "-q"]],
+    "41": [["copy", "40"], ["server"], ["run", "snapshot.py"], ["stop"], ["copy", "41_break"],
+           ["server"], ["run", "snapshot.py"], ["stop"], ["copy", "41"], ["server"],
+           ["run", "snapshot.py"], ["run", "race_check.py"], ["stop"], ["run", "-m", "pytest", "-q"]],
 }
 
 shutil.rmtree(run, ignore_errors=True)

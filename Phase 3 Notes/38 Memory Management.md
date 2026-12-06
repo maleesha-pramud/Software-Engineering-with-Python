@@ -560,7 +560,7 @@ Top pages: [('/books/1', 100000)]
 Part 1 is done. Pagebound handles money exactly (35), runs as one clear process (36), survives 20 members at once (37), and no longer leaks (38). Prove the big one again. Start the server, and run the race test from note 37:
 
 ```bash
-python race_test.py
+python race_check.py
 ```
 
 ```text
