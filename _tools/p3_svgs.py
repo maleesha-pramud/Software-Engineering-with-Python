@@ -179,3 +179,88 @@ def api_v1():
 PART3 = [notifier_split, strategy_registry, api_v1]
 for build in PART3:
     build()
+
+
+# ---------- Part 4: Secure, test and ship (45-49) ----------
+
+def access_checks():
+    s = Svg(880, 340, "Two questions on every request, and passwords nobody can read")
+    s.box(30, 70, 170, 50, "GET /v1/members/", "alex/loans", color="grey")
+    s.box(250, 70, 170, 50, "Who are you?", "a valid token?", color="blue")
+    s.box(470, 70, 170, 50, "Are you allowed?", "alex, or an admin?", color="blue")
+    s.box(690, 70, 160, 50, "200", "Alex's loans", color="green")
+    s.arrow(202, 95, 248, 95)
+    s.arrow(422, 95, 468, 95, "yes")
+    s.arrow(642, 95, 688, 95, "yes")
+    s.box(250, 160, 170, 44, "401 not_logged_in", color="red")
+    s.box(470, 160, 170, 44, "403 not_yours", color="red")
+    s.arrow(335, 122, 335, 158, "no", dx=14, dy=4)
+    s.arrow(555, 122, 555, 158, "no", dx=14, dy=4)
+    s.text(140, 252, "Stored password:", bold=True)
+    s.box(240, 230, 120, 44, "pass123", color="red")
+    s.box(410, 230, 150, 44, "scrypt + salt", "37 ms, on purpose", color="purple")
+    s.box(610, 230, 240, 44, "scrypt$8eb28b6b...$7b32...", color="green", size=11)
+    s.arrow(362, 252, 408, 252)
+    s.arrow(562, 252, 608, 252)
+    s.note("Authentication = who are you (401). Authorization = are you allowed (403).")
+    s.save(OUT + "p3-access-checks.svg")
+
+
+def real_server_test():
+    s = Svg(880, 330, "What each kind of test actually touched")
+    s.text(110, 70, "Unit test", bold=True)
+    s.text(110, 150, "Integration test", bold=True)
+    s.box(230, 45, 150, 46, "sessions.end()", color="green")
+    s.text(480, 72, "passes: the logic is right", size=11.5, color=MUTED)
+    steps = [("HTTP DELETE", "grey"), ("Handler", "red"), ("route()", "grey"), ("sessions.end()", "green")]
+    for i, (name, c) in enumerate(steps):
+        s.box(230 + i * 160, 125, 140, 46, name, color=c)
+        if i:
+            s.arrow(230 + i * 160 - 18, 148, 230 + i * 160 - 2, 148)
+    s.text(460, 196, "no do_DELETE: 501, the request never gets further", size=11.5, color="#C94343")
+    s.rect(60, 225, 760, 50, "blue", rx=8, dash=True)
+    s.text(440, 246, "fixture: the real server.py, on a free port (bind to port 0),", size=12)
+    s.text(440, 264, "with its own database (DB_PATH), started once, stopped at the end", size=12)
+    s.note("Every piece passed alone. Only a real request found the gap between them.")
+    s.save(OUT + "p3-real-server-test.svg")
+
+
+def container_fixes():
+    s = Svg(880, 320, "Pagebound in a container: three problems, three fixes")
+    s.text(230, 64, "What went wrong", bold=True)
+    s.text(650, 64, "The fix", bold=True)
+    rows = [("listens on 127.0.0.1", "only the container itself can call it",
+             "HOST=0.0.0.0", "set in the Dockerfile; laptop keeps 127.0.0.1"),
+            ("SIGTERM ignored (process 1)", "docker stop waits 10 s, then SIGKILL",
+             "a SIGTERM handler", "raise KeyboardInterrupt: same path as Ctrl+C"),
+            ("COPY . . copies everything", "database, logs, tests in the image",
+             ".dockerignore", "plus a non-root user and a health check")]
+    for i, (p1, p2, f1, f2) in enumerate(rows):
+        y = 80 + i * 70
+        s.box(60, y, 340, 54, p1, p2, color="red")
+        s.box(480, y, 340, 54, f1, f2, color="green")
+        s.arrow(402, y + 27, 478, y + 27)
+    s.note("Each fix is a setting or a signal, not a rewrite. The app itself barely changed.")
+    s.save(OUT + "p3-container-fixes.svg")
+
+
+def ci_gate():
+    s = Svg(880, 330, "Every push goes through the same gate")
+    s.box(30, 110, 130, 50, "git push", "or a pull request", color="grey")
+    names = [("tests", "31: unit + real server"), ("security", "bandit scan"), ("image", "docker build")]
+    for i, (n, sub) in enumerate(names):
+        s.box(210 + i * 170, 110, 150, 50, n, sub, color="blue")
+        s.arrow(162 + i * 170 if i == 0 else 192 + i * 170 - 30, 135, 208 + i * 170, 135)
+    s.box(720, 70, 140, 46, "merge allowed", color="green")
+    s.box(720, 160, 140, 46, "merge blocked", "you get an email", color="red")
+    s.arrow(702, 128, 718, 98, "all pass", dx=-30, dy=-6)
+    s.arrow(702, 142, 718, 178, "any fails", dx=-30, dy=18)
+    s.rect(210, 220, 490, 44, "yellow", rx=8, dash=True)
+    s.text(455, 247, "ci_local.py: the same steps on your laptop, before you push", size=12)
+    s.note("No step depends on anyone remembering. A red check blocks the merge.")
+    s.save(OUT + "p3-ci-gate.svg")
+
+
+PART4 = [access_checks, real_server_test, container_fixes, ci_gate]
+for build in PART4:
+    build()

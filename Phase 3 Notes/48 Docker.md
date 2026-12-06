@@ -9,7 +9,58 @@ aliases: [Containers, Dockerfile, Docker Compose, Images]
 ← [[47 Integration Testing]] · [[Phase 3 - Start Here|Home]] · **Next:** [[49 Continuous Integration and Delivery]] → · [[Software Engineering Roadmap#Docker|Roadmap card]]
 
 > [!abstract] After this note, you can
-> Package an app so that it runs the same everywhere, build small and safe images, and run an app with its database using one command.
+> Package an app so that it runs the same everywhere, build small and safe images, and run an app with its database using one command. You'll also put [[Pagebound - The Running Story|Pagebound]] in a container, and fix the three things that go wrong the first time.
+
+> [!bug] Incident Card · Pagebound
+> **Thursday, 10:00.** The library's IT team will run Pagebound on their server, but only as a container. A teammate wrote a four-line Dockerfile, and it built fine. Then: *"The container is running, but nothing answers on port 8000. Stopping it takes ages. And why is there a database inside the image?"*
+>
+> **Your job:** reproduce all three, understand each one, and ship an image IT can trust.
+
+## Lab 1 - Break It
+
+*About 15 minutes.* You need Docker running ([[#Install and Try It|how]]). Here is the teammate's Dockerfile, in the Pagebound folder:
+
+%% embed _tools/p3_labs/48_break/Dockerfile %%
+```dockerfile
+FROM python:3.13-slim
+WORKDIR /app
+COPY . .
+CMD ["python", "server.py"]
+```
+
+Build it, run it, and call it:
+
+```bash
+docker build -t pagebound .
+docker run -d -p 8000:8000 --name pagebound pagebound
+python tryit.py GET health
+```
+
+```text
+<!-- OUTPUT: docker_break_health -->
+(Not run yet: waiting for the python:3.13-slim image. The real output goes here.)
+```
+
+The container is running (`docker ps` shows it), but the request fails. Look at its logs, then stop it and time how long that takes:
+
+```bash
+docker logs pagebound
+docker stop pagebound
+docker inspect pagebound --format "{{.State.ExitCode}}"
+docker run --rm pagebound ls
+docker rm pagebound
+```
+
+```text
+<!-- OUTPUT: docker_break_stop -->
+(Not run yet: waiting for the python:3.13-slim image. The real output goes here.)
+```
+
+> [!bug] Three problems, three causes
+> 1. **Nothing answers.** `server.py` listens on `127.0.0.1`, which means *"this computer only"*. Inside a container, "this computer" is the container itself. Docker's port forwarding arrives from outside, on the container's own network card, so nobody is listening there.
+> 2. **Stopping takes 10 seconds, and ends in exit code 137.** `docker stop` sends `SIGTERM`. The app is process 1 in the container, and Linux ignores `SIGTERM` for process 1 unless the program handles it. Docker waits 10 seconds, then force-kills it with `SIGKILL`. "Pagebound stopped cleanly." never prints. You met these signals in [[36 Operating Systems]].
+> 3. **The image holds things it shouldn't.** `COPY . .` copied *everything*: your `pagebound.db`, logs, tests and caches. A real database in an image is a data leak waiting to happen.
+
 
 ## The Big Idea
 
@@ -272,6 +323,90 @@ docker rm stop-test
 
 `0` means a clean stop. `137` means that it was force-killed, which can interrupt work that's in progress. See [[36 Operating Systems#Talking Between Processes|graceful shutdown]].
 
+### Lab 2 - Fix It
+
+![[p3-container-fixes.svg]]
+
+*About 20 minutes.* One fix for each problem.
+
+**Fix 1 and 2, in `server.py`: the host comes from the environment, and SIGTERM means "stop cleanly".** Like `PORT`, the address to listen on is a setting, not code. On your laptop it stays `127.0.0.1`. In the container, the Dockerfile sets `HOST=0.0.0.0`, *"every network card"*.
+
+```python
+def stop(signum, frame):
+    raise KeyboardInterrupt  # "docker stop" sends SIGTERM: treat it like Ctrl+C
+
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", "8000"))  # The environment decides, not the code
+    host = os.environ.get("HOST", "127.0.0.1")  # In a container: 0.0.0.0
+    signal.signal(signal.SIGTERM, stop)
+    store.reset_demo()
+    try:
+        server = Server((host, port), Handler)
+```
+
+(Add `import signal` at the top, and print `host` in the start-up message.) The `KeyboardInterrupt` lands in the `try` you wrote in note 36, so the `finally` closes the port and prints "Pagebound stopped cleanly."
+
+**Fix 3: a `.dockerignore` file**, next to the Dockerfile. It works like `.gitignore`, for `COPY`:
+
+%% embed _tools/p3_labs/48/.dockerignore %%
+```text
+.git
+.venv
+__pycache__
+.pytest_cache
+*.db
+*.log
+snapshot.json
+test_*.py
+```
+
+**And a better Dockerfile.** It sets `HOST`, runs as a normal user instead of root ([[#Security Basics|why]]), and adds a health check, so `docker ps` can say whether the app inside really answers:
+
+%% embed _tools/p3_labs/48/Dockerfile %%
+```dockerfile
+# Pagebound in a container. Build: docker build -t pagebound .
+FROM python:3.13-slim
+WORKDIR /app
+
+# Only the app's files (.dockerignore keeps out the database, tests and caches)
+COPY . .
+
+# Listen on every network card inside the container, and print logs at once
+ENV HOST=0.0.0.0 PYTHONUNBUFFERED=1
+
+# Don't run as root: if someone breaks in, they get very little
+RUN useradd --create-home pagebound && chown pagebound /app
+USER pagebound
+
+EXPOSE 8000
+HEALTHCHECK --interval=10s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"
+CMD ["python", "server.py"]
+```
+
+`PYTHONUNBUFFERED=1` makes Python print each line at once. Without it, `print` output can sit in a buffer, and `docker logs` shows nothing.
+
+Rebuild, and run the same commands again:
+
+```text
+<!-- OUTPUT: docker_fix -->
+(Not run yet: waiting for the python:3.13-slim image. The real output goes here.)
+```
+
+On your laptop, nothing changed: `python server.py` still listens on `127.0.0.1`, and all 31 tests pass (`31 passed in 3.26s`).
+
+> [!success] Fixed, and proven
+> Commit, and add to `LOG.md`:
+>
+> ```markdown
+> ## 48 - The container answered nobody
+> - **What broke:** in Docker, nothing answered on port 8000; docker stop took 10 s (exit 137);
+>   the image held our database and tests.
+> - **Why:** the server listened on 127.0.0.1 only; process 1 ignored SIGTERM; COPY . . copied everything.
+> - **Fix:** HOST env var (0.0.0.0 in the image), a SIGTERM handler that stops cleanly,
+>   .dockerignore, a non-root user and a health check.
+> ```
+
 ## Keeping Data - Volumes
 
 A container's files disappear when it's removed. To keep data, such as a database, use a **volume**, which lives outside the container.
@@ -426,6 +561,7 @@ CMD python app.py
 - [ ] Keep data with a volume
 - [ ] Run an app and its database with Compose
 - [ ] Debug a container that won't start
+- [ ] Containerise Pagebound: listen on the right address, stop cleanly on SIGTERM, and keep the image clean
 
 ## Summary
 

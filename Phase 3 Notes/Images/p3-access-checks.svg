@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="340" viewBox="0 0 880 340">
+<rect x="1" y="1" width="878" height="338" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="440.0" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#1F2933" font-weight="700">Two questions on every request, and passwords nobody can read</text>
+<rect x="30" y="70" width="170" height="50" rx="8" fill="#EEF1F4" stroke="#8A96A3" stroke-width="1.6"/>
+<text xml:space="preserve" x="115.0" y="90.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">GET /v1/members/</text>
+<text xml:space="preserve" x="115.0" y="108.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">alex/loans</text>
+<rect x="250" y="70" width="170" height="50" rx="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="335.0" y="90.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Who are you?</text>
+<text xml:space="preserve" x="335.0" y="108.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">a valid token?</text>
+<rect x="470" y="70" width="170" height="50" rx="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="555.0" y="90.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Are you allowed?</text>
+<text xml:space="preserve" x="555.0" y="108.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">alex, or an admin?</text>
+<rect x="690" y="70" width="160" height="50" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="770.0" y="90.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">200</text>
+<text xml:space="preserve" x="770.0" y="108.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">Alex's loans</text>
+<line x1="202" y1="95" x2="248" y2="95" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="248.0,95.0 239.7,91.5 239.7,98.5" fill="#5B6672"/>
+<line x1="422" y1="95" x2="468" y2="95" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="468.0,95.0 459.7,91.5 459.7,98.5" fill="#5B6672"/>
+<text xml:space="preserve" x="445.0" y="89.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">yes</text>
+<line x1="642" y1="95" x2="688" y2="95" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="688.0,95.0 679.7,91.5 679.7,98.5" fill="#5B6672"/>
+<text xml:space="preserve" x="665.0" y="89.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">yes</text>
+<rect x="250" y="160" width="170" height="44" rx="8" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="335.0" y="186.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">401 not_logged_in</text>
+<rect x="470" y="160" width="170" height="44" rx="8" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="555.0" y="186.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">403 not_yours</text>
+<line x1="335" y1="122" x2="335" y2="158" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="335.0,158.0 338.5,149.7 331.5,149.7" fill="#5B6672"/>
+<text xml:space="preserve" x="349.0" y="144.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">no</text>
+<line x1="555" y1="122" x2="555" y2="158" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="555.0,158.0 558.5,149.7 551.5,149.7" fill="#5B6672"/>
+<text xml:space="preserve" x="569.0" y="144.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">no</text>
+<text xml:space="preserve" x="140" y="252" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Stored password:</text>
+<rect x="240" y="230" width="120" height="44" rx="8" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="300.0" y="256.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">pass123</text>
+<rect x="410" y="230" width="150" height="44" rx="8" fill="#EAE3F8" stroke="#7452B8" stroke-width="1.6"/>
+<text xml:space="preserve" x="485.0" y="247.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">scrypt + salt</text>
+<text xml:space="preserve" x="485.0" y="265.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">37 ms, on purpose</text>
+<rect x="610" y="230" width="240" height="44" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="730.0" y="256.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#1F2933" font-weight="700">scrypt$8eb28b6b...$7b32...</text>
+<line x1="362" y1="252" x2="408" y2="252" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="408.0,252.0 399.7,248.5 399.7,255.5" fill="#5B6672"/>
+<line x1="562" y1="252" x2="608" y2="252" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="608.0,252.0 599.7,248.5 599.7,255.5" fill="#5B6672"/>
+<text xml:space="preserve" x="440.0" y="320" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">Authentication = who are you (401). Authorization = are you allowed (403).</text>
+</svg>

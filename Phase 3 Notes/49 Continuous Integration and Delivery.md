@@ -9,7 +9,43 @@ aliases: [CI/CD, CI, CD, GitHub Actions, Feature Flags, Trunk-Based Development]
 ← [[48 Docker]] · [[Phase 3 - Start Here|Home]] · **Next:** [[50 Database Design]] → · [[Software Engineering Roadmap#Continuous Integration and Delivery|Roadmap card]]
 
 > [!abstract] After this note, you can
-> Build an automatic pipeline that checks each change and ships it safely, so that deploying becomes boring.
+> Build an automatic pipeline that checks each change and ships it safely, so that deploying becomes boring. You'll also give [[Pagebound - The Running Story|Pagebound]] a pipeline that would have stopped this week's broken push, and ship release **v0.4**.
+
+> [!bug] Incident Card · Pagebound
+> **Friday, 11:00.** You pull the latest code and run the tests: two fail. `git log` shows a teammate's commit from Wednesday, *"Rename user_for to current_user, reads better"*. They clicked around the app, it worked, and they pushed. Nobody ran the tests for two days, and three other people built on top of the broken code.
+>
+> **Your job:** fix it, then make sure no broken push can go unnoticed again, without relying on anyone's memory.
+
+## Lab 1 - Break It
+
+*About 5 minutes.* The teammate renamed a method in `auth.py`:
+
+```python
+    def current_user(self, header):   # was: user_for
+```
+
+and updated the one call in `server.py`. The app works: log in, open "My loans", all fine. Now run what nobody ran:
+
+```bash
+python -m pytest -q
+```
+
+```text
+>       assert sessions.user_for(f"Bearer {token}") == {"name": "sam"}
+E       AttributeError: 'Sessions' object has no attribute 'user_for'
+
+test_auth.py:42: AttributeError
+...
+FAILED test_auth.py::test_a_token_means_a_user_and_a_made_up_one_means_nobody
+FAILED test_auth.py::test_logging_out_ends_the_session - AttributeError: 'Ses...
+2 failed, 29 passed in 3.26s
+```
+
+The tests still call the old name. The fix takes seconds: use `current_user` in `test_auth.py`. The real problem is that it took **two days** to notice.
+
+> [!bug] A check that depends on memory isn't a check
+> Everyone *meant* to run the tests. On a busy day, somebody won't. Tests only protect you when they run on every change, automatically, and a failure blocks the merge. That's continuous integration.
+
 
 ## The Big Idea
 
@@ -104,6 +140,174 @@ Push it to GitHub, and open the **Actions** tab. Each push and pull request now 
 
 > [!tip] Turn on branch protection
 > In your GitHub settings, require the CI check to pass before merging. Otherwise, it's only a suggestion.
+
+### Lab 2 - Fix It
+
+![[p3-ci-gate.svg]]
+
+*About 20 minutes.* First fix the tests (`user_for` → `current_user`, four places in `test_auth.py`). Then add Pagebound's pipeline. It runs the unit **and** integration tests from [[47 Integration Testing]], the security scan promised in [[45 Security Fundamentals]], and builds the Docker image from [[48 Docker]], but only if the checks passed:
+
+> [!example]- .github/workflows/ci.yml (new)
+> %% embed _tools/p3_labs/49/ci.yml %%
+> ```yaml
+> # Save as .github/workflows/ci.yml. GitHub runs it on every push to main and every pull request.
+> name: CI
+>
+> on:
+>   push:
+>     branches: [main]
+>   pull_request:
+>
+> permissions:
+>   contents: read                 # the pipeline may read the code, nothing more
+>
+> jobs:
+>   check:
+>     runs-on: ubuntu-latest
+>     timeout-minutes: 10
+>     steps:
+>       - uses: actions/checkout@v4
+>
+>       - uses: actions/setup-python@v5
+>         with:
+>           python-version: "3.13"     # the same Python as the Docker image
+>
+>       - name: Install the tools
+>         run: python -m pip install pytest bandit
+>
+>       - name: Tests (unit and integration)
+>         run: python -m pytest -q
+>
+>       - name: Security scan
+>         run: python -m bandit -q -ll store.py server.py auth.py loans.py notifiers.py policies.py audiobooks.py stats.py
+>
+>   image:
+>     needs: check                     # only build an image from code that passed
+>     runs-on: ubuntu-latest
+>     steps:
+>       - uses: actions/checkout@v4
+>       - name: Build the Docker image
+>         run: docker build -t pagebound:${{ github.sha }} .
+> ```
+
+Notice `python-version: "3.13"`. The pipeline tests on the same Python as the Docker image, not whatever is on your laptop.
+
+GitHub runs this file, so you can't run it on your own computer. But you can run the **same steps** before you push. `ci_local.py` does that, and says plainly which steps it skipped:
+
+> [!example]- ci_local.py (new)
+> %% embed _tools/p3_labs/49/ci_local.py %%
+> ```python
+> """Run the same checks as .github/workflows/ci.yml, on your laptop, before you push.
+> Usage: python ci_local.py [--skip docker]
+> """
+> import importlib.util
+> import shutil
+> import subprocess
+> import sys
+>
+> APP = ["store.py", "server.py", "auth.py", "loans.py", "notifiers.py", "policies.py",
+>        "audiobooks.py", "stats.py"]
+> STEPS = [
+>     ("tests", [sys.executable, "-m", "pytest", "-q"]),
+>     ("security", [sys.executable, "-m", "bandit", "-q", "-ll", *APP]),
+>     ("docker", ["docker", "build", "-q", "-t", "pagebound:ci", "."]),
+> ]
+> skip = sys.argv[sys.argv.index("--skip") + 1:] if "--skip" in sys.argv else []
+>
+>
+> def why_skip(name):
+>     if name in skip:
+>         return "skipped with --skip (GitHub still runs it)"
+>     if name == "security" and importlib.util.find_spec("bandit") is None:
+>         return "bandit isn't installed: python -m pip install bandit"
+>     if name == "docker" and shutil.which("docker") is None:
+>         return "Docker isn't installed (GitHub still runs it)"
+>     return None
+>
+>
+> failed, skipped = False, 0
+> for name, command in STEPS:
+>     reason = why_skip(name)
+>     if reason:
+>         print(f"SKIP  {name:<10} {reason}")
+>         skipped += 1
+>         continue
+>     done = subprocess.run(command, capture_output=True, text=True)
+>     lines = (done.stdout + done.stderr).strip().splitlines() or ["(no output)"]
+>     print(f"{'PASS' if done.returncode == 0 else 'FAIL'}  {name:<10} {lines[-1][:70]}")
+>     failed = failed or done.returncode != 0
+>
+> note = f" ({skipped} skipped: GitHub runs every step)" if skipped else ""
+> print("\nCI: FAIL, don't push this" if failed else f"\nCI: PASS{note}")
+> sys.exit(1 if failed else 0)
+> ```
+
+On Wednesday's code, it would have said no:
+
+```text
+$ python ci_local.py --skip docker
+FAIL  tests      2 failed, 29 passed in 3.31s
+SKIP  security   bandit isn't installed: python -m pip install bandit
+SKIP  docker     skipped with --skip (GitHub still runs it)
+
+CI: FAIL, don't push this
+```
+
+After the fix:
+
+```text
+$ python ci_local.py --skip docker
+PASS  tests      31 passed in 3.19s
+SKIP  security   bandit isn't installed: python -m pip install bandit
+SKIP  docker     skipped with --skip (GitHub still runs it)
+
+CI: PASS (2 skipped: GitHub runs every step)
+```
+
+Install bandit to run the scan too. Drop `--skip docker` when Docker is running.
+
+> [!warning] What was not run for these notes
+> The GitHub side, pushing and watching the workflow run, wasn't run here, because it needs your GitHub account. The `security` and `docker` steps were skipped in the output above. Push to your own repo, open the **Actions** tab, and you'll see the same steps. Then turn on branch protection (tip above), so a red check blocks the merge.
+
+> [!success] Fixed, and proven
+> Commit, and add to `LOG.md`:
+>
+> ```markdown
+> ## 49 - Main was broken for two days
+> - **What broke:** a rename in auth.py broke 2 tests; nobody ran them for two days.
+> - **Why:** running tests depended on people remembering.
+> - **Fix:** updated the tests. Added .github/workflows/ci.yml: tests, bandit and a Docker build
+>   on every push and pull request. ci_local.py runs the same steps before you push.
+> ```
+
+### Boss Check: Release v0.4
+
+Part 4 is done. Queries keep data apart from code (45), members only see their own loans and passwords are hashed (46), real-server tests catch wiring bugs (47), Pagebound runs in a container (48), and every push is checked (49). Prove it:
+
+```bash
+python ci_local.py
+python owasp_check.py
+python race_check.py
+```
+
+```text
+PASS  tests      31 passed in 3.19s
+...
+1. Nobody logged in:             401  not_logged_in    ok
+2. Sam, logged in:               403  not_yours        ok
+3. Alex, about alex:             200  Emma             ok
+...
+BOSS CHECK: PASS
+```
+
+(Start the server first for the last two. With bandit and Docker, the other two steps should say PASS as well.) Tag it:
+
+```bash
+git add .
+git commit -m "Secure logins, integration tests, Docker image and CI"
+git tag v0.4
+git push --tags
+```
 
 ## A Complete Pipeline
 
@@ -370,6 +574,7 @@ jobs:
 - [ ] Explain CI, continuous delivery and continuous deployment
 - [ ] Explain trunk-based development
 - [ ] Write a GitHub Actions workflow
+- [ ] Add a pipeline to Pagebound that blocks a broken push, and run its steps locally first
 - [ ] Use a real database in CI
 - [ ] Store and use secrets safely
 - [ ] Build once, and promote one artifact

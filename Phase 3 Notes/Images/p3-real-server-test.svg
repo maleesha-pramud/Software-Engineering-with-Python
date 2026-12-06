@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330">
+<rect x="1" y="1" width="878" height="328" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="440.0" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#1F2933" font-weight="700">What each kind of test actually touched</text>
+<text xml:space="preserve" x="110" y="70" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Unit test</text>
+<text xml:space="preserve" x="110" y="150" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Integration test</text>
+<rect x="230" y="45" width="150" height="46" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="305.0" y="72.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">sessions.end()</text>
+<text xml:space="preserve" x="480" y="72" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">passes: the logic is right</text>
+<rect x="230" y="125" width="140" height="46" rx="8" fill="#EEF1F4" stroke="#8A96A3" stroke-width="1.6"/>
+<text xml:space="preserve" x="300.0" y="152.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">HTTP DELETE</text>
+<rect x="390" y="125" width="140" height="46" rx="8" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="460.0" y="152.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Handler</text>
+<line x1="372" y1="148" x2="388" y2="148" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="388.0,148.0 379.7,144.5 379.7,151.5" fill="#5B6672"/>
+<rect x="550" y="125" width="140" height="46" rx="8" fill="#EEF1F4" stroke="#8A96A3" stroke-width="1.6"/>
+<text xml:space="preserve" x="620.0" y="152.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">route()</text>
+<line x1="532" y1="148" x2="548" y2="148" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="548.0,148.0 539.7,144.5 539.7,151.5" fill="#5B6672"/>
+<rect x="710" y="125" width="140" height="46" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="780.0" y="152.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">sessions.end()</text>
+<line x1="692" y1="148" x2="708" y2="148" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="708.0,148.0 699.7,144.5 699.7,151.5" fill="#5B6672"/>
+<text xml:space="preserve" x="460" y="196" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#C94343" font-weight="400">no do_DELETE: 501, the request never gets further</text>
+<rect x="60" y="225" width="760" height="50" rx="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text xml:space="preserve" x="440" y="246" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="400">fixture: the real server.py, on a free port (bind to port 0),</text>
+<text xml:space="preserve" x="440" y="264" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="400">with its own database (DB_PATH), started once, stopped at the end</text>
+<text xml:space="preserve" x="440.0" y="310" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">Every piece passed alone. Only a real request found the gap between them.</text>
+</svg>

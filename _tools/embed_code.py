@@ -12,6 +12,7 @@ import pathlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 LANG = {".py": "python", ".diff": "diff", ".yml": "yaml", ".csv": "text", ".txt": "text", ".md": "markdown"}
+NAMES = {"Dockerfile": "dockerfile", ".dockerignore": "text"}
 marker = re.compile(r"^(>?\s?)%% embed (\S+) %%\s*$")
 
 for name in sys.argv[1:]:
@@ -31,7 +32,7 @@ for name in sys.argv[1:]:
                 j += 1
             body = src.read_text(encoding="utf-8").rstrip("\n").split("\n")
             q = lambda s: (prefix + s).rstrip() if s else prefix.rstrip()
-            out.append(q("```" + LANG.get(src.suffix, "")))
+            out.append(q("```" + (NAMES.get(src.name) or LANG.get(src.suffix, ""))))
             out += [q(s) for s in body]
             out.append(q("```"))
             i, n = j, n + 1

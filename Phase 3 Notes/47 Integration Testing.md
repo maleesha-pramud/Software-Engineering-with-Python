@@ -9,7 +9,109 @@ aliases: [Integration Tests, Test Pyramid, Contract Testing, Testcontainers]
 ← [[46 OWASP Top 10]] · [[Phase 3 - Start Here|Home]] · **Next:** [[48 Docker]] → · [[Software Engineering Roadmap#Integration Testing|Roadmap card]]
 
 > [!abstract] After this note, you can
-> Test that the parts of your system really work together, using real dependencies, without making your tests slow or flaky.
+> Test that the parts of your system really work together, using real dependencies, without making your tests slow or flaky. You'll also catch a [[Pagebound - The Running Story|Pagebound]] bug that 27 green unit tests missed, with tests that start the real server.
+
+> [!bug] Incident Card · Pagebound
+> **Wednesday, 16:00.** A teammate shipped "Log out" for the phone app yesterday: unit test written, all 27 tests green, review approved. Today the mobile team writes: *"Log out shows an error, and the member stays logged in. On a shared library computer, the next person can see their loans."*
+>
+> **Your job:** find out how a feature with a passing test can be broken, and make sure the tests would catch it next time.
+
+## Lab 1 - Break It
+
+*About 10 minutes.* Here's yesterday's change. `Sessions` got a method that forgets a token:
+
+```python
+    def end(self, header):
+        """Log out: forget the token, so it stops working."""
+        token = (header or "").removeprefix("Bearer ")
+        return self.users.pop(token, None) is not None
+```
+
+`server.py` got a route, and a branch in `route()` for `DELETE /v1/sessions`:
+
+```python
+def v1_logout(auth_header):
+    if not sessions.end(auth_header):
+        return error(401, "not_logged_in", "Log in first.")
+    return 200, {"logged_out": True}
+```
+
+```python
+        elif method == "DELETE" and url.path == "/v1/sessions":
+            status, reply = v1_logout(self.headers.get("Authorization"))
+```
+
+And `test_auth.py` got a unit test:
+
+```python
+def test_logging_out_ends_the_session():
+    sessions = Sessions()
+    token = sessions.start({"name": "sam"})
+    assert sessions.end(f"Bearer {token}")
+    assert sessions.user_for(f"Bearer {token}") is None
+```
+
+Run the tests, the way the teammate did:
+
+```bash
+python -m pytest -q
+```
+
+```text
+...........................                                              [100%]
+27 passed in 2.47s
+```
+
+All green. Now do what the phone does. Start the server, and run `logout_check.py`. It logs in as sam, presses "Log out", then tries the old token again:
+
+> [!example]- logout_check.py
+> %% embed _tools/p3_labs/47_break/logout_check.py %%
+> ```python
+> """Lab: does 'Log out' really log you out? Start the server first. Usage: python logout_check.py"""
+> import json
+> import re
+> import urllib.error
+> import urllib.request
+>
+> BASE = "http://127.0.0.1:8000"
+>
+>
+> def call(method, path, body=None, token=None):
+>     headers = {"Content-Type": "application/json"}
+>     if token:
+>         headers["Authorization"] = f"Bearer {token}"
+>     data = json.dumps(body).encode() if body is not None else None
+>     request = urllib.request.Request(BASE + path, data=data, method=method, headers=headers)
+>     try:
+>         with urllib.request.urlopen(request) as response:
+>             return response.status, response.read().decode()
+>     except urllib.error.HTTPError as error:
+>         return error.code, error.read().decode()
+>
+>
+> status, body = call("POST", "/v1/sessions", {"name": "sam", "password": "pass123"})
+> token = json.loads(body)["token"]
+> print("1. Sam logs in:            ", status)
+> print("2. Sam opens 'My loans':   ", call("GET", "/v1/members/sam/loans", token=token)[0])
+> status, body = call("DELETE", "/v1/sessions", token=token)
+> message = re.search(r"Message: (.*?)\.<", body)  # http.server's own HTML error page
+> print("3. Sam presses 'Log out':  ", status, message.group(1) if message else body)
+> print("4. The old token, again:   ", call("GET", "/v1/members/sam/loans", token=token)[0],
+>       "(should be 401)")
+> ```
+
+```text
+1. Sam logs in:             201
+2. Sam opens 'My loans':    200
+3. Sam presses 'Log out':   501 Unsupported method ('DELETE')
+4. The old token, again:    200 (should be 401)
+```
+
+**501 Not Implemented.** Python's `BaseHTTPRequestHandler` calls `do_GET` for a GET and `do_POST` for a POST. For a DELETE it looks for `do_DELETE`, and there isn't one. So the request never reached `route()`, and the new branch never ran.
+
+> [!bug] The logic was tested. The wiring wasn't.
+> The unit test called `sessions.end()` directly, so it proved the *logic* works. Nothing tested the path a real request takes: HTTP method → handler → route → session. Every piece passed alone, and the whole thing failed. That gap is what this note is about.
+
 
 ## The Big Idea
 
@@ -148,6 +250,152 @@ def test_health_check(base_url):
 ```
 
 Port `0` asks the OS for any free port, so tests won't clash.
+
+### Lab 2 - Fix It
+
+![[p3-real-server-test.svg]]
+
+*About 20 minutes.* Write tests that start the **real** Pagebound server and talk to it over HTTP, like the phone does. Two things make that safe and repeatable:
+
+- **Its own database.** The tests mustn't touch your `pagebound.db`. Add one line to `server.py`, so the environment can choose the file (as `PORT` does since [[36 Operating Systems]]):
+
+  ```python
+  store = Store(os.environ.get("DB_PATH", "pagebound.db"))  # Tests use their own database
+  ```
+
+- **A free port.** Your own server may already be using 8000. Binding to port `0` asks the operating system for any free port.
+
+A pytest **fixture** with `scope="module"` starts the server once for all the tests in the file, waits until `/health` answers, and stops it at the end:
+
+> [!example]- test_api.py (new)
+> %% embed _tools/p3_labs/47/test_api.py %%
+> ```python
+> """Integration tests: start the REAL server, on a spare port, with its own empty database,
+> and talk to it over HTTP, exactly like the phone app does."""
+> import json
+> import os
+> import socket
+> import subprocess
+> import sys
+> import time
+> import urllib.error
+> import urllib.request
+>
+> import pytest
+>
+>
+> def free_port():
+>     with socket.socket() as s:
+>         s.bind(("127.0.0.1", 0))  # Port 0: "operating system, pick any free port"
+>         return s.getsockname()[1]
+>
+>
+> @pytest.fixture(scope="module")
+> def api(tmp_path_factory):
+>     port = free_port()
+>     env = {**os.environ, "PORT": str(port), "DB_PATH": str(tmp_path_factory.mktemp("db") / "test.db")}
+>     server = subprocess.Popen([sys.executable, "server.py"], env=env,
+>                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+>     base = f"http://127.0.0.1:{port}"
+>     for _ in range(50):  # Wait until it answers (at most 5 seconds)
+>         try:
+>             urllib.request.urlopen(base + "/health")
+>             break
+>         except OSError:
+>             time.sleep(0.1)
+>     yield base
+>     server.terminate()
+>     server.wait()
+>
+>
+> def call(base, method, path, body=None, token=None):
+>     headers = {"Content-Type": "application/json"}
+>     if token:
+>         headers["Authorization"] = f"Bearer {token}"
+>     data = json.dumps(body).encode() if body is not None else None
+>     request = urllib.request.Request(base + path, data=data, method=method, headers=headers)
+>     try:
+>         with urllib.request.urlopen(request) as response:
+>             return response.status, json.loads(response.read())
+>     except urllib.error.HTTPError as error:
+>         text = error.read()
+>         return error.code, json.loads(text) if text.startswith(b"{") else text.decode()[:60]
+>
+>
+> def log_in(api, name, password):
+>     status, reply = call(api, "POST", "/v1/sessions", {"name": name, "password": password})
+>     assert status == 201
+>     return reply["token"]
+>
+>
+> def test_health(api):
+>     assert call(api, "GET", "/health") == (200, {"status": "ok"})
+>
+>
+> def test_a_member_sees_their_own_loans(api):
+>     alex = log_in(api, "alex", "alex2009")
+>     call(api, "POST", "/v1/loans", {"book_id": 2, "member": "alex"})
+>     status, reply = call(api, "GET", "/v1/members/alex/loans", token=alex)
+>     assert status == 200
+>     assert [loan["title"] for loan in reply["items"]] == ["Emma"]
+>
+>
+> def test_nobody_sees_someone_elses_loans(api):
+>     sam = log_in(api, "sam", "pass123")
+>     assert call(api, "GET", "/v1/members/alex/loans", token=sam)[0] == 403
+>     assert call(api, "GET", "/v1/members/alex/loans")[0] == 401
+>
+>
+> def test_log_out_really_logs_you_out(api):
+>     sam = log_in(api, "sam", "pass123")
+>     assert call(api, "DELETE", "/v1/sessions", token=sam)[0] == 200
+>     assert call(api, "GET", "/v1/members/sam/loans", token=sam)[0] == 401
+> ```
+
+Run them before fixing anything:
+
+```bash
+python -m pytest -q
+```
+
+```text
+>       assert call(api, "DELETE", "/v1/sessions", token=sam)[0] == 200
+E       assert 501 == 200
+
+test_api.py:79: AssertionError
+=========================== short test summary info ===========================
+FAILED test_api.py::test_log_out_really_logs_you_out - assert 501 == 200
+1 failed, 30 passed in 5.89s
+```
+
+The new test catches the bug. **Now** fix it: two lines in the `Handler` class of `server.py`:
+
+```python
+    def do_DELETE(self):
+        self.route("DELETE")
+```
+
+```text
+...............................                                          [100%]
+31 passed in 3.26s
+```
+
+`logout_check.py` agrees: `3. Sam presses 'Log out':   200 {"logged_out": true}` and `4. The old token, again:   401`. The snapshot is still 11 of 11.
+
+> [!tip] Red first, then green
+> You ran the new test **before** the fix and watched it fail. That proves it can catch the bug. A test you've never seen fail might be testing nothing.
+
+> [!success] Fixed, and proven
+> Commit, and add to `LOG.md`:
+>
+> ```markdown
+> ## 47 - Log out didn't log you out
+> - **What broke:** DELETE /v1/sessions answered 501, and the token kept working.
+> - **Why:** the Handler had no do_DELETE, so the request never reached route().
+>   The unit test called sessions.end() directly, so it never saw the HTTP path.
+> - **Fix:** added do_DELETE. New test_api.py starts the real server on a free port, with its own
+>   database (DB_PATH), and tests 4 real journeys. 31 tests in total.
+> ```
 
 ## Use the Same Database as Production
 
@@ -407,6 +655,7 @@ def test_is_weekday():
 - [ ] Say what integration tests catch that unit tests miss
 - [ ] Write tests with fixtures and a real database
 - [ ] Test a real HTTP server on a free port
+- [ ] Catch a wiring bug in Pagebound that unit tests missed, with a fixture that starts the real server
 - [ ] Decide what to fake, and what to keep real
 - [ ] Keep test data isolated
 - [ ] Find and fix a flaky test
