@@ -21,6 +21,8 @@ LABS = {  # note -> commands, in the order the note runs them
            ["-m", "pytest", "-q", "test_rag.py"], ["rag.py"]],
     "77": [["baseline.py"], ["eval_retrieval.py"], ["-m", "pytest", "-q", "test_quality.py"],
            ["eval_rag.py"]],
+    "78": [["agent_naive.py"], ["agent_demo.py"], ["-m", "pytest", "-q", "test_agent.py"]],
+    "79": [["attacks.py"], ["safe_demo.py"], ["-m", "pytest", "-q", "test_security.py"]],
 }
 
 shutil.rmtree(run, ignore_errors=True)

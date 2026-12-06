@@ -62,8 +62,8 @@ Pagebound now runs for four libraries. Members want more than search by title. T
 - [ ] [[77 Evals]]: a test suite for answers that change · **v3.3**
 
 ### Part 4 - Let it act
-- [ ] 78 Tool Use and Agents: let the model call your API, safely
-- [ ] 79 AI Security: prompt injection and data privacy · **v3.4**
+- [ ] [[78 Tool Use and Agents]]: let the model call your API, safely
+- [ ] [[79 AI Security]]: prompt injection and data privacy · **v3.4**
 
 ### Part 5 - Run it
 - [ ] 80 Cost, Latency and AI Observability: watch tokens like you watch requests

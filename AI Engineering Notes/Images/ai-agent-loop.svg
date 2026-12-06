@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<rect x="1" y="1" width="898" height="418" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="450.0" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#1F2933" font-weight="700">The agent loop: the model proposes, your code decides</text>
+<rect x="40" y="70" width="150" height="56" rx="8" fill="#FFF4C2" stroke="#B58900" stroke-width="1.6"/>
+<text xml:space="preserve" x="115.0" y="93.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Member</text>
+<text xml:space="preserve" x="115.0" y="111.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">"Is Dracula in?"</text>
+<rect x="290" y="70" width="170" height="56" rx="8" fill="#EAE3F8" stroke="#7452B8" stroke-width="1.6"/>
+<text xml:space="preserve" x="375.0" y="93.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Model</text>
+<text xml:space="preserve" x="375.0" y="111.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">replies with JSON</text>
+<line x1="192" y1="98" x2="288" y2="98" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="288.0,98.0 279.7,94.5 279.7,101.5" fill="#5B6672"/>
+<text xml:space="preserve" x="240.0" y="92.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">question</text>
+<rect x="560" y="70" width="300" height="56" rx="8" fill="#EEF1F4" stroke="#8A96A3" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text xml:space="preserve" x="710.0" y="93.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Proposal</text>
+<text xml:space="preserve" x="710.0" y="111.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">{"tool": "check_availability", ...}</text>
+<line x1="462" y1="98" x2="558" y2="98" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="558.0,98.0 549.7,94.5 549.7,101.5" fill="#5B6672"/>
+<rect x="560" y="170" width="300" height="110" rx="8" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="710.0" y="193.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Your code checks</text>
+<text xml:space="preserve" x="710.0" y="211.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">on the allow-list?</text>
+<text xml:space="preserve" x="710.0" y="229.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">right args and types?</text>
+<text xml:space="preserve" x="710.0" y="247.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">under the step limit?</text>
+<text xml:space="preserve" x="710.0" y="265.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">side effect? ask the member</text>
+<line x1="710" y1="128" x2="710" y2="168" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="710.0,168.0 713.5,159.7 706.5,159.7" fill="#5B6672"/>
+<rect x="560" y="320" width="300" height="56" rx="8" fill="#D8F1F1" stroke="#1F8A8A" stroke-width="1.6"/>
+<text xml:space="preserve" x="710.0" y="343.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Run the tool</text>
+<text xml:space="preserve" x="710.0" y="361.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">check_availability(6)</text>
+<line x1="710" y1="282" x2="710" y2="318" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="710.0,318.0 713.5,309.7 706.5,309.7" fill="#5B6672"/>
+<text xml:space="preserve" x="724.0" y="294.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">ok</text>
+<rect x="250" y="320" width="250" height="56" rx="8" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1.6"/>
+<text xml:space="preserve" x="375.0" y="343.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Tool result</text>
+<text xml:space="preserve" x="375.0" y="361.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">{"copies": 2, "available": 0}</text>
+<line x1="558" y1="348" x2="502" y2="348" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="502.0,348.0 510.3,351.5 510.3,344.5" fill="#5B6672"/>
+<line x1="375" y1="318" x2="375" y2="128" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="375.0,128.0 371.5,136.3 378.5,136.3" fill="#5B6672"/>
+<text xml:space="preserve" x="315.0" y="217.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">back to the model</text>
+<rect x="250" y="190" width="250" height="56" rx="8" fill="#FDE8D7" stroke="#C8691C" stroke-width="1.6"/>
+<text xml:space="preserve" x="375.0" y="213.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">Refusal message</text>
+<text xml:space="preserve" x="375.0" y="231.0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#1F2933" font-weight="400">"reserve needs args [book_id]"</text>
+<line x1="558" y1="225" x2="502" y2="218" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="502.0,218.0 509.8,222.5 510.7,215.6" fill="#5B6672"/>
+<text xml:space="preserve" x="530.0" y="213.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="700">no</text>
+<line x1="290" y1="128" x2="115" y2="128.1" stroke="#5B6672" stroke-width="1.8"/>
+<polygon points="115.0,128.1 123.3,131.6 123.3,124.6" fill="#5B6672"/>
+<text xml:space="preserve" x="150" y="160" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">{"answer": ...} goes</text>
+<text xml:space="preserve" x="150" y="176" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#5B6672" font-weight="400">to the member</text>
+<text xml:space="preserve" x="450.0" y="400" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">The model never touches the library. It can only ask; your code says yes or no.</text>
+</svg>

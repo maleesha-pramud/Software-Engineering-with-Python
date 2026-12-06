@@ -6,7 +6,7 @@ aliases: [Evals, Evaluation, Golden Set, LLM as a Judge, Retrieval Eval, AI Test
 
 # Evals
 
-← [[76 RAG - Ask the Librarian]] · [[AI Engineering - Start Here|Home]] · **Next:** 78 Tool Use and Agents → · [[Software Engineering Roadmap#AI and Machine Learning Engineering Path|Roadmap card]]
+← [[76 RAG - Ask the Librarian]] · [[AI Engineering - Start Here|Home]] · **Next:** [[78 Tool Use and Agents]] → · [[Software Engineering Roadmap#AI and Machine Learning Engineering Path|Roadmap card]]
 
 > [!abstract] After this note, you can
 > Build an **eval**: a fixed set of questions with known good answers (a **golden set**), a script that scores your system on it, and a **quality gate** in CI. You'll score retrieval and answers separately, compare against a **baseline**, and use the numbers to make decisions instead of guessing.
@@ -349,4 +349,4 @@ git tag v3.3
 > - Always compare with a **baseline**, and **read every failure**.
 > - Put a minimum score in **CI**, so quality can't silently get worse.
 
-**Next:** 78 Tool Use and Agents: let the model call your API, safely.
+**Next:** [[78 Tool Use and Agents]]: let the model call your API, safely.
