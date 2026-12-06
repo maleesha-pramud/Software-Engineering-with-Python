@@ -9,7 +9,7 @@ scope = root / sys.argv[1] if len(sys.argv) > 1 else root
 files = {p.stem: p for p in root.rglob("*.md") if ".obsidian" not in p.parts}
 assets = {p.name for p in root.rglob("*") if p.suffix in (".svg", ".png", ".jpg")}
 link = re.compile(r"(!?)\[\[([^\]|#\\]+)(?:#([^\]|\\]+))?(?:\\?\|[^\]]*)?\]\]")
-fence = re.compile(r"```.*?```", re.S)
+fence = re.compile(r"```.*?```|`[^`\n]+`", re.S)   # code blocks and inline code
 
 def headings(path):
     text = fence.sub("", path.read_text(encoding="utf-8"))

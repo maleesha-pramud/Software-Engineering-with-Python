@@ -520,3 +520,169 @@ def naive_vs_resilient():
 PART2 = [prompt_anatomy, validate_loop, resilient_call, naive_vs_resilient]
 for build in PART2:
     build()
+
+# ---- Part 3: notes 75-77 ----
+
+
+def semantic_map():
+    s = Svg(860, 380, "An AI embedding model places texts by MEANING")
+    groups = [("horror", "red", 220, 150, ["Dracula", "Frankenstein", "Dr Jekyll"]),
+              ("sea and adventure", "blue", 610, 140, ["Moby-Dick", "Treasure Island",
+                                                       "20,000 Leagues"]),
+              ("romance", "purple", 250, 290, ["Emma", "Jane Eyre"]),
+              ("science fiction", "teal", 620, 290, ["The Time Machine", "War of the Worlds"])]
+    for name, c, cx, cy, items in groups:
+        s.parts.append(f'<ellipse cx="{cx}" cy="{cy}" rx="150" ry="58" fill="none" '
+                       f'stroke="#D5DAE0" stroke-dasharray="5 4"/>')
+        s.text(cx, cy - 64, name, size=11, bold=True, color=c)
+        for i, t in enumerate(items):
+            x = cx - 95 + i * 95
+            s.circle(x, cy + (8 if i % 2 else -8), 6, c)
+            s.text(x, cy + (30 if i % 2 else -18), t, size=10.5)
+    s.circle(385, 196, 8, "yellow")
+    s.text(397, 200, "query: \"scary monster\"", size=11.5, bold=True, color="#B58900",
+           anchor="start")
+    s.arrow(377, 192, 240, 162, None, color="#B58900", dash=True)
+    s.note("Picture of the idea: real embeddings have hundreds of dimensions, "
+           "squashed to two here.")
+    s.save(OUT + "ai-semantic-map.svg")
+
+
+def ivf_picture():
+    import random
+    rng = random.Random(4)
+    s = Svg(860, 380, "A vector index: search only the nearest clusters")
+    centers = [(140, 120), (300, 90), (460, 140), (620, 100), (760, 160),
+               (180, 270), (360, 250), (540, 290), (720, 290)]
+    near = {2, 6}
+    for i, (cx, cy) in enumerate(centers):
+        c = "green" if i in near else "grey"
+        for _ in range(9):
+            s.circle(cx + rng.randint(-45, 45), cy + rng.randint(-32, 32), 3.5, c)
+        s.parts.append(f'<rect x="{cx-7}" y="{cy-7}" width="14" height="14" '
+                       f'fill="{"#2E8B57" if i in near else "#8A96A3"}"/>')
+    s.circle(420, 200, 9, "yellow")
+    s.text(420, 225, "query", size=11, bold=True, color="#B58900")
+    for i in near:
+        s.arrow(420, 200, centers[i][0], centers[i][1], None, color="green", dash=True)
+    s.text(40, 340, "■ = cluster centre (found once, ahead of time)", size=11.5,
+           anchor="start", color=MUTED)
+    s.text(40, 360, "Compare the query with 300 centres, then only with the books "
+           "in the nearest few (nprobe).", size=11.5, anchor="start", color=MUTED)
+    s.save(OUT + "ai-ivf.svg")
+
+
+def index_tradeoff():
+    rows = [("exact", 100000, 100, "3.10 ms"), ("nprobe 1", 404, 80, "0.25 ms"),
+            ("nprobe 2", 572, 98, "0.40 ms"), ("nprobe 4", 764, 100, "0.45 ms"),
+            ("nprobe 16", 3740, 100, "2.07 ms")]
+    s = Svg(860, 330, "Check far fewer books, and still find almost all of the top 10")
+    s.text(200, 64, "books checked per search", bold=True, color=MUTED)
+    s.text(640, 64, "recall (true top 10 found)", bold=True, color=MUTED)
+    import math
+    for i, (name, n, rec, ms) in enumerate(rows):
+        y = 80 + i * 44
+        s.text(110, y + 20, name, bold=True, anchor="end")
+        w = math.log10(n) / 5 * 300
+        s.rect(120, y + 4, w, 24, "orange", rx=3, width=1)
+        s.text(126 + w, y + 21, f"{n:,} · {ms}", size=11, anchor="start", color=MUTED)
+        s.rect(520, y + 4, rec * 2.8, 24, "green" if rec >= 98 else "yellow", rx=3, width=1)
+        s.text(526 + rec * 2.8, y + 21, f"{rec}%", size=11, anchor="start", color=MUTED)
+    s.note("Real output of ivf.py on 100,000 vectors (log scale on the left). "
+           "Your times will differ.")
+    s.save(OUT + "ai-index-tradeoff.svg")
+
+
+def rag_pipeline():
+    s = Svg(900, 400, "RAG: Retrieve, Augment, Generate")
+    s.text(40, 64, "Once, ahead of time (indexing)", bold=True, anchor="start", color=MUTED)
+    for i, (t, sub, c) in enumerate([("Handbook", "policies.md", "grey"),
+                                     ("Chunks", "one per section", "blue"),
+                                     ("Vectors", "TF-IDF or AI", "purple"),
+                                     ("Index", "kept in memory", "teal")]):
+        s.box(40 + i * 210, 76, 170, 54, t, sub, color=c)
+        if i:
+            s.arrow(40 + i * 210 - 38, 103, 40 + i * 210 - 2, 103)
+    s.text(40, 178, "For every question", bold=True, anchor="start", color=MUTED)
+    steps = [("Question", "\"late fee?\"", "yellow"), ("Retrieve", "top 3 chunks", "teal"),
+             ("Augment", "prompt + [1] [2] [3]", "blue"), ("Generate", "LLM, temp 0", "purple"),
+             ("Answer", "\"20 cents a day [1]\"", "green")]
+    for i, (t, sub, c) in enumerate(steps):
+        s.box(30 + i * 172, 190, 150, 58, t, sub, color=c)
+        if i:
+            s.arrow(30 + i * 172 - 20, 219, 30 + i * 172 - 2, 219)
+    s.arrow(705, 132, 220 + 172 - 30, 188, "search", dash=True, dx=40)
+    s.box(240, 290, 420, 50, "Check the answer", "citations real? else \"I don't know\"",
+          color="red")
+    s.arrow(760, 250, 662, 300)
+    s.note("The model answers from YOUR text, and says which part it used.")
+    s.save(OUT + "ai-rag-pipeline.svg")
+
+
+def chunking_picture():
+    s = Svg(880, 300, "Where you cut matters")
+    s.text(220, 62, "fixed 200 characters", bold=True)
+    s.rect(40, 74, 360, 70, "red", rx=6)
+    s.text(220, 100, "...You pay the replacement price shown in", size=11.5)
+    s.text(220, 120, "the catalog plus a 3 dollar pr|", size=11.5, bold=True)
+    s.rect(40, 152, 360, 70, "grey", rx=6, dash=True)
+    s.text(220, 178, "|ocessing fee. If you find the item within", size=11.5)
+    s.text(220, 198, "60 days, we refund...", size=11.5)
+    s.text(220, 245, "the answer lands in a chunk that wasn't found", size=11.5,
+           bold=True, color="red")
+    s.text(650, 62, "one chunk per section", bold=True)
+    s.rect(470, 74, 370, 148, "green", rx=6)
+    for i, line in enumerate(["## Lost or damaged items", "If you lose an item, tell us...",
+                              "You pay the replacement price plus",
+                              "a 3 dollar processing fee. If you find",
+                              "the item within 60 days, we refund..."]):
+        s.text(655, 100 + i * 24, line, size=11.5, bold=(i == 0))
+    s.text(655, 245, "heading + whole rule stay together", size=11.5, bold=True,
+           color="green")
+    s.note("Real chunks from chunking.py. Cut on meaning: headings, paragraphs, with a "
+           "little overlap.")
+    s.save(OUT + "ai-chunking.svg")
+
+
+def eval_kinds():
+    s = Svg(880, 360, "Tests vs evals: check the plumbing, then score the quality")
+    rows = [("Unit tests", "parse, validate, retry, citations", "pass / fail, every commit",
+             "green", "73, 74, 76"),
+            ("Retrieval eval", "did we find the right section?", "a score, no LLM, free",
+             "teal", "77"),
+            ("Answer eval", "is the answer right? golden set", "a score, costs tokens",
+             "blue", "77"),
+            ("Human review", "read a sample each week", "slow, but catches the unknown",
+             "purple", "80")]
+    for i, (name, what, how, c, note) in enumerate(rows):
+        y = 64 + i * 66
+        s.box(40, y, 170, 52, name, f"notes {note}", color=c)
+        s.rect(220, y, 620, 52, c, rx=8)
+        s.text(236, y + 22, what, anchor="start", bold=True, size=12)
+        s.text(236, y + 41, how, anchor="start", size=11.5, color=MUTED)
+    s.note("Top to bottom: slower and costlier. Run the cheap ones on every change; "
+           "the costly ones before a release.")
+    s.save(OUT + "ai-eval-kinds.svg")
+
+
+def retrieval_scores():
+    rows = [("fixed 200 characters", 43, 79), ("fixed 500 characters", 79, 100),
+            ("one per section", 86, 100)]
+    s = Svg(820, 300, "Retrieval eval: which chunking finds the right section?")
+    for i, (name, t1, t3) in enumerate(rows):
+        y = 70 + i * 62
+        s.text(210, y + 26, name, bold=True, anchor="end")
+        s.rect(220, y + 2, t1 * 4.6, 22, "yellow", rx=3, width=1)
+        s.text(226 + t1 * 4.6, y + 18, f"top 1: {t1}%", size=11, anchor="start", color=MUTED)
+        s.rect(220, y + 28, t3 * 4.6, 22, "green", rx=3, width=1)
+        s.text(226 + t3 * 4.6, y + 44, f"top 3: {t3}%", size=11, anchor="start", color=MUTED)
+    s.line(220 + 95 * 4.6, 60, 220 + 95 * 4.6, 250, color="red", dash=True, width=1.5)
+    s.text(220 + 95 * 4.6, 268, "CI gate: 95% in top 3", size=11, bold=True, color="red")
+    s.note("Real output of eval_retrieval.py on 14 in-scope golden questions.")
+    s.save(OUT + "ai-retrieval-scores.svg")
+
+
+PART3 = [semantic_map, ivf_picture, index_tradeoff, rag_pipeline, chunking_picture,
+         eval_kinds, retrieval_scores]
+for build in PART3:
+    build()

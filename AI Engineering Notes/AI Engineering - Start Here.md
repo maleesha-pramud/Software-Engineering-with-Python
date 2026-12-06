@@ -57,9 +57,9 @@ Pagebound now runs for four libraries. Members want more than search by title. T
 - [ ] [[74 LLM Calls in Production]]: timeouts, retries, rate limits and caching · **v3.2**
 
 ### Part 3 - Ground it in your data
-- [ ] 75 Vector Search: find by meaning, fast
-- [ ] 76 RAG, Ask the Librarian: answer from your own documents
-- [ ] 77 Evals: a test suite for answers that change · **v3.3**
+- [ ] [[75 Vector Search]]: find by meaning, fast
+- [ ] [[76 RAG - Ask the Librarian]]: answer from your own documents
+- [ ] [[77 Evals]]: a test suite for answers that change · **v3.3**
 
 ### Part 4 - Let it act
 - [ ] 78 Tool Use and Agents: let the model call your API, safely

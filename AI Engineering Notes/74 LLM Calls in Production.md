@@ -6,7 +6,7 @@ aliases: [LLM Calls in Production, Rate Limits, Retries and Backoff, LLM Timeout
 
 # LLM Calls in Production
 
-← [[73 Prompts and Structured Output]] · [[AI Engineering - Start Here|Home]] · **Next:** 75 Vector Search → · [[Software Engineering Roadmap#AI and Machine Learning Engineering Path|Roadmap card]]
+← [[73 Prompts and Structured Output]] · [[AI Engineering - Start Here|Home]] · **Next:** [[75 Vector Search]] → · [[Software Engineering Roadmap#AI and Machine Learning Engineering Path|Roadmap card]]
 
 > [!abstract] After this note, you can
 > Wrap every AI call in four layers: a **cache**, a **timeout**, **retries with backoff** for the right errors only, and a polite **fallback**. You'll measure the difference on 200 simulated questions: no more error pages, fewer API calls, and much shorter waits.
@@ -326,4 +326,4 @@ git tag v3.2
 > - **Fallback** to a calm message. Never show a stack trace.
 > - Not urgent? Put it on a **queue**.
 
-**Next:** 75 Vector Search: find books by meaning, with AI embeddings.
+**Next:** [[75 Vector Search]]: find books by meaning, with AI embeddings.
