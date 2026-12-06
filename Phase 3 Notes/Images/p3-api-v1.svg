@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330">
+<rect x="1" y="1" width="878" height="328" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="440.0" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#1F2933" font-weight="700">The same search, before and after version 1</text>
+<text xml:space="preserve" x="220" y="62" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">GET /search?q=Book</text>
+<rect x="50" y="76" width="340" height="160" rx="8" fill="#FBE0E0" stroke="#C94343" stroke-width="1.6"/>
+<text xml:space="preserve" x="70" y="102" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">[[5, 'Dune (audiobook)', 2],</text>
+<text xml:space="preserve" x="70" y="124" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400"> [6, 'Book 0001', 1],</text>
+<text xml:space="preserve" x="70" y="146" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400"> [7, 'Book 0002', 1],</text>
+<text xml:space="preserve" x="70" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400"> ... 5,001 rows ...]</text>
+<text xml:space="preserve" x="70" y="190" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400"></text>
+<text xml:space="preserve" x="70" y="212" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="700">118,936 bytes</text>
+<text xml:space="preserve" x="650" y="62" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">GET /v1/books?q=Book&amp;limit=20</text>
+<rect x="470" y="76" width="370" height="160" rx="8" fill="#DDF3E4" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="490" y="102" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">{"items": [{"id": 5, "title": ...,</text>
+<text xml:space="preserve" x="490" y="124" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">           "available": 2,</text>
+<text xml:space="preserve" x="490" y="146" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">           "kind": "audiobook"}, ...20],</text>
+<text xml:space="preserve" x="490" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400"> "total": 5001,</text>
+<text xml:space="preserve" x="490" y="190" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400"> "next": "/v1/books?...offset=20"}</text>
+<text xml:space="preserve" x="490" y="212" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="700">1,400 bytes</text>
+<text xml:space="preserve" x="220" y="262" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">errors: {"error": "..."} or {"result": "..."}</text>
+<text xml:space="preserve" x="655" y="262" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">errors: {"error": {"code": ..., "message": ...}}</text>
+<text xml:space="preserve" x="440.0" y="310" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">Old routes stay exactly as they were (snapshot: 11 of 11). New callers use /v1.</text>
+</svg>

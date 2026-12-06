@@ -9,7 +9,182 @@ aliases: [Patterns, Factory, Strategy, Observer, Adapter, Decorator, Dependency 
 ← [[42 SOLID Principles]] · [[Phase 3 - Start Here|Home]] · **Next:** [[44 API Design]] → · [[Software Engineering Roadmap#Design Patterns|Roadmap card]]
 
 > [!abstract] After this note, you can
-> Recognise common design patterns in real code, use them when they help, and remove them when they don't.
+> Recognise common design patterns in real code, use them when they help, and remove them when they don't. You'll also use the **Strategy** pattern to let [[Pagebound - The Running Story|Pagebound]] lend new kinds of item without touching the old rules.
+
+> [!bug] Incident Card · Pagebound
+> **Wednesday, 10:00.** The library now lends **DVDs** (7 days) and keeps **magazines** in the reading room. A teammate added both with an `if/elif` in `loans.py`. This morning the library added **audiobooks** (21 days). The teammate added `"audiobook"` to the list of kinds that can be borrowed, and went for coffee.
+>
+> The first member to borrow an audiobook gets an error. So does the second.
+>
+> **Your job:** fix it so the next new kind can't break like this.
+
+## Lab 1 - Break It
+
+*About 10 minutes.* The store gets a `kind` for each item, and each loan gets a `due_on` date. The demo data now has a DVD (id 3), a magazine (id 4) and an audiobook (id 5).
+
+> [!example]- store.py with kinds and due dates (complete file)
+> %% embed _tools/p3_labs/43_break/store.py %%
+> ```python
+> import sqlite3
+> import threading
+> import time
+> from contextlib import contextmanager
+>
+>
+> class Store:
+>     def __init__(self, path="pagebound.db"):
+>         self.path = path
+>         self.borrow_lock = threading.Lock()
+>
+>     @contextmanager
+>     def connect(self):
+>         db = sqlite3.connect(self.path, timeout=30)
+>         try:
+>             with db:  # Save on success, undo on error
+>                 yield db
+>         finally:
+>             db.close()
+>
+>     def reset_demo(self):
+>         """Wipe everything and add fresh demo data."""
+>         with self.connect() as db:
+>             db.executescript("""
+>                 DROP TABLE IF EXISTS books;
+>                 DROP TABLE IF EXISTS loans;
+>                 DROP TABLE IF EXISTS users;
+>                 CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT, copies INTEGER, available INTEGER,
+>                                     kind TEXT DEFAULT 'book');
+>                 CREATE TABLE loans (id INTEGER PRIMARY KEY, book_id INTEGER, member TEXT, returned INTEGER DEFAULT 0,
+>                                     due_on TEXT);
+>                 CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, password TEXT, is_admin INTEGER);
+>                 INSERT INTO books (id, title, copies, available, kind) VALUES
+>                     (1, 'Dune', 3, 3, 'book'), (2, 'Emma', 5, 5, 'book'), (3, 'Dune (film)', 2, 2, 'dvd'),
+>                     (4, 'National Geographic', 1, 1, 'magazine'), (5, 'Dune (audiobook)', 2, 2, 'audiobook');
+>                 INSERT INTO users VALUES (1, 'admin', 'Tr0ub4dor&3', 1), (2, 'sam', 'pass123', 0);
+>             """)
+>
+>     def get_book(self, book_id):
+>         with self.connect() as db:
+>             row = db.execute(
+>                 "SELECT id, title, copies, available FROM books WHERE id = ?", (book_id,)
+>             ).fetchone()
+>             if row is None:
+>                 return None
+>             loans = db.execute(
+>                 "SELECT COUNT(*) FROM loans WHERE book_id = ? AND returned = 0", (book_id,)
+>             ).fetchone()[0]
+>         return {"id": row[0], "title": row[1], "copies": row[2], "available": row[3], "loans": loans}
+>
+>     def borrow(self, book_id, member, due_on=None):
+>         with self.borrow_lock:  # One borrower at a time
+>             with self.connect() as db:
+>                 row = db.execute("SELECT available FROM books WHERE id = ?", (book_id,)).fetchone()
+>                 if row is None:
+>                     return {"result": "no_such_book"}
+>                 if row[0] < 1:
+>                     return {"result": "none_left"}
+>                 time.sleep(0.01)  # Pretend: check the member's fines, and so on
+>                 db.execute("UPDATE books SET available = ? WHERE id = ?", (row[0] - 1, book_id))
+>                 cursor = db.execute(
+>                     "INSERT INTO loans (book_id, member, due_on) VALUES (?, ?, ?)", (book_id, member, due_on)
+>                 )
+>                 return {"result": "ok", "loan_id": cursor.lastrowid, "due_on": due_on}
+>
+>     def book_kind(self, book_id):
+>         with self.connect() as db:
+>             row = db.execute("SELECT kind FROM books WHERE id = ?", (book_id,)).fetchone()
+>         return row[0] if row else None
+>
+>     def return_book(self, loan_id):
+>         with self.connect() as db:
+>             row = db.execute(
+>                 "SELECT book_id FROM loans WHERE id = ? AND returned = 0", (loan_id,)
+>             ).fetchone()
+>             if row is None:
+>                 return {"result": "no_such_loan"}  # unknown, or already returned
+>             db.execute("UPDATE loans SET returned = 1 WHERE id = ?", (loan_id,))
+>             db.execute("UPDATE books SET available = available + 1 WHERE id = ?", (row[0],))
+>         return {"result": "returned"}
+>
+>     def search(self, text):
+>         with self.connect() as db:
+>             sql = f"SELECT id, title, available FROM books WHERE title LIKE '%{text}%'"
+>             return [list(row) for row in db.execute(sql).fetchall()]
+>
+>     def login(self, name, password):
+>         with self.connect() as db:
+>             sql = f"SELECT id, name, is_admin FROM users WHERE name = '{name}' AND password = '{password}'"
+>             row = db.execute(sql).fetchone()
+>         if row is None:
+>             return None
+>         return {"id": row[0], "name": row[1], "is_admin": bool(row[2])}
+> ```
+
+Here is the teammate's `loans.py`. Look for the two places that know about kinds:
+
+> %% embed _tools/p3_labs/43_break/loans.py %%
+> ```python
+> """The borrowing rules, now with different kinds of item."""
+> import sys
+> from datetime import date, timedelta
+>
+>
+> def can_borrow(kind):
+>     return kind in ("book", "dvd", "audiobook")  # magazines stay in the library
+>
+>
+> def loan_days(kind):
+>     if kind == "book":
+>         return 14
+>     elif kind == "dvd":
+>         return 7
+>     raise ValueError(f"unknown kind: {kind}")
+>
+>
+> class LoanService:
+>     def __init__(self, store, notifier):
+>         self.store = store
+>         self.notifier = notifier
+>
+>     def borrow(self, book_id, member):
+>         kind = self.store.book_kind(book_id)
+>         if kind is None:
+>             return {"result": "no_such_book"}
+>         if not can_borrow(kind):
+>             return {"result": "not_for_loan"}
+>         due_on = (date.today() + timedelta(days=loan_days(kind))).isoformat()
+>         result = self.store.borrow(book_id, member, due_on)
+>         if result["result"] == "ok":
+>             try:
+>                 self.notifier.loan_confirmed(member, book_id, result["loan_id"])
+>             except OSError as error:  # The mail server is down. The loan still stands.
+>                 print(f"Could not tell {member} about loan {result['loan_id']}: {error}",
+>                       file=sys.stderr)
+>         return result
+> ```
+
+The server's `STATUS` table also gets `"not_for_loan": 409`. Start the server, and borrow one of each:
+
+```bash
+python tryit.py POST borrow book_id=1 member=sam
+python tryit.py POST borrow book_id=3 member=sam
+python tryit.py POST borrow book_id=4 member=sam
+python tryit.py POST borrow book_id=5 member=sam
+```
+
+```text
+201 {"result": "ok", "loan_id": 1, "due_on": "2026-12-20"}
+201 {"result": "ok", "loan_id": 2, "due_on": "2026-12-13"}
+409 {"result": "not_for_loan"}
+http.client.RemoteDisconnected: Remote end closed connection without response
+```
+
+Your dates will differ: they're 14 and 7 days from today. The server's terminal says `ValueError: unknown kind: audiobook`.
+
+> [!bug] Shotgun surgery
+> Knowledge about each kind is **spread out**: one list in `can_borrow()`, one chain in `loan_days()`, and soon a third in the fines code. Adding a kind means finding and editing every one. Miss one, and members get a crash. Programmers call this smell **shotgun surgery**: one change, many small wounds.
+>
+> (Your snapshot from [[41 Refactoring]] will also notice that borrow now returns `due_on`. That change is on purpose, so record a new snapshot.)
 
 ## The Big Idea
 
@@ -325,6 +500,177 @@ Output:
 ```
 
 You've used this already: `sorted(items, key=len)` takes a strategy.
+
+### Lab 2 - Fix It
+
+*About 15 minutes.* Put everything about one kind **together**, in one small class: its **policy**. All policies have the same shape (`loan_days`, `can_borrow`), so the loan service can use any of them without knowing which one it has. That's the Strategy pattern. A dictionary maps each kind to its policy: a **registry**.
+
+![[p3-strategy-registry.svg]]
+
+> %% embed _tools/p3_labs/43/policies.py %%
+> ```python
+> """Loan rules per kind of item. Each kind is a small class: the Strategy pattern."""
+>
+>
+> class LoanPolicy:
+>     loan_days = 14       # the default rule
+>     can_borrow = True
+>
+>
+> class BookPolicy(LoanPolicy):
+>     pass
+>
+>
+> class DvdPolicy(LoanPolicy):
+>     loan_days = 7
+>
+>
+> class MagazinePolicy(LoanPolicy):
+>     can_borrow = False   # read it in the library
+>
+>
+> POLICIES = {"book": BookPolicy(), "dvd": DvdPolicy(), "magazine": MagazinePolicy()}
+>
+>
+> def register(kind, policy):
+>     """Add a new kind of item without editing anything above."""
+>     POLICIES[kind] = policy
+> ```
+
+`loans.py` asks the policy, instead of keeping its own lists. An unknown kind is refused politely instead of crashing:
+
+> [!example]- loans.py with policies (complete file)
+> %% embed _tools/p3_labs/43/loans.py %%
+> ```python
+> """The borrowing rules. It asks the kind's policy, instead of an if/elif chain."""
+> import sys
+> from datetime import date, timedelta
+>
+> from policies import POLICIES
+>
+>
+> class LoanService:
+>     def __init__(self, store, notifier):
+>         self.store = store
+>         self.notifier = notifier
+>
+>     def borrow(self, book_id, member):
+>         kind = self.store.book_kind(book_id)
+>         if kind is None:
+>             return {"result": "no_such_book"}
+>         policy = POLICIES.get(kind)
+>         if policy is None or not policy.can_borrow:  # unknown kinds are refused, safely
+>             return {"result": "not_for_loan"}
+>         due_on = (date.today() + timedelta(days=policy.loan_days)).isoformat()
+>         result = self.store.borrow(book_id, member, due_on)
+>         if result["result"] == "ok":
+>             try:
+>                 self.notifier.loan_confirmed(member, book_id, result["loan_id"])
+>             except OSError as error:  # The mail server is down. The loan still stands.
+>                 print(f"Could not tell {member} about loan {result['loan_id']}: {error}",
+>                       file=sys.stderr)
+>         return result
+> ```
+
+And audiobooks get their **own file**. Nothing above it changes. The server only imports it (`import audiobooks` at the top), which registers the kind.
+
+> %% embed _tools/p3_labs/43/audiobooks.py %%
+> ```python
+> """A new kind of item, in its own file. Nothing else had to change."""
+> from policies import LoanPolicy, register
+>
+>
+> class AudiobookPolicy(LoanPolicy):
+>     loan_days = 21
+>
+>
+> register("audiobook", AudiobookPolicy())
+> ```
+
+Borrow one of each again:
+
+```text
+201 {"result": "ok", "loan_id": 1, "due_on": "2026-12-20"}
+201 {"result": "ok", "loan_id": 2, "due_on": "2026-12-13"}
+409 {"result": "not_for_loan"}
+201 {"result": "ok", "loan_id": 3, "due_on": "2026-12-27"}
+```
+
+The audiobook is due in 21 days. The tests prove each rule, and the last one proves the big claim: a brand-new kind (tools, 3 days) works **without editing any old file**.
+
+> [!example]- test_kinds.py
+> %% embed _tools/p3_labs/43/test_kinds.py %%
+> ```python
+> """Each kind of item follows its own rule."""
+> from datetime import date, timedelta
+>
+> import pytest
+>
+> import audiobooks  # registers the audiobook kind
+> from loans import LoanService
+> from policies import LoanPolicy, register
+> from store import Store
+>
+>
+> class FakeNotifier:
+>     def loan_confirmed(self, member, book_id, loan_id):
+>         pass
+>
+>
+> @pytest.fixture
+> def service(tmp_path):
+>     store = Store(str(tmp_path / "test.db"))
+>     store.reset_demo()
+>     return LoanService(store, FakeNotifier())
+>
+>
+> def due_in(days):
+>     return (date.today() + timedelta(days=days)).isoformat()
+>
+>
+> def test_books_are_due_in_14_days(service):
+>     assert service.borrow(1, "sam")["due_on"] == due_in(14)
+>
+>
+> def test_dvds_are_due_in_7_days(service):
+>     assert service.borrow(3, "sam")["due_on"] == due_in(7)
+>
+>
+> def test_magazines_stay_in_the_library(service):
+>     assert service.borrow(4, "sam") == {"result": "not_for_loan"}
+>
+>
+> def test_audiobooks_are_due_in_21_days(service):
+>     assert service.borrow(5, "sam")["due_on"] == due_in(21)
+>
+>
+> def test_a_new_kind_needs_no_old_code_changed(service):
+>     class ToolPolicy(LoanPolicy):  # say the library starts lending tools
+>         loan_days = 3
+>     register("tool", ToolPolicy())
+>     with service.store.connect() as db:
+>         db.execute("INSERT INTO books (id, title, copies, available, kind) VALUES (6, 'Drill', 1, 1, 'tool')")
+>     assert service.borrow(6, "sam")["due_on"] == due_in(3)
+> ```
+
+```text
+.....................                                                    [100%]
+21 passed in 0.54s
+```
+
+> [!success] Fixed, and proven
+> Commit, and add to `LOG.md`:
+>
+> ```markdown
+> ## 43 - The first audiobook loan crashed
+> - **What broke:** "audiobook" was added to one list but not to the loan_days() chain.
+> - **Why:** rules for each kind were spread over several if/elif chains (shotgun surgery).
+> - **Fix:** one policy class per kind, in a registry (Strategy). New kinds go in their own file.
+>   5 new tests (21 total), including a new kind with no old code changed.
+> ```
+
+> [!tip] Don't reach for a pattern too early
+> With only books, the `if` was fine. The pattern started paying when the **third** kind arrived and the chains began to repeat. That's the usual sign: the same `if/elif` on the same value, in more than one place.
 
 ### Observer
 
@@ -670,6 +1016,7 @@ print(GreeterFactory().create().greet("Sam"))
 
 ## Can You Do This?
 
+- [ ] Replace repeated if/elif chains with a Strategy registry
 - [ ] Name the three families, with examples
 - [ ] Explain why singletons are risky
 - [ ] Tell adapter, decorator, proxy and facade apart

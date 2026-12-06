@@ -112,3 +112,70 @@ def snapshot_net():
 PART2 = [review_edges, snapshot_net]
 for build in PART2:
     build()
+
+
+# ---------- Part 3: Design software that lasts (42-44) ----------
+
+def notifier_split():
+    s = Svg(880, 330, "One class, two jobs vs a service with a notifier passed in")
+    s.text(220, 62, "Before: Store.borrow() also sends email", bold=True)
+    s.box(60, 80, 320, 60, "Store.borrow()", "save the loan + send email", color="red")
+    s.box(60, 175, 320, 50, "Mail server down", "loan undone, 4.5 s wait", color="red", dash=True)
+    s.arrow(220, 142, 220, 173)
+    s.text(650, 62, "After: each class has one job", bold=True)
+    s.box(520, 80, 260, 50, "LoanService", "the borrowing rules", color="blue")
+    s.box(470, 175, 160, 50, "Store", "saves loans", color="teal")
+    s.box(650, 175, 190, 50, "a notifier", "passed in", color="purple")
+    s.arrow(600, 132, 550, 173)
+    s.arrow(700, 132, 745, 173)
+    for i, (t, c) in enumerate([("EmailNotifier", "purple"), ("LogNotifier", "purple"),
+                                ("FakeNotifier (tests)", "green")]):
+        s.rect(470 + i * 125, 250, 118, 34, c, rx=6, width=1)
+        s.text(529 + i * 125, 272, t, size=10.5)
+    s.note("S: one reason to change. D: depend on 'a notifier', not on smtplib.")
+    s.save(OUT + "p3-notifier-split.svg")
+
+
+def strategy_registry():
+    s = Svg(880, 320, "Shotgun surgery vs one policy per kind")
+    s.text(220, 62, "Before: rules spread over chains", bold=True)
+    for i, (t, sub) in enumerate([("can_borrow()", "book, dvd, audiobook"),
+                                  ("loan_days()", "book 14, dvd 7, else crash"),
+                                  ("fines (soon)", "another chain...")]):
+        s.box(60, 78 + i * 64, 320, 50, t, sub, color="red" if i == 1 else "grey")
+    s.text(650, 62, "After: a registry of policies", bold=True)
+    s.box(520, 78, 260, 46, "POLICIES[kind]", "one lookup", color="blue")
+    for i, (t, sub, c) in enumerate([("BookPolicy", "14 days", "teal"), ("DvdPolicy", "7 days", "teal"),
+                                     ("MagazinePolicy", "can't borrow", "teal"),
+                                     ("AudiobookPolicy", "21 days, own file", "green")]):
+        x = 470 + (i % 2) * 190
+        y = 150 + (i // 2) * 62
+        s.box(x, y, 175, 50, t, sub, color=c)
+    s.arrow(650, 126, 650, 148)
+    s.note("A new kind is a new class in a new file. No old code changes (the Open/Closed idea).")
+    s.save(OUT + "p3-strategy-registry.svg")
+
+
+def api_v1():
+    s = Svg(880, 330, "The same search, before and after version 1")
+    s.text(220, 62, "GET /search?q=Book", bold=True)
+    s.rect(50, 76, 340, 160, "red", rx=8)
+    for i, line in enumerate(["[[5, 'Dune (audiobook)', 2],", " [6, 'Book 0001', 1],",
+                              " [7, 'Book 0002', 1],", " ... 5,001 rows ...]", "",
+                              "118,936 bytes"]):
+        s.text(70, 102 + i * 22, line, size=12, anchor="start", bold=(i == 5))
+    s.text(650, 62, "GET /v1/books?q=Book&limit=20", bold=True)
+    s.rect(470, 76, 370, 160, "green", rx=8)
+    for i, line in enumerate(['{"items": [{"id": 5, "title": ...,', '           "available": 2,',
+                              '           "kind": "audiobook"}, ...20],', ' "total": 5001,',
+                              ' "next": "/v1/books?...offset=20"}', "1,400 bytes"]):
+        s.text(490, 102 + i * 22, line, size=12, anchor="start", bold=(i == 5))
+    s.text(220, 262, "errors: {\"error\": \"...\"} or {\"result\": \"...\"}", size=11.5, color=MUTED)
+    s.text(655, 262, "errors: {\"error\": {\"code\": ..., \"message\": ...}}", size=11.5, color=MUTED)
+    s.note("Old routes stay exactly as they were (snapshot: 11 of 11). New callers use /v1.")
+    s.save(OUT + "p3-api-v1.svg")
+
+
+PART3 = [notifier_split, strategy_registry, api_v1]
+for build in PART3:
+    build()

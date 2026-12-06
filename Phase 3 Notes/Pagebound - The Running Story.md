@@ -19,7 +19,7 @@ Over the next months, things go wrong, the way they do at a real job. A member f
 
 ![[p3-note-loop.svg]]
 
-Notes that follow this pattern say **Incident Card** near the top. So far: [[35 Computer Organization and Architecture]], [[36 Operating Systems]], [[37 Concurrency and Parallelism]], [[38 Memory Management]], [[39 Software Development Lifecycle]], [[40 Code Reviews]], [[41 Refactoring]] and [[45 Security Fundamentals]].
+Notes that follow this pattern say **Incident Card** near the top. So far: [[35 Computer Organization and Architecture]], [[36 Operating Systems]], [[37 Concurrency and Parallelism]], [[38 Memory Management]], [[39 Software Development Lifecycle]], [[40 Code Reviews]], [[41 Refactoring]], [[42 SOLID Principles]], [[43 Design Patterns]], [[44 API Design]] and [[45 Security Fundamentals]].
 
 > [!info] Still in the older style
 > The other Phase 3 notes don't have an Incident Card yet. They still teach well, and you can read them in the same order.

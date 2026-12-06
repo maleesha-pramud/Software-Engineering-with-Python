@@ -4,7 +4,8 @@ Usage: python _tools/p3_labs/replay.py RUN_DIR [notes...]
 Each note folder holds the files that note adds or changes (its final state).
 A "<note>_break" folder, if present, is copied first: the files of Lab 1 (Break It).
 Steps: ["run", args...] runs python; ["server"] starts server.py in the background;
-["stop"] stops that server (only that process); ["copy", folder] copies a folder in.
+["stop"] stops that server (only that process); ["copy", folder] copies a folder in;
+["rm", file] deletes a file from the run folder.
 Needs pytest in the Python that runs it.
 """
 import os, shutil, subprocess, sys, time
@@ -32,6 +33,19 @@ LABS = {
     "41": [["copy", "40"], ["server"], ["run", "snapshot.py"], ["stop"], ["copy", "41_break"],
            ["server"], ["run", "snapshot.py"], ["stop"], ["copy", "41"], ["server"],
            ["run", "snapshot.py"], ["run", "race_check.py"], ["stop"], ["run", "-m", "pytest", "-q"]],
+    "42": [["server"], ["run", "tryit.py", "POST", "borrow", "book_id=1", "member=sam"],
+           ["run", "tryit.py", "GET", "books/1"], ["stop"], ["run", "-m", "pytest", "-q"],
+           ["copy", "40"], ["copy", "42"], ["run", "-m", "pytest", "-q"], ["server"],
+           ["run", "tryit.py", "POST", "borrow", "book_id=1", "member=sam"],
+           ["run", "tryit.py", "GET", "books/1"], ["run", "race_check.py"], ["stop"]],
+    "43": [["server"]] + [["run", "tryit.py", "POST", "borrow", f"book_id={b}", "member=sam"]
+                          for b in (1, 3, 4, 5)] + [["stop"], ["copy", "43"], ["server"]]
+          + [["run", "tryit.py", "POST", "borrow", f"book_id={b}", "member=sam"] for b in (1, 3, 4, 5)]
+          + [["run", "race_check.py"], ["stop"], ["run", "-m", "pytest", "-q"]],
+    "44": [["rm", "snapshot.json"], ["server"], ["run", "snapshot.py"], ["run", "api_audit.py"],
+           ["stop"], ["copy", "44"], ["server"], ["run", "api_audit.py", "v1"], ["stop"],
+           ["server"], ["run", "snapshot.py"], ["run", "race_check.py"], ["stop"],
+           ["run", "-m", "pytest", "-q"]],
 }
 
 shutil.rmtree(run, ignore_errors=True)
@@ -48,6 +62,9 @@ def copy(folder):
             shutil.copy(f, run)
 
 
+import atexit
+atexit.register(lambda: server and server.terminate())
+
 for note in notes:
     if (here / f"{note}_break").exists():
         copy(f"{note}_break")
@@ -56,6 +73,8 @@ for note in notes:
         kind, args = step[0], step[1:]
         if kind == "copy":
             copy(args[0])
+        elif kind == "rm":
+            (run / args[0]).unlink(missing_ok=True)
         elif kind == "server":
             server = subprocess.Popen([sys.executable, "-u", "server.py"], cwd=run,
                                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
