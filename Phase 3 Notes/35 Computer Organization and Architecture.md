@@ -6,10 +6,59 @@ aliases: [Computer Architecture, CPU, Assembly, Memory Hierarchy]
 
 # Computer Organization and Architecture
 
-[[Phase 3 - Start Here|Home]] · **Next:** [[36 Operating Systems]] → · [[Software Engineering Roadmap#Computer Organization and Architecture|Roadmap card]]
+← [[Pagebound - The Running Story]] · [[Phase 3 - Start Here|Home]] · **Next:** [[36 Operating Systems]] → · [[Software Engineering Roadmap#Computer Organization and Architecture|Roadmap card]]
 
 > [!abstract] After this note, you can
-> Explain how a CPU runs your code, follow a small program through registers and memory, and see why some code is much faster than other code that looks the same.
+> Explain how a CPU runs your code, follow a small program through registers and memory, and see why some code is much faster than other code that looks the same. You'll also find and fix a money bug in [[Pagebound - The Running Story|Pagebound]] that comes straight from how the CPU stores numbers.
+
+> [!bug] Incident Card · Pagebound
+> **Tuesday, 10:30.** Pagebound now charges a late fine: 10 cents a day. Sam returned *Dune* 3 days late and paid exactly 30 cents at the desk.
+>
+> The app still says Sam owes money, and won't let Sam borrow. The librarian checked the sums by hand twice. *"30 cents minus 30 cents is zero. Isn't it?"*
+>
+> **Your job:** make the bug happen, find out why the computer disagrees with the librarian, and fix it.
+
+## Lab 1 - Break It
+
+*About 5 minutes.* You need [[Pagebound - The Running Story#Set Up Your Repo|Pagebound set up]] first. A teammate wrote the fines code. Save it as `fines_float.py` in your `pagebound` folder:
+
+> %% embed _tools/p3_labs/35_break/fines_float.py %%
+> ```python
+> """Lab 1: the fines code a teammate wrote. Money as floats."""
+> FINE_PER_DAY = 0.10            # 10 cents a day
+>
+>
+> def fine(days_late):
+>     return days_late * FINE_PER_DAY
+>
+>
+> def all_paid(owed, paid):
+>     return owed - paid == 0    # nothing left to pay?
+>
+>
+> owed = fine(3)
+> print("Sam was 3 days late. Fine:", owed)
+> print("Sam pays 0.30. All paid?", all_paid(owed, 0.30))
+> total = 0
+> for day in range(10):          # add up ten 10-cent fines, one at a time
+>     total += fine(1)
+> print("Ten fines of 10 cents add up to:", total)
+> ```
+
+```bash
+python fines_float.py
+```
+
+```text
+Sam was 3 days late. Fine: 0.30000000000000004
+Sam pays 0.30. All paid? False
+Ten fines of 10 cents add up to: 0.9999999999999999
+```
+
+> [!bug] You just reproduced the bug
+> 3 × 0.10 is not 0.30 to the computer. It's a tiny bit more, so "owed minus paid" is not exactly zero, and Sam stays blocked. Adding ten 10-cent fines doesn't make exactly one dollar either.
+>
+> Python didn't make a mistake. It did exactly what the hardware does with decimals. To see why, we need to look inside the machine.
 
 ## The Big Idea
 
@@ -97,6 +146,8 @@ Like:   -1.5 × 2^3
 
 This gives a huge range, but limited precision. Many decimals, like 0.1, have no exact binary form, just as 1/3 has no exact decimal form.
 
+![[p3-float-money.svg]]
+
 ```python
 import struct
 
@@ -118,6 +169,103 @@ True
 ```
 
 **Rules:** don't compare floats with `==`. Use a small tolerance. Don't store money in floats, as you'll see in [[50 Database Design#Money]].
+
+### Lab 2 - Fix It
+
+*About 10 minutes.* Money has a smallest unit: the cent. So count **whole cents** with integers. Integers are exact (and in Python they never overflow). Turn cents into dollars only when you show them to a person.
+
+Create `fines.py`. Pagebound will keep using it:
+
+> %% embed _tools/p3_labs/35/fines.py %%
+> ```python
+> """Money in whole cents: integers are exact."""
+> FINE_PER_DAY_CENTS = 10        # 10 cents a day
+>
+>
+> def fine_cents(days_late):
+>     return max(0, days_late) * FINE_PER_DAY_CENTS
+>
+>
+> def all_paid(owed_cents, paid_cents):
+>     return owed_cents - paid_cents <= 0
+>
+>
+> def dollars(cents):
+>     """Turn cents into text for people: 30 -> '$0.30'."""
+>     return f"${cents // 100}.{cents % 100:02d}"
+> ```
+
+Every line of the incident becomes a test. Save this as `test_fines.py`:
+
+> %% embed _tools/p3_labs/35/test_fines.py %%
+> ```python
+> from fines import all_paid, dollars, fine_cents
+>
+>
+> def test_three_days_late_is_thirty_cents():
+>     assert fine_cents(3) == 30
+>
+>
+> def test_paying_the_exact_fine_clears_it():
+>     assert all_paid(fine_cents(3), 30)
+>
+>
+> def test_ten_fines_add_up_exactly():
+>     assert sum([fine_cents(1)] * 10) == 100
+>
+>
+> def test_on_time_costs_nothing():
+>     assert fine_cents(0) == 0 and fine_cents(-2) == 0
+>
+>
+> def test_dollars_for_people():
+>     assert dollars(30) == "$0.30" and dollars(1205) == "$12.05"
+> ```
+
+```bash
+python -m pytest -q test_fines.py
+```
+
+```text
+.....                                                                    [100%]
+5 passed in 0.01s
+```
+
+(Install pytest first with `python -m pip install pytest` if you haven't, as in [[11 Unit Testing Basics]].) And the same story, in cents:
+
+> [!example]- fines_demo.py
+> %% embed _tools/p3_labs/35/fines_demo.py %%
+> ```python
+> """Lab 2: the same story, in cents."""
+> from fines import all_paid, dollars, fine_cents
+>
+> owed = fine_cents(3)
+> print("Sam was 3 days late. Fine:", dollars(owed))
+> print("Sam pays $0.30. All paid?", all_paid(owed, 30))
+> total = 0
+> for day in range(10):
+>     total += fine_cents(1)
+> print("Ten fines of 10 cents add up to:", dollars(total))
+> ```
+
+```text
+Sam was 3 days late. Fine: $0.30
+Sam pays $0.30. All paid? True
+Ten fines of 10 cents add up to: $1.00
+```
+
+> [!success] Fixed, and proven
+> Sam can borrow again, and five tests make sure nobody brings floats back. Delete `fines_float.py`, commit, and add the story to your `LOG.md`:
+>
+> ```markdown
+> ## 35 - Sam paid the fine, but still owed money
+> - **What broke:** 3 x 0.10 came out as 0.30000000000000004, so "all paid" was never true.
+> - **Why:** 0.1 has no exact binary form. Floats are approximate.
+> - **Fix:** money as whole cents (integers); dollars only for display. 5 tests.
+> ```
+
+> [!tip] Other ways to get exact money
+> Python's `decimal.Decimal("0.10")` stores decimal digits exactly, and it's good for tax and currency maths. Databases have a `DECIMAL` type. The rule is the same everywhere: **never floats for money**.
 
 ## How the CPU Runs Code
 
@@ -421,6 +569,7 @@ With a very large grid, swapping the two loops gives the same answer, but it can
 - [ ] Draw the main parts of a computer, and explain each
 - [ ] Write negative numbers in two's complement
 - [ ] Explain integer overflow and float errors
+- [ ] Store money as whole cents, and prove it with tests
 - [ ] Trace fetch, decode and execute through a small program
 - [ ] Read simple assembly on Compiler Explorer
 - [ ] Explain pipelining and branch prediction
@@ -432,6 +581,7 @@ With a very large grid, swapping the two loops gives the same answer, but it can
 > [!success] Remember
 > - The CPU repeats **fetch, decode, execute**.
 > - Numbers have **limits**: integers overflow, and floats are approximate.
+> - **Money is whole cents**, never floats.
 > - A loop is just a **jump back**.
 > - **Close data is fast data.** Caches reward locality.
 

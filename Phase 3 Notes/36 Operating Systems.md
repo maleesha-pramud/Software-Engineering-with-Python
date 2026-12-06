@@ -9,7 +9,58 @@ aliases: [OS, Kernel, Processes, Threads, Virtual Memory, System Calls]
 ← [[35 Computer Organization and Architecture]] · [[Phase 3 - Start Here|Home]] · **Next:** [[37 Concurrency and Parallelism]] → · [[Software Engineering Roadmap#Operating Systems|Roadmap card]]
 
 > [!abstract] After this note, you can
-> Explain what the OS does for your program, how processes and threads differ, how virtual memory works, and work out why a system is slow.
+> Explain what the OS does for your program, how processes and threads differ, how virtual memory works, and work out why a system is slow. You'll also track down a "ghost" copy of [[Pagebound - The Running Story|Pagebound]] using the operating system's own tools.
+
+> [!bug] Incident Card · Pagebound
+> **Wednesday, 14:00.** The mobile team asked for a `/health` page, so their app can check that Pagebound is up. You add it, restart the server, and try it.
+>
+> `404 not found`. You check the code: the new lines are right there. You restart again. Still 404. *"Is Python ignoring my file?"*
+>
+> **Your job:** find out who is really answering on port 8000.
+
+## Lab 1 - Break It
+
+*About 10 minutes.* This lab behaves differently on Windows and on Linux or macOS. Both are worth seeing.
+
+**1.** In a terminal, start Pagebound as usual, and leave it running:
+
+```bash
+python server.py
+```
+
+**2.** Now add the health page. In `server.py`, inside `do_GET`, add these two lines just above the `/books/` branch:
+
+```python
+        elif url.path == "/health":
+            self.reply(200, {"status": "ok"})
+```
+
+**3.** Open a **second** terminal, and start the server again, as if you'd forgotten the first one:
+
+```bash
+python server.py
+```
+
+```text
+Pagebound is running at http://127.0.0.1:8000  (Ctrl+C to stop)
+```
+
+**4.** In a third terminal, try the new page:
+
+```bash
+python tryit.py GET health
+```
+
+```text
+404 {"error": "not found"}
+```
+
+> [!bug] You just reproduced the bug
+> On **Windows**, both servers started without a complaint, and the **old** one, without your new code, keeps answering. On **Linux and macOS**, the second start fails instead with `OSError: [Errno 98] Address already in use` (or `[Errno 48]` on macOS). That's better, but it's easy to miss if you didn't read the output.
+>
+> Either way, the question is the same: which program owns port 8000? The **operating system** knows. Leave everything running.
+
+![[p3-two-servers.svg]]
 
 ## The Big Idea
 
@@ -157,6 +208,168 @@ SENT THROUGH A PIPE
 
 > [!tip] A real production rule
 > When a server gets `SIGTERM`, it should finish its current requests and then exit. This is called a **graceful shutdown**. Using `kill -9` first can lose work.
+
+### Lab 2 - Fix It
+
+*About 15 minutes.* Each running program is a **process** with a number, its **PID** (process ID). The OS also knows which process is listening on which **port**. Ask it.
+
+**Step 1: find who owns the port.** On Windows:
+
+```bash
+netstat -ano | findstr :8000
+```
+
+```text
+  TCP    127.0.0.1:8000         0.0.0.0:0              LISTENING       35080
+  TCP    127.0.0.1:8000         0.0.0.0:0              LISTENING       45648
+```
+
+Two processes are listening on the same port. Your PIDs will differ. To see which one is older, run this in PowerShell:
+
+```powershell
+Get-Process -Id 35080,45648 | Select-Object Id, ProcessName, StartTime
+```
+
+```text
+   Id ProcessName StartTime
+   -- ----------- ---------
+35080 python      12/6/2026 2:33:07 PM
+45648 python      12/6/2026 2:33:08 PM
+```
+
+On Linux or macOS, `lsof -i :8000` shows the PID and the command in one go.
+
+**Step 2: stop them, by PID.** Stop exactly the processes you found, never "every Python on the machine", which would kill other people's work too:
+
+```bash
+taskkill /PID 35080 /F
+taskkill /PID 45648 /F
+```
+
+On Linux or macOS: `kill 35080`. This sends the process a **signal** called SIGTERM, a polite "please stop". `kill -9` (SIGKILL) is the impolite version: the process can't refuse, and can't clean up.
+
+**Step 3: make the next accident loud.** Change the end of `server.py` so that the server:
+
+- refuses to share a port on Windows, and says so clearly
+- prints its own PID, so you know which process to stop
+- reads the port from an **environment variable**, `PORT`, so you can run a second copy on purpose
+- stops cleanly on `Ctrl+C`, giving the port back to the OS
+
+> [!example]- server.py, with the health page and a safe start (complete file)
+> %% embed _tools/p3_labs/36/server.py %%
+> ```python
+> import json
+> import os
+> import sys
+> from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+> from urllib.parse import parse_qs, urlparse
+>
+> from store import Store
+>
+> store = Store()
+>
+>
+> class Handler(BaseHTTPRequestHandler):
+>     def reply(self, status, body):
+>         data = json.dumps(body).encode()
+>         self.send_response(status)
+>         self.send_header("Content-Type", "application/json")
+>         self.send_header("Content-Length", str(len(data)))
+>         self.end_headers()
+>         self.wfile.write(data)
+>
+>     def do_GET(self):
+>         url = urlparse(self.path)
+>         if url.path == "/search":
+>             text = parse_qs(url.query).get("q", [""])[0]
+>             self.reply(200, store.search(text))
+>         elif url.path == "/health":
+>             self.reply(200, {"status": "ok"})
+>         elif url.path.startswith("/books/"):
+>             book = store.get_book(int(url.path.split("/")[-1]))
+>             self.reply(200 if book else 404, book or {"error": "not found"})
+>         else:
+>             self.reply(404, {"error": "not found"})
+>
+>     def do_POST(self):
+>         size = int(self.headers.get("Content-Length", 0))
+>         data = json.loads(self.rfile.read(size) or b"{}")
+>         if self.path == "/borrow":
+>             result = store.borrow(data["book_id"], data["member"])
+>             status = {"ok": 201, "none_left": 409, "no_such_book": 404}[result]
+>             self.reply(status, {"result": result})
+>         elif self.path == "/login":
+>             user = store.login(data.get("name", ""), data.get("password", ""))
+>             self.reply(200 if user else 401, user or {"error": "wrong name or password"})
+>         else:
+>             self.reply(404, {"error": "not found"})
+>
+>     def log_message(self, *args):
+>         pass  # Keep the terminal quiet
+>
+>
+> class Server(ThreadingHTTPServer):
+>     allow_reuse_address = os.name != "nt"  # Windows: never share a port with another copy
+>
+>
+> if __name__ == "__main__":
+>     port = int(os.environ.get("PORT", "8000"))  # The environment decides, not the code
+>     store.reset_demo()
+>     try:
+>         server = Server(("127.0.0.1", port), Handler)
+>     except OSError as error:
+>         sys.exit(f"Port {port} is busy. Is another Pagebound still running? ({error})")
+>     print(f"Pagebound is running at http://127.0.0.1:{port}  (process {os.getpid()}, Ctrl+C to stop)")
+>     try:
+>         server.serve_forever()
+>     except KeyboardInterrupt:
+>         pass
+>     finally:
+>         server.server_close()  # Give the port back to the operating system
+>         print("Pagebound stopped cleanly.")
+> ```
+
+Start it twice again:
+
+```bash
+python server.py
+```
+
+```text
+Pagebound is running at http://127.0.0.1:8000  (process 51168, Ctrl+C to stop)
+```
+
+```bash
+python server.py
+```
+
+```text
+Port 8000 is busy. Is another Pagebound still running? ([WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted)
+```
+
+```bash
+python tryit.py GET health
+```
+
+```text
+200 {"status": "ok"}
+```
+
+Press `Ctrl+C` in the server's terminal, and it says `Pagebound stopped cleanly.` Want a second copy on purpose? Give it another port: `PORT=8001 python server.py` in Git Bash, or `$env:PORT=8001; python server.py` in PowerShell.
+
+> [!success] Fixed, and proven
+> One process owns the port, the new page answers, and the next time two copies collide, the second one refuses with a clear message. Commit, and add to `LOG.md`:
+>
+> ```markdown
+> ## 36 - The new /health page said 404
+> - **What broke:** an old server process kept answering on port 8000.
+> - **Why:** two processes listened on one port (Windows allows it); the old code won.
+> - **Fix:** found it with netstat, stopped it by PID; server refuses a busy port,
+>   prints its PID, reads PORT from the environment, stops cleanly on Ctrl+C.
+> ```
+
+> [!info] Why `allow_reuse_address` differs by OS
+> On Linux, "reuse address" lets a restarted server take its port back at once, instead of waiting about a minute after a crash. That's useful. On Windows the same setting lets a **second** program share a port that's still in use, which is what bit us. So the code turns it off only on Windows (`os.name == "nt"`).
 
 ## Threads
 
@@ -403,6 +616,7 @@ Call `shell()` to try it. Then add `cd`, which must be built in, because a child
 
 - [ ] Draw user space, kernel and hardware
 - [ ] Explain what a system call is
+- [ ] Find which process owns a port, and stop it by PID
 - [ ] Explain fork and exec
 - [ ] Compare processes and threads
 - [ ] Explain what a context switch costs
@@ -416,6 +630,7 @@ Call `shell()` to try it. Then add `cd`, which must be built in, because a child
 > [!success] Remember
 > - The **kernel** manages everything. You ask it through **system calls**.
 > - **Process:** separate memory. **Thread:** shared memory.
+> - Every process has a **PID**. `netstat` or `lsof` tells you who owns a port; stop it by PID.
 > - **Virtual memory** gives each process a private world.
 > - Slowness almost always comes from **CPU, memory, disk or network**.
 

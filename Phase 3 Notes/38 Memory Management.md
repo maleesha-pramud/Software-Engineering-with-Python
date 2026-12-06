@@ -9,7 +9,99 @@ aliases: [Stack and Heap, Pointers, Memory Leaks, Garbage Collection]
 ← [[37 Concurrency and Parallelism]] · [[Phase 3 - Start Here|Home]] · **Next:** [[39 Software Development Lifecycle]] → · [[Software Engineering Roadmap#Memory Management|Roadmap card]]
 
 > [!abstract] After this note, you can
-> Explain the stack and the heap, use pointers in C, recognise the classic memory bugs, and find a memory leak in both C and Python.
+> Explain the stack and the heap, use pointers in C, recognise the classic memory bugs, and find a memory leak in both C and Python. You'll also find a real leak in [[Pagebound - The Running Story|Pagebound]] with `tracemalloc`, and ship release **v0.1**.
+
+> [!bug] Incident Card · Pagebound
+> **Friday, 16:00.** A teammate added page statistics, so the librarians can see which books people look at. It worked nicely all week.
+>
+> Today the server's memory has climbed from 25 MB to over 600 MB, and it's still growing. Restarting fixes it... for a few days. *"Do we just restart it every Monday?"*
+>
+> **Your job:** find what is eating the memory, with numbers, and fix it for good.
+
+## Lab 1 - Break It
+
+*About 10 minutes.* Here is the teammate's `stats.py`. The server calls `stats.record()` on every GET request, and a new `/stats` page shows the top pages.
+
+> %% embed _tools/p3_labs/38_break/stats.py %%
+> ```python
+> """Page statistics, added by a teammate: 'which pages are popular?'"""
+> import time
+>
+> REQUESTS = []  # Every request, forever
+>
+>
+> def record(path, headers):
+>     REQUESTS.append({"path": path, "headers": dict(headers), "at": time.time()})
+>
+>
+> def top_pages(n=5):
+>     counts = {}
+>     for request in REQUESTS:
+>         counts[request["path"]] = counts.get(request["path"], 0) + 1
+>     return sorted(counts.items(), key=lambda item: -item[1])[:n]
+> ```
+
+> [!example]- server.py changes (two small additions)
+> At the top, `import stats`. In `do_GET`, record every request, and add the page:
+> ```python
+>     def do_GET(self):
+>         url = urlparse(self.path)
+>         stats.record(url.path, self.headers)
+>         if url.path == "/search":
+>             ...
+>         elif url.path == "/stats":
+>             self.reply(200, stats.top_pages())
+> ```
+
+Waiting days for the leak is slow, so play a busy week in seconds. `leak_check.py` sends 100,000 requests through `stats.record`, and uses Python's built-in **`tracemalloc`** to measure the memory after every 20,000:
+
+> %% embed _tools/p3_labs/38_break/leak_check.py %%
+> ```python
+> """Lab 1: play 100,000 requests through stats.record and watch the memory."""
+> import os
+> import tracemalloc
+>
+> import stats
+>
+> HEADERS = {
+>     "Host": "127.0.0.1:8000",
+>     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0",
+>     "Accept": "application/json",
+>     "Accept-Language": "en-GB,en;q=0.9",
+> }
+>
+> tracemalloc.start()
+> for block in range(1, 6):
+>     for _ in range(20_000):
+>         stats.record("/books/1", HEADERS)
+>     current, _ = tracemalloc.get_traced_memory()
+>     print(f"after {block * 20_000:>7,} requests: {current / 1_000_000:5.1f} MB")
+>
+> biggest = tracemalloc.take_snapshot().statistics("lineno")[0]
+> frame = biggest.traceback[0]
+> print(f"Biggest line: {os.path.basename(frame.filename)}, line {frame.lineno}: "
+>       f"{biggest.size / 1_000_000:.1f} MB in {biggest.count:,} objects")
+> print("Top pages:", stats.top_pages())
+> ```
+
+```bash
+python leak_check.py
+```
+
+```text
+after  20,000 requests:   8.0 MB
+after  40,000 requests:  16.0 MB
+after  60,000 requests:  24.0 MB
+after  80,000 requests:  32.1 MB
+after 100,000 requests:  40.0 MB
+Biggest line: stats.py, line 8: 40.0 MB in 499,889 objects
+Top pages: [('/books/1', 100000)]
+```
+
+> [!bug] You just reproduced the bug
+> **8 MB for every 20,000 requests**, and it never goes down. `tracemalloc` even points at the line: `REQUESTS.append(...)` in `stats.py`. Each request keeps a dictionary with a copy of all its headers, forever. And the `/stats` page only needed one number per page.
+>
+> But Python has a garbage collector. Why doesn't it clean this up? Read on.
 
 ## The Big Idea
 
@@ -412,6 +504,80 @@ Biggest source is line 6
 - Global dictionaries that keep growing
 - Files or connections that aren't closed
 
+### Lab 2 - Fix It
+
+*About 10 minutes.* Ask: what does the feature **really** need? The top pages need a **count** per page, not every request. Debugging may want the latest requests, but not all of them forever. So keep a `Counter`, and a `deque` with a `maxlen`: when it's full, the oldest entry falls off as a new one arrives.
+
+Replace `stats.py` with:
+
+> %% embed _tools/p3_labs/38/stats.py %%
+> ```python
+> """Page statistics that stay small: keep counts, and only the latest requests."""
+> import time
+> from collections import Counter, deque
+>
+> COUNTS = Counter()            # one number per page, not one entry per request
+> RECENT = deque(maxlen=1000)   # the newest 1,000 requests; older ones fall off
+>
+>
+> def record(path, headers):
+>     COUNTS[path] += 1
+>     RECENT.append({"path": path, "agent": headers.get("User-Agent", ""), "at": time.time()})
+>
+>
+> def top_pages(n=5):
+>     return COUNTS.most_common(n)
+> ```
+
+Run the same check:
+
+```text
+after  20,000 requests:   0.2 MB
+after  40,000 requests:   0.2 MB
+after  60,000 requests:   0.2 MB
+after  80,000 requests:   0.2 MB
+after 100,000 requests:   0.2 MB
+Biggest line: stats.py, line 11: 0.2 MB in 2,914 objects
+Top pages: [('/books/1', 100000)]
+```
+
+**Flat.** Same answer for the top pages, and memory stays at 0.2 MB however long the server runs. The server code doesn't change at all.
+
+![[p3-leak-chart.svg]]
+
+> [!success] Fixed, and proven
+> Commit, and add to `LOG.md`:
+>
+> ```markdown
+> ## 38 - The server's memory grew every day
+> - **What broke:** memory grew 8 MB per 20,000 requests, without end.
+> - **Why:** stats.py kept every request (with all its headers) in a list, forever.
+> - **Fix:** a Counter per page + a deque(maxlen=1000). Flat at 0.2 MB. Found with tracemalloc.
+> ```
+
+### Boss Check: Release v0.1
+
+Part 1 is done. Pagebound handles money exactly (35), runs as one clear process (36), survives 20 members at once (37), and no longer leaks (38). Prove the big one again. Start the server, and run the race test from note 37:
+
+```bash
+python race_test.py
+```
+
+```text
+20 members pressed Borrow on 'Dune', which has 3 copies.
+Loans handed out: 3   Copies left on the shelf: 0
+BOSS CHECK: PASS
+```
+
+Then tag your first release:
+
+```bash
+git add .
+git commit -m "Page stats without a leak"
+git tag v0.1
+git push --tags
+```
+
 ## Other Approaches
 
 ### RAII - Cleanup Tied to Scope
@@ -573,5 +739,6 @@ int main(void) {
 > - A **pointer** is an address.
 > - Every `malloc` needs one `free`.
 > - **A GC frees only what's unreachable**, so leaks are still possible.
+> - Keep what a feature **needs**: counts, and bounded buffers like `deque(maxlen=...)`.
 
 **Next:** [[39 Software Development Lifecycle]] →

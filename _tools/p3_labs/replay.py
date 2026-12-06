@@ -1,0 +1,65 @@
+"""Replay Phase 3's Pagebound labs in note order, in a clean folder.
+
+Usage: python _tools/p3_labs/replay.py RUN_DIR [notes...]
+Each note folder holds the files that note adds or changes (its final state).
+A "<note>_break" folder, if present, is copied first: the files of Lab 1 (Break It).
+Steps: ["run", args...] runs python; ["server"] starts server.py in the background;
+["stop"] stops that server (only that process); ["copy", folder] copies a folder in.
+Needs pytest in the Python that runs it.
+"""
+import os, shutil, subprocess, sys, time
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+run = Path(sys.argv[1]).resolve()
+notes = sys.argv[2:] or sorted(p.name for p in here.iterdir() if p.name[:2].isdigit()
+                               and "_" not in p.name)
+
+LABS = {
+    "35": [["run", "fines_float.py"], ["copy", "35"], ["run", "fines_demo.py"],
+           ["run", "-m", "pytest", "-q", "test_fines.py"]],
+    "36": [["copy", "36"], ["server"], ["run", "server.py"], ["run", "tryit.py", "GET", "health"],
+           ["stop"]],
+    "37": [["server"], ["run", "race_test.py"], ["stop"], ["copy", "37"], ["server"],
+           ["run", "race_test.py"], ["stop"]],
+    "38": [["run", "leak_check.py"], ["copy", "38"], ["run", "leak_check.py"],
+           ["server"], ["run", "tryit.py", "GET", "books/1"], ["run", "tryit.py", "GET", "stats"],
+           ["run", "race_test.py"], ["stop"]],
+}
+
+shutil.rmtree(run, ignore_errors=True)
+run.mkdir(parents=True)
+for f in (here / "starter").iterdir():
+    shutil.copy(f, run)
+
+server = None
+
+
+def copy(folder):
+    for f in (here / folder).iterdir():
+        if f.is_file():
+            shutil.copy(f, run)
+
+
+for note in notes:
+    if (here / f"{note}_break").exists():
+        copy(f"{note}_break")
+    steps = LABS.get(note, [["copy", note]])
+    for step in steps:
+        kind, args = step[0], step[1:]
+        if kind == "copy":
+            copy(args[0])
+        elif kind == "server":
+            server = subprocess.Popen([sys.executable, "-u", "server.py"], cwd=run,
+                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            time.sleep(1.5)
+            print(f"\n===== note {note}: server started")
+        elif kind == "stop":
+            server.terminate()
+            server.wait()
+            server = None
+        else:
+            print(f"\n===== note {note}: python {' '.join(args)}", flush=True)
+            subprocess.run([sys.executable, *args], cwd=run)
+if server:
+    server.terminate()
