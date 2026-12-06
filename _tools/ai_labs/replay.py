@@ -27,6 +27,7 @@ LABS = {  # note -> commands, in the order the note runs them
            ["report.py"], ["-m", "pytest", "-q", "test_budget.py"]],
     "81": [["fee_ml.py"], ["-m", "pytest", "-q", "test_fees.py"], ["fee_answer.py"],
            ["fee_llm.py"]],
+    "82": [["-m", "pytest", "-q"], ["ai_release_check.py"]],   # replay 73-81 first
 }
 
 shutil.rmtree(run, ignore_errors=True)

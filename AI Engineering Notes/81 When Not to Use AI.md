@@ -6,7 +6,7 @@ aliases: [When Not to Use AI, Rules vs ML vs LLM, Fine-Tuning, Choosing AI]
 
 # When Not to Use AI
 
-← [[80 Cost, Latency and AI Observability]] · [[AI Engineering - Start Here|Home]] · **Next:** 82 AI Final Project → · [[Software Engineering Roadmap#AI and Machine Learning Engineering Path|Roadmap card]]
+← [[80 Cost, Latency and AI Observability]] · [[AI Engineering - Start Here|Home]] · **Next:** [[82 AI Final Project]] → · [[Software Engineering Roadmap#AI and Machine Learning Engineering Path|Roadmap card]]
 
 > [!abstract] After this note, you can
 > Choose the simplest tool that works: **plain rules**, **machine learning**, or an **LLM**. You'll see a model "learn" a rule you could have written in four lines, and break the day the rule changes. Then you'll split a feature so AI does the fuzzy part and code does the exact part. You'll also know when **fine-tuning** makes sense, and when RAG or a better prompt is the right answer.
@@ -329,4 +329,4 @@ git tag v3.5
 > - **Fine-tuning** teaches style and narrow tasks, not facts. Try prompt, then RAG, then fine-tuning.
 > - The cheapest, fastest, safest model call is the one you **don't make**.
 
-**Next:** 82 AI Final Project: put it all together in one release.
+**Next:** [[82 AI Final Project]]: put it all together in one release.

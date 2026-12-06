@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="434" viewBox="0 0 880 434">
+<rect x="1" y="1" width="878" height="432" rx="12" fill="#FBFCFD" stroke="#D5DAE0"/>
+<text xml:space="preserve" x="440.0" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#1F2933" font-weight="700">Season 3 in numbers</text>
+<rect x="40" y="60" width="800" height="30" rx="6" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1"/>
+<text xml:space="preserve" x="66" y="80" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">69</text>
+<text xml:space="preserve" x="100" y="80" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">Late-return guesser</text>
+<text xml:space="preserve" x="825" y="80" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="700">rule 71.4% -&gt; model 80.0%</text>
+<rect x="40" y="96" width="800" height="30" rx="6" fill="#D8F1F1" stroke="#1F8A8A" stroke-width="1"/>
+<text xml:space="preserve" x="66" y="116" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">70</text>
+<text xml:space="preserve" x="100" y="116" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">Which risky loans?</text>
+<text xml:space="preserve" x="825" y="116" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="700">recall 88.9% at threshold 0.3</text>
+<rect x="40" y="132" width="800" height="30" rx="6" fill="#EAE3F8" stroke="#7452B8" stroke-width="1"/>
+<text xml:space="preserve" x="66" y="152" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">74</text>
+<text xml:space="preserve" x="100" y="152" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">Provider outages</text>
+<text xml:space="preserve" x="825" y="152" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="700">170 -&gt; 200 of 200 answered</text>
+<rect x="40" y="168" width="800" height="30" rx="6" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1"/>
+<text xml:space="preserve" x="66" y="188" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">75</text>
+<text xml:space="preserve" x="100" y="188" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">Search 100,000 books</text>
+<text xml:space="preserve" x="825" y="188" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="700">checks 764, recall 100%</text>
+<rect x="40" y="204" width="800" height="30" rx="6" fill="#D8F1F1" stroke="#1F8A8A" stroke-width="1"/>
+<text xml:space="preserve" x="66" y="224" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">77</text>
+<text xml:space="preserve" x="100" y="224" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">"It looked fine"</text>
+<text xml:space="preserve" x="825" y="224" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="700">baseline 62%; retrieval 86% / 100%</text>
+<rect x="40" y="240" width="800" height="30" rx="6" fill="#EAE3F8" stroke="#7452B8" stroke-width="1"/>
+<text xml:space="preserve" x="66" y="260" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">78</text>
+<text xml:space="preserve" x="100" y="260" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">Wrong-member reservation</text>
+<text xml:space="preserve" x="825" y="260" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="700">5 guardrails, 0 bad reservations</text>
+<rect x="40" y="276" width="800" height="30" rx="6" fill="#DCEBFA" stroke="#2F6FB0" stroke-width="1"/>
+<text xml:space="preserve" x="66" y="296" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">79</text>
+<text xml:space="preserve" x="100" y="296" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">Phishing review</text>
+<text xml:space="preserve" x="825" y="296" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="700">model fooled, member protected</text>
+<rect x="40" y="312" width="800" height="30" rx="6" fill="#D8F1F1" stroke="#1F8A8A" stroke-width="1"/>
+<text xml:space="preserve" x="66" y="332" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">80</text>
+<text xml:space="preserve" x="100" y="332" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">AI bill 3.5x budget</text>
+<text xml:space="preserve" x="825" y="332" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="700">$534 -&gt; $130 a month</text>
+<rect x="40" y="348" width="800" height="30" rx="6" fill="#EAE3F8" stroke="#7452B8" stroke-width="1"/>
+<text xml:space="preserve" x="66" y="368" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="700">81</text>
+<text xml:space="preserve" x="100" y="368" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#1F2933" font-weight="400">AI for a fixed fee</text>
+<text xml:space="preserve" x="825" y="368" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="end" fill="#1F2933" font-weight="700">model 36.2% after rule change; rule 100%</text>
+<text xml:space="preserve" x="440.0" y="414" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#5B6672" font-weight="400">Real outputs from the labs (80 is a simulated day). Each one is an interview story.</text>
+</svg>

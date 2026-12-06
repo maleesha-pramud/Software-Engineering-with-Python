@@ -70,7 +70,7 @@ Pagebound now runs for four libraries. Members want more than search by title. T
 - [ ] [[81 When Not to Use AI]]: rules vs ML vs LLM, and fine-tuning · **v3.5**
 
 ### Part 6 - Put it all together
-- [ ] 82 AI Final Project: RAG + evals + monitoring + a cost report · **v4.0**
+- [ ] [[82 AI Final Project]]: RAG + evals + monitoring + a cost report · **v4.0**
 
 ## Tools to Install
 

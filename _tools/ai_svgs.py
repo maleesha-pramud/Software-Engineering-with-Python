@@ -895,3 +895,60 @@ def prompt_rag_finetune():
 PART5 = [cost_formula, cost_by_feature, latency_parts, decision_ladder, prompt_rag_finetune]
 for build in PART5:
     build()
+
+
+# ---------- Part 6: Final project (note 82) ----------
+
+def final_architecture():
+    s = Svg(900, 470, "Pagebound v4.0: the AI system you built")
+    s.box(30, 70, 140, 56, "Member", "question or request", color="yellow")
+    s.box(220, 70, 200, 56, "Guards in code", "own data only, mark outside", color="red")
+    s.arrow(172, 98, 218, 98)
+    s.box(470, 70, 180, 56, "Librarian (RAG)", "notes 75-76", color="teal")
+    s.box(470, 150, 180, 56, "Agent + tools", "note 78, confirm first", color="purple")
+    s.box(470, 230, 180, 56, "Rules", "fees.py, note 81", color="green")
+    for y in (98, 178, 258):
+        s.arrow(422, 98, 468, y)
+    s.box(700, 110, 170, 56, "Model call", "temperature 0", color="blue")
+    s.arrow(652, 98, 698, 130)
+    s.arrow(652, 178, 698, 148)
+    s.box(700, 230, 170, 56, "Trace line", "tokens, ms, cost", color="grey")
+    s.arrow(785, 168, 785, 228)
+    s.box(220, 150, 200, 56, "Output check", "links, citations", color="red")
+    s.arrow(468, 110, 422, 170, dash=True)
+    s.arrow(218, 178, 120, 128, "answer", dx=-28, dy=10)
+    s.rect(30, 330, 840, 96, "grey", rx=10, dash=True)
+    s.text(450, 352, "ai_release_check.py: one command before every release", bold=True)
+    for i, (t, sub, c) in enumerate([("37 tests", "plumbing, guardrails", "green"),
+                                     ("Retrieval eval", "top-3 >= 95%", "teal"),
+                                     ("Cost + speed", "< $150, p95 < 5 s", "orange"),
+                                     ("Answer eval", "golden set >= 80%", "blue")]):
+        s.box(50 + i * 205, 364, 185, 50, t, sub, color=c)
+    s.note("Every box is something you wrote, tested and measured in notes 69-81.")
+    s.save(OUT + "ai-final-architecture.svg")
+
+
+def season3_results():
+    rows = [("69", "Late-return guesser", "rule 71.4% -> model 80.0%"),
+            ("70", "Which risky loans?", "recall 88.9% at threshold 0.3"),
+            ("74", "Provider outages", "170 -> 200 of 200 answered"),
+            ("75", "Search 100,000 books", "checks 764, recall 100%"),
+            ("77", "\"It looked fine\"", "baseline 62%; retrieval 86% / 100%"),
+            ("78", "Wrong-member reservation", "5 guardrails, 0 bad reservations"),
+            ("79", "Phishing review", "model fooled, member protected"),
+            ("80", "AI bill 3.5x budget", "$534 -> $130 a month"),
+            ("81", "AI for a fixed fee", "model 36.2% after rule change; rule 100%")]
+    s = Svg(880, 110 + len(rows) * 36, "Season 3 in numbers")
+    for i, (n, story, number) in enumerate(rows):
+        y = 60 + i * 36
+        s.rect(40, y, 800, 30, ["blue", "teal", "purple"][i % 3], rx=6, width=1)
+        s.text(66, y + 20, n, bold=True, size=12)
+        s.text(100, y + 20, story, anchor="start", size=12)
+        s.text(825, y + 20, number, anchor="end", size=12, bold=True)
+    s.note("Real outputs from the labs (80 is a simulated day). Each one is an interview story.")
+    s.save(OUT + "ai-season3-results.svg")
+
+
+PART6 = [final_architecture, season3_results]
+for build in PART6:
+    build()
